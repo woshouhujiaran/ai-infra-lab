@@ -329,6 +329,16 @@
       "device": "cuda",
       "date": "2026-11-26",
       "status": "done"
+    },
+    {
+      "id": "0034",
+      "slug": "liger-poly-norm",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/poly_norm.py (LigerPolyNormFunction / poly_norm_forward / poly_norm_backward)",
+      "topic": "PolyNorm w0*rms(x^3)+w1*rms(x^2)+w2*rms(x)+b: input-dtype powers vs fp32 upcast (fp16 (x^3)^2 overflow once |x|~6), closed-form dX vs fp64 on constant rows where parenthesized rstd^3 underflows (reassociated rstd*S fix, matches fp32 eager), in_place default vs docstring and grad_output alias, raw forward stride, 65536-column limit, dB reduction, bandwidth vs eager / torch.compile",
+      "device": "cuda",
+      "date": "2026-12-01",
+      "status": "done"
     }
   ]
 }
