@@ -339,6 +339,16 @@
       "device": "cuda",
       "date": "2026-12-01",
       "status": "done"
+    },
+    {
+      "id": "0035",
+      "slug": "liger-group-norm",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/group_norm.py (LigerGroupNormFunction / group_norm_forward / group_norm_backward) + transformers/group_norm.py (LigerGroupNorm)",
+      "topic": "GroupNorm one-pass E[X^2]-E[X]^2 vs centered variance under mean shift; Mean/RSTD stored in input dtype; fp16 backward DW atomics cast to bf16; atomic_add dW/dB nondeterminism; channels-last view crash / module extra_repr / bias Parameter quirks; NCHW 3D-5D layouts; memory/bandwidth vs F.group_norm / torch.compile incl. fp16 single-group 131k-wide failure",
+      "device": "cuda",
+      "date": "2026-12-02",
+      "status": "done"
     }
   ]
 }
