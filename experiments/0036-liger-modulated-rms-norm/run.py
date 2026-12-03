@@ -474,6 +474,8 @@ def sec_determinism():
                 cell[key + "_pair"] = max_pairwise([p[key] for p in packs])
             cell["y_equal"] = cell["y_pair"] == 0.0
             cell["dscale_equal"] = cell["dscale_pair"] == 0.0
+            cell["dscale_absmax"] = max_abs(packs[0]["dscale"])
+            cell["dscale_pair_frac"] = cell["dscale_pair"] / max(cell["dscale_absmax"], 1e-30)
         except Exception as exc:
             cell["error"] = err_text(exc)
         rows.append(cell)
@@ -558,7 +560,11 @@ def sec_layouts():
     x, w, scale, shift, dy = make_inputs(B, T, H, dt, "batch", SEED + 41)
 
     def check(label, xx, ww, ss, hh, yy):
-        cell = {"case": label}
+        cell = {
+            "case": label,
+            "x_contig": bool(xx.is_contiguous()),
+            "scale_contig": None if ss is None else bool(ss.is_contiguous()),
+        }
         try:
             got = run_liger(xx, ww, ss, hh, yy, EPS, 0.0, "llama", False)
             ref = run_fp64(xx.contiguous(), ww, ss.contiguous() if ss is not None else None,
@@ -577,27 +583,35 @@ def sec_layouts():
     x_strided = storage[..., 1::2]
     check("strided_x", x_strided, w, scale, shift, dy)
 
-    scale_nc = scale[:, None, :].expand(B, 2, H)[:, 0, :]
-    assert not scale_nc.is_contiguous()
-    check("strided_scale", x, w, scale_nc, shift, dy)
+    # A leading-dim expand can stay contiguous; take a stride-2 slice instead.
+    scale_store = torch.randn(B, H * 2, device=DEV, dtype=dt)
+    shift_store = torch.randn(B, H * 2, device=DEV, dtype=dt)
+    scale_nc = scale_store[:, 1::2]
+    shift_nc = shift_store[:, 1::2]
+    check("strided_scale", x, w, scale_nc, shift_nc, dy)
 
     check("scale_B1H", x, w, scale.reshape(B, 1, H), shift.reshape(B, 1, H), dy)
-    check("2d_x", x.reshape(B * T, H), w, scale.reshape(B, H).mean(0), shift.reshape(B, H).mean(0), dy.reshape(B * T, H))
+    check("2d_x", x.reshape(B * T, H), w, scale[0], shift[0], dy.reshape(B * T, H))
 
     x4 = x.reshape(B, 2, T // 2, H)
     dy4 = dy.reshape(B, 2, T // 2, H)
     check("4d_x", x4, w, scale, shift, dy4)
 
-    # raw forward has no ensure_contiguous
-    cell = {"case": "raw_forward_strided_x"}
+    # raw forward has no ensure_contiguous and only threads the row stride
+    cell = {"case": "raw_forward_strided_x", "x_contig": False}
     try:
-        modulated_rms_norm_forward(x_strided, w, scale, shift, EPS, 0.0, "llama")
+        raw, *_ = modulated_rms_norm_forward(x_strided, w, scale, shift, EPS, 0.0, "llama")
+        dense, *_ = modulated_rms_norm_forward(
+            x_strided.contiguous(), w, scale, shift, EPS, 0.0, "llama"
+        )
         cell["raised"] = False
+        cell["y_rel"] = rel(raw, dense)
+        cell["y_max"] = max_abs(raw, dense)
     except Exception as exc:
         cell["raised"] = True
         cell["error"] = err_text(exc)
     rows.append(cell)
-    print("layout raw", cell.get("error"), flush=True)
+    print("layout raw", cell.get("y_rel"), cell.get("y_max"), cell.get("error"), flush=True)
 
     cell = {"case": "scale_rows_do_not_divide"}
     try:
@@ -1066,11 +1080,12 @@ def write_results(data):
     det = data.get("determinism") or {}
     if det.get("rows"):
         add("3. Determinism (max abs pairwise)", table(
-            ["case", "bcast", "dt", "y", "dx", "dw", "dscale", "dshift", "err"],
+            ["case", "bcast", "dt", "y", "dx", "dw", "dscale", "dshift", "ds_frac", "err"],
             [[
                 r.get("case"), r.get("broadcast"), r.get("dtype"),
                 r.get("y_pair"), r.get("dx_pair"), r.get("dw_pair"),
-                r.get("dscale_pair"), r.get("dshift_pair"), r.get("error"),
+                r.get("dscale_pair"), r.get("dshift_pair"), r.get("dscale_pair_frac"),
+                r.get("error"),
             ] for r in det["rows"]],
         ))
 
@@ -1081,10 +1096,10 @@ def write_results(data):
     lay = data.get("layouts") or {}
     if lay.get("rows"):
         add("5. Layouts / API", table(
-            ["case", "y", "dx", "dscale", "raised", "err"],
+            ["case", "x_contig", "y", "dx", "dscale", "raised", "err"],
             [[
-                r.get("case"), r.get("y_rel"), r.get("dx_rel"), r.get("dscale_rel"),
-                r.get("raised"), r.get("error"),
+                r.get("case"), r.get("x_contig"), r.get("y_rel"), r.get("dx_rel"),
+                r.get("dscale_rel"), r.get("raised"), r.get("error"),
             ] for r in lay["rows"]],
         ))
 
