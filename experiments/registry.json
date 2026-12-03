@@ -349,6 +349,16 @@
       "device": "cuda",
       "date": "2026-12-02",
       "status": "done"
+    },
+    {
+      "id": "0036",
+      "slug": "liger-modulated-rms-norm",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/modulated_rms_norm.py (LigerModulatedRMSNormFunction / modulated_rms_norm_forward / modulated_rms_norm_backward) + transformers/modulated_rms_norm.py (LigerModulatedRMSNorm)",
+      "topic": "AdaLN modulated RMSNorm y=(1+scale)*RMSNorm(x)+shift: casting modes vs fp64 and vs an fp32-upcast eager, per-token store vs broadcast fp32 atomic dScale (bf16 tie at a sum of 3000, last-bit determinism), in_place dY alias, raw forward column-stride, 65536-column limit vs the 64KB guard, memory/bandwidth vs separate Liger RMSNorm + affine / eager / torch.compile at DiT-XL / SD3 / Flux shapes",
+      "device": "cuda",
+      "date": "2026-12-03",
+      "status": "done"
     }
   ]
 }
