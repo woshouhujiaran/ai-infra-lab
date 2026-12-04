@@ -359,6 +359,16 @@
       "device": "cuda",
       "date": "2026-12-03",
       "status": "done"
+    },
+    {
+      "id": "0037",
+      "slug": "liger-relu-squared",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/relu_squared.py (LigerReLUSquaredFunction / relu_squared_forward / relu_squared_backward) + transformers/relu_squared.py (LigerReLUSquared)",
+      "topic": "Nemotron relu2 activation: numerics vs fp64 / F.relu.square / torch.compile for fp32/fp16/bf16; NaN→0 via tl.maximum; fp16 x² overflow past ~256; 65536-column limit; raw forward column-stride footgun; held/peak memory and GB/s vs eager / torch.compile at Nemotron-ish intermediate widths",
+      "device": "cuda",
+      "date": "2026-12-04",
+      "status": "done"
     }
   ]
 }
