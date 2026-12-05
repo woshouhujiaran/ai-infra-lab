@@ -369,6 +369,16 @@
       "device": "cuda",
       "date": "2026-12-04",
       "status": "done"
+    },
+    {
+      "id": "0038",
+      "slug": "liger-attn-res",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/attn_res.py (LigerAttnResFunction / attn_res_forward / attn_res_backward) + transformers/functional.py (liger_attn_res)",
+      "topic": "Kimi AttnRes depth-softmax residual: numerics vs fp64/eager/torch.compile for fp32/fp16/bf16; N=1 / uniform / one-hot; NaN/Inf; atomic_add dW determinism; MAX_BLOCKS power-of-two padding through N=40; strided V / flat NBT / retain_graph; held/peak memory and latency vs eager / compile at N4–16 × D 512–8192",
+      "device": "cuda",
+      "date": "2026-12-05",
+      "status": "done"
     }
   ]
 }
