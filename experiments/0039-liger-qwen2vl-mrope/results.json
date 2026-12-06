@@ -1,0 +1,1092 @@
+{
+  "id": "0039",
+  "slug": "liger-qwen2vl-mrope",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib": 0,
+    "utilization_percent": 0,
+    "temperature_c": 53,
+    "memory_fraction_cap": 0.6,
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "seed": 0,
+  "elapsed_s": 33.7,
+  "peak_mib": 668.0,
+  "sections": {
+    "numerics": {
+      "fp32_B1_S128_q16_kv4_D128": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 3e-08
+        },
+        "section": [
+          16,
+          24,
+          24
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 3e-08,
+            "k_vs_floor": 3e-08,
+            "q_max": 4.3e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 4e-08,
+            "k_rel": 4e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08,
+            "q_vs_floor": 4e-08,
+            "k_vs_floor": 4e-08,
+            "q_max": 4.3e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.68075379,
+            "k_rel": 0.67703904,
+            "dq_rel": 0.68400336,
+            "dk_rel": 0.68271637,
+            "q_vs_floor": 0.68075379,
+            "k_vs_floor": 0.67703904,
+            "q_max": 8.08254232,
+            "dq_max": 0.75651168,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 3e-08,
+            "k_vs_floor": 3e-08,
+            "q_max": 3.4e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08
+          }
+        }
+      },
+      "fp32_B2_S64_q8_kv2_D64": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 3e-08
+        },
+        "section": [
+          8,
+          12,
+          12
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 3e-08,
+            "k_vs_floor": 3e-08,
+            "q_max": 2.3e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 4e-08,
+            "k_rel": 4e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08,
+            "q_vs_floor": 4e-08,
+            "k_vs_floor": 4e-08,
+            "q_max": 3.2e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.67868984,
+            "k_rel": 0.68761511,
+            "dq_rel": 0.68812597,
+            "dk_rel": 0.67366493,
+            "q_vs_floor": 0.67868984,
+            "k_vs_floor": 0.68761511,
+            "q_max": 6.44988973,
+            "dq_max": 0.70776247,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 2e-08,
+            "k_vs_floor": 3e-08,
+            "q_max": 2.2e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08
+          }
+        }
+      },
+      "fp32_B1_S97_q12_kv2_D96": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 3e-08
+        },
+        "section": [
+          16,
+          16,
+          16
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 3e-08,
+            "k_vs_floor": 3e-08,
+            "q_max": 2.5e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 4e-08,
+            "k_rel": 4e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08,
+            "q_vs_floor": 4e-08,
+            "k_vs_floor": 4e-08,
+            "q_max": 2.6e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.62788691,
+            "k_rel": 0.6366968,
+            "dq_rel": 0.63315833,
+            "dk_rel": 0.63819244,
+            "q_vs_floor": 0.62788691,
+            "k_vs_floor": 0.6366968,
+            "q_max": 8.59378764,
+            "dq_max": 0.68801111,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 3e-08,
+            "k_vs_floor": 2e-08,
+            "q_max": 2.3e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08
+          }
+        }
+      },
+      "fp32_B1_S32_q4_kv1_D128": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 3e-08
+        },
+        "section": [
+          16,
+          24,
+          24
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 3e-08,
+            "k_vs_floor": 3e-08,
+            "q_max": 2.2e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 4e-08,
+            "k_rel": 4e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08,
+            "q_vs_floor": 4e-08,
+            "k_vs_floor": 4e-08,
+            "q_max": 3e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.67149378,
+            "k_rel": 0.6523083,
+            "dq_rel": 0.68274579,
+            "dk_rel": 0.68811937,
+            "q_vs_floor": 0.67149378,
+            "k_vs_floor": 0.6523083,
+            "q_max": 6.46759519,
+            "dq_max": 0.6929802,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 3e-08,
+            "dk_rel": 3e-08,
+            "q_vs_floor": 2e-08,
+            "k_vs_floor": 2e-08,
+            "q_max": 2.2e-07,
+            "dq_max": 3e-08,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 3e-08,
+            "k_rel": 3e-08,
+            "dq_rel": 4e-08,
+            "dk_rel": 4e-08
+          }
+        }
+      },
+      "fp16_B1_S128_q16_kv4_D128": {
+        "floor": {
+          "q_floor": 0.0002074,
+          "k_floor": 0.0002067,
+          "dq_floor": 0.00020576
+        },
+        "section": [
+          16,
+          24,
+          24
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00025075,
+            "k_rel": 0.00025185,
+            "dq_rel": 0.00023501,
+            "dk_rel": 0.00023604,
+            "q_vs_floor": 0.00025091,
+            "k_vs_floor": 0.00025208,
+            "q_max": 0.00229764,
+            "dq_max": 0.00023624,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.00029291,
+            "k_rel": 0.00029294,
+            "dq_rel": 0.00029141,
+            "dk_rel": 0.00029403,
+            "q_vs_floor": 0.00033911,
+            "k_vs_floor": 0.00034053,
+            "q_max": 0.00229764,
+            "dq_max": 0.00025856,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.68074791,
+            "k_rel": 0.67703462,
+            "dq_rel": 0.68399726,
+            "dk_rel": 0.68271236,
+            "q_vs_floor": 0.68074788,
+            "k_vs_floor": 0.67703404,
+            "q_max": 8.08390427,
+            "dq_max": 0.75698563,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.0002074,
+            "k_rel": 0.0002067,
+            "dq_rel": 0.00020576,
+            "dk_rel": 0.000208,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.00163817,
+            "dq_max": 0.00012204,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00027002,
+            "k_rel": 0.00027179,
+            "dq_rel": 0.00029944,
+            "dk_rel": 0.00030431
+          }
+        }
+      },
+      "fp16_B2_S64_q8_kv2_D64": {
+        "floor": {
+          "q_floor": 0.00020753,
+          "k_floor": 0.00020639,
+          "dq_floor": 0.00020623
+        },
+        "section": [
+          8,
+          12,
+          12
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00025073,
+            "k_rel": 0.00025178,
+            "dq_rel": 0.00023368,
+            "dk_rel": 0.00023577,
+            "q_vs_floor": 0.00024886,
+            "k_vs_floor": 0.00024976,
+            "q_max": 0.00189471,
+            "dq_max": 0.00024066,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.00028989,
+            "k_rel": 0.00029172,
+            "dq_rel": 0.00029084,
+            "dk_rel": 0.00029334,
+            "q_vs_floor": 0.00033284,
+            "k_vs_floor": 0.0003343,
+            "q_max": 0.00206065,
+            "dq_max": 0.00024316,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.67868716,
+            "k_rel": 0.6876124,
+            "dq_rel": 0.68812281,
+            "dk_rel": 0.67365798,
+            "q_vs_floor": 0.67868762,
+            "k_vs_floor": 0.68761064,
+            "q_max": 6.44999564,
+            "dq_max": 0.70760063,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00020753,
+            "k_rel": 0.00020639,
+            "dq_rel": 0.00020623,
+            "dk_rel": 0.0002066,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.00184362,
+            "dq_max": 0.00012179,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00026108,
+            "k_rel": 0.000265,
+            "dq_rel": 0.00029572,
+            "dk_rel": 0.00030222
+          }
+        }
+      },
+      "fp16_B1_S97_q12_kv2_D96": {
+        "floor": {
+          "q_floor": 0.00020654,
+          "k_floor": 0.0002067,
+          "dq_floor": 0.00020625
+        },
+        "section": [
+          16,
+          16,
+          16
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00024941,
+            "k_rel": 0.00025205,
+            "dq_rel": 0.00023469,
+            "dk_rel": 0.00023369,
+            "q_vs_floor": 0.00024836,
+            "k_vs_floor": 0.00025209,
+            "q_max": 0.00196505,
+            "dq_max": 0.00023126,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.00028995,
+            "k_rel": 0.0002932,
+            "dq_rel": 0.00029069,
+            "dk_rel": 0.00028867,
+            "q_vs_floor": 0.00033472,
+            "k_vs_floor": 0.00034175,
+            "q_max": 0.00226784,
+            "dq_max": 0.00023126,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.62788513,
+            "k_rel": 0.63669896,
+            "dq_rel": 0.6331542,
+            "dk_rel": 0.63819149,
+            "q_vs_floor": 0.62788458,
+            "k_vs_floor": 0.63670101,
+            "q_max": 8.5996213,
+            "dq_max": 0.68802182,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00020654,
+            "k_rel": 0.0002067,
+            "dq_rel": 0.00020625,
+            "dk_rel": 0.00020461,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.0019412,
+            "dq_max": 0.00012204,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00026481,
+            "k_rel": 0.00027028,
+            "dq_rel": 0.00029762,
+            "dk_rel": 0.00029796
+          }
+        }
+      },
+      "fp16_B1_S32_q4_kv1_D128": {
+        "floor": {
+          "q_floor": 0.00020814,
+          "k_floor": 0.00020955,
+          "dq_floor": 0.00020396
+        },
+        "section": [
+          16,
+          24,
+          24
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00024661,
+            "k_rel": 0.00024986,
+            "dq_rel": 0.00022893,
+            "dk_rel": 0.0002257,
+            "q_vs_floor": 0.00023531,
+            "k_vs_floor": 0.00024109,
+            "q_max": 0.00189956,
+            "dq_max": 0.00018077,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.00028597,
+            "k_rel": 0.00028463,
+            "dq_rel": 0.00028527,
+            "dk_rel": 0.0002819,
+            "q_vs_floor": 0.00032364,
+            "k_vs_floor": 0.00032237,
+            "q_max": 0.00194931,
+            "dq_max": 0.00023274,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.67148791,
+            "k_rel": 0.65230779,
+            "dq_rel": 0.68274591,
+            "dk_rel": 0.68811032,
+            "q_vs_floor": 0.67148844,
+            "k_vs_floor": 0.65230679,
+            "q_max": 6.46850204,
+            "dq_max": 0.69301045,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00020814,
+            "k_rel": 0.00020955,
+            "dq_rel": 0.00020396,
+            "dk_rel": 0.00020277,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.00166917,
+            "dq_max": 0.00012201,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00025612,
+            "k_rel": 0.00025391,
+            "dq_rel": 0.00028632,
+            "dk_rel": 0.00028665
+          }
+        }
+      },
+      "bf16_B1_S128_q16_kv4_D128": {
+        "floor": {
+          "q_floor": 0.00166186,
+          "k_floor": 0.00165408,
+          "dq_floor": 0.00165079
+        },
+        "section": [
+          16,
+          24,
+          24
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00196186,
+            "k_rel": 0.00194855,
+            "dq_rel": 0.00187608,
+            "dk_rel": 0.0018726,
+            "q_vs_floor": 0.00186646,
+            "k_vs_floor": 0.00182631,
+            "q_max": 0.0158844,
+            "dq_max": 0.00181842,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.0022712,
+            "k_rel": 0.0022662,
+            "dq_rel": 0.00225764,
+            "dk_rel": 0.00225762,
+            "q_vs_floor": 0.00252571,
+            "k_vs_floor": 0.00252352,
+            "q_max": 0.01690674,
+            "dq_max": 0.00219154,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.68070674,
+            "k_rel": 0.67699088,
+            "dq_rel": 0.68393186,
+            "dk_rel": 0.68266296,
+            "q_vs_floor": 0.68071215,
+            "k_vs_floor": 0.67698757,
+            "q_max": 8.06512451,
+            "dq_max": 0.7545929,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00166186,
+            "k_rel": 0.00165408,
+            "dq_rel": 0.00165079,
+            "dk_rel": 0.00164621,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.0153656,
+            "dq_max": 0.00097656,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00204604,
+            "k_rel": 0.00206056,
+            "dq_rel": 0.00216897,
+            "dk_rel": 0.00218039
+          }
+        }
+      },
+      "bf16_B2_S64_q8_kv2_D64": {
+        "floor": {
+          "q_floor": 0.00166583,
+          "k_floor": 0.0016575,
+          "dq_floor": 0.00164753
+        },
+        "section": [
+          8,
+          12,
+          12
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00195084,
+            "k_rel": 0.00195281,
+            "dq_rel": 0.00185891,
+            "dk_rel": 0.00182456,
+            "q_vs_floor": 0.00182534,
+            "k_vs_floor": 0.00189947,
+            "q_max": 0.01553535,
+            "dq_max": 0.00184178,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.0022416,
+            "k_rel": 0.00225193,
+            "dq_rel": 0.00222955,
+            "dk_rel": 0.00221507,
+            "q_vs_floor": 0.00247105,
+            "k_vs_floor": 0.00251189,
+            "q_max": 0.01837158,
+            "dq_max": 0.0019455,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.67862395,
+            "k_rel": 0.68751965,
+            "dq_rel": 0.68801665,
+            "dk_rel": 0.67370532,
+            "q_vs_floor": 0.67861481,
+            "k_vs_floor": 0.68752502,
+            "q_max": 6.4672066,
+            "dq_max": 0.71120608,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00166583,
+            "k_rel": 0.0016575,
+            "dq_rel": 0.00164753,
+            "dk_rel": 0.00163329,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.01553535,
+            "dq_max": 0.00097656,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00198633,
+            "k_rel": 0.00198536,
+            "dq_rel": 0.002155,
+            "dk_rel": 0.00212395
+          }
+        }
+      },
+      "bf16_B1_S97_q12_kv2_D96": {
+        "floor": {
+          "q_floor": 0.00165797,
+          "k_floor": 0.00166347,
+          "dq_floor": 0.00165066
+        },
+        "section": [
+          16,
+          16,
+          16
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00194506,
+            "k_rel": 0.00196008,
+            "dq_rel": 0.00187188,
+            "dk_rel": 0.00185897,
+            "q_vs_floor": 0.00182061,
+            "k_vs_floor": 0.00183347,
+            "q_max": 0.01531982,
+            "dq_max": 0.00189722,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.00225759,
+            "k_rel": 0.0022554,
+            "dq_rel": 0.00226042,
+            "dk_rel": 0.00224819,
+            "q_vs_floor": 0.00250259,
+            "k_vs_floor": 0.00246915,
+            "q_max": 0.01806641,
+            "dq_max": 0.00190735,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.6278178,
+            "k_rel": 0.63664738,
+            "dq_rel": 0.63308085,
+            "dk_rel": 0.63818518,
+            "q_vs_floor": 0.62781347,
+            "k_vs_floor": 0.63665592,
+            "q_max": 8.60647583,
+            "dq_max": 0.68480301,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00165797,
+            "k_rel": 0.00166347,
+            "dq_rel": 0.00165066,
+            "dk_rel": 0.00163593,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.01318359,
+            "dq_max": 0.00097656,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00203818,
+            "k_rel": 0.00200618,
+            "dq_rel": 0.00217768,
+            "dk_rel": 0.00217405
+          }
+        }
+      },
+      "bf16_B1_S32_q4_kv1_D128": {
+        "floor": {
+          "q_floor": 0.00166362,
+          "k_floor": 0.0016896,
+          "dq_floor": 0.00164062
+        },
+        "section": [
+          16,
+          24,
+          24
+        ],
+        "variants": {
+          "liger": {
+            "q_rel": 0.00194448,
+            "k_rel": 0.00197241,
+            "dq_rel": 0.0018108,
+            "dk_rel": 0.0018106,
+            "q_vs_floor": 0.00181121,
+            "k_vs_floor": 0.00178714,
+            "q_max": 0.01429749,
+            "dq_max": 0.00132751,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "eager": {
+            "q_rel": 0.00222806,
+            "k_rel": 0.00225384,
+            "dq_rel": 0.00218242,
+            "dk_rel": 0.00217823,
+            "q_vs_floor": 0.00241401,
+            "k_vs_floor": 0.00250089,
+            "q_max": 0.01520634,
+            "dq_max": 0.00181055,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "classic_x2": {
+            "q_rel": 0.67151243,
+            "k_rel": 0.65225187,
+            "dq_rel": 0.68262899,
+            "dk_rel": 0.6879828,
+            "q_vs_floor": 0.67149108,
+            "k_vs_floor": 0.65229952,
+            "q_max": 6.44665527,
+            "dq_max": 0.69217682,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "torch_compile": {
+            "q_rel": 0.00166362,
+            "k_rel": 0.0016896,
+            "dq_rel": 0.00164062,
+            "dk_rel": 0.00161039,
+            "q_vs_floor": 0.0,
+            "k_vs_floor": 0.0,
+            "q_max": 0.01318836,
+            "dq_max": 0.00096703,
+            "q_finite": 1.0,
+            "dq_finite": 1.0
+          },
+          "liger_vs_eager": {
+            "q_rel": 0.00190276,
+            "k_rel": 0.00208183,
+            "dq_rel": 0.00208312,
+            "dk_rel": 0.00211241
+          }
+        }
+      }
+    },
+    "edges": {
+      "unsqueeze_dim": {
+        "q_rel": 0.0,
+        "k_rel": 0.0,
+        "bit_equal_q": true
+      },
+      "wrappers": {
+        "functional_vs_apply_q": 0.0,
+        "class_vs_apply_q": 0.0,
+        "functional_vs_apply_k": 0.0
+      },
+      "section2_ignored": {
+        "q_rel": 0.0,
+        "k_rel": 0.0,
+        "dq_rel": 0.0,
+        "bit_equal_q": true
+      },
+      "section_sum_short": {
+        "eager_ok": false,
+        "eager_err": "RuntimeError: split_with_sizes expects split_sizes to sum exactly to 64 (input tensor's size at dimension -1), but got split_sizes=[8, 8, 8]",
+        "classic_x2_ok": false,
+        "classic_x2_err": "RuntimeError: split_with_sizes expects split_sizes to sum exactly to 128 (input tensor's size at dimension -1), but got split_sizes=[16, 16, 16]",
+        "liger_ok": true,
+        "liger_err": null,
+        "q_rel_if_both": null,
+        "liger_implied_W": 48
+      },
+      "all_temporal": {
+        "q_rel_eager": 0.00183955,
+        "dq_rel_eager": 0.00197531,
+        "q_rel_x2": 0.00184097,
+        "dq_rel_x2": 0.00197763
+      },
+      "hf5_recompose": {
+        "vs_eager_q": 0.0,
+        "vs_eager_k": 0.0,
+        "vs_x2_q": 0.68030131,
+        "recomposed_shape": [
+          2,
+          64,
+          128
+        ],
+        "classic_shape": [
+          3,
+          2,
+          64,
+          128
+        ]
+      },
+      "liger_on_recomposed": {
+        "ok": true,
+        "q_rel_vs_eager": 1.00246665,
+        "q_finite": 1.0,
+        "cos_shape": [
+          2,
+          64,
+          128
+        ]
+      },
+      "inplace_contiguous_bhsd": {
+        "q_mutated": false,
+        "k_mutated": false,
+        "q_is_contiguous": true
+      },
+      "view_layout": {
+        "q_bhsd_contiguous": false,
+        "q_transpose_contiguous_same_storage": true,
+        "after_transpose_is_contiguous": true
+      },
+      "inplace_bshd_view": {
+        "q_storage_mutated": true,
+        "k_storage_mutated": true,
+        "q_rel_vs_eager": 0.00196565
+      },
+      "retain_graph": {
+        "fresh_2nd_dq_rel": 0.0,
+        "fresh_bit_equal": true,
+        "reused_dq_rel": 0.97426606,
+        "dq_buffer_mutated_by_bwd": true
+      },
+      "odd_S_gqa": {
+        "q_rel": 0.00202767,
+        "k_rel": 0.00202225,
+        "dq_rel": 0.00218407,
+        "dk_rel": 0.00214636
+      },
+      "inplace_grad_n_kv=1": {
+        "dq_mutated": false,
+        "dk_mutated": true,
+        "q_transpose_contig": false,
+        "k_transpose_contig": true
+      },
+      "inplace_grad_n_q=1": {
+        "dq_mutated": true,
+        "dk_mutated": true,
+        "q_transpose_contig": true,
+        "k_transpose_contig": true
+      }
+    },
+    "memory": {
+      "Qwen2VL-2B-ish": {
+        "liger": {
+          "held_fwd_mib": 1.75,
+          "peak_mib": 6.75,
+          "qk_mib": 1.75,
+          "cos_mib": 0.38
+        },
+        "eager": {
+          "held_fwd_mib": 2.0,
+          "peak_mib": 8.38,
+          "qk_mib": 1.75,
+          "cos_mib": 0.38
+        },
+        "torch_compile": {
+          "held_fwd_mib": 1.88,
+          "peak_mib": 5.38,
+          "qk_mib": 1.75,
+          "cos_mib": 0.38
+        }
+      },
+      "Qwen2VL-7B-ish": {
+        "liger": {
+          "held_fwd_mib": 5.0,
+          "peak_mib": 16.5,
+          "qk_mib": 4.0,
+          "cos_mib": 0.38
+        },
+        "eager": {
+          "held_fwd_mib": 4.25,
+          "peak_mib": 20.12,
+          "qk_mib": 4.0,
+          "cos_mib": 0.38
+        },
+        "torch_compile": {
+          "held_fwd_mib": 5.12,
+          "peak_mib": 13.12,
+          "qk_mib": 4.0,
+          "cos_mib": 0.38
+        }
+      },
+      "long_S_2B": {
+        "liger": {
+          "held_fwd_mib": 7.0,
+          "peak_mib": 27.0,
+          "qk_mib": 7.0,
+          "cos_mib": 1.5
+        },
+        "eager": {
+          "held_fwd_mib": 8.0,
+          "peak_mib": 33.5,
+          "qk_mib": 7.0,
+          "cos_mib": 1.5
+        },
+        "torch_compile": {
+          "held_fwd_mib": 7.5,
+          "peak_mib": 21.5,
+          "qk_mib": 7.0,
+          "cos_mib": 1.5
+        }
+      }
+    },
+    "bandwidth": {
+      "copy": {
+        "mib": 128.0,
+        "ms": 1.17094398,
+        "gbs": 114.62352667
+      },
+      "S256": {
+        "B": 1,
+        "S": 256,
+        "n_q": 16,
+        "n_kv": 4,
+        "D": 128,
+        "bytes_fwd": 3014656,
+        "liger": {
+          "fwd_ms": 0.02568084,
+          "fwd_gbs": 117.3892962,
+          "fb_ms": 0.07207385,
+          "fb_gbs": 78.19890488
+        },
+        "eager": {
+          "fwd_ms": 0.18288472,
+          "fwd_gbs": 16.48391392,
+          "fb_ms": 0.24688549,
+          "fb_gbs": 22.82878617
+        },
+        "compile": {
+          "fwd_ms": 0.033024,
+          "fwd_gbs": 91.28682169,
+          "fb_ms": 0.08345431,
+          "fb_gbs": 67.53510651
+        },
+        "q_vs_eager": 0.00208415,
+        "k_vs_eager": 0.00209738,
+        "q_vs_classic_x2": 0.67887546
+      },
+      "S1024": {
+        "B": 1,
+        "S": 1024,
+        "n_q": 16,
+        "n_kv": 4,
+        "D": 128,
+        "bytes_fwd": 12058624,
+        "liger": {
+          "fwd_ms": 0.04664454,
+          "fwd_gbs": 258.52167222,
+          "fb_ms": 0.14383135,
+          "fb_gbs": 156.74179329
+        },
+        "eager": {
+          "fwd_ms": 0.15786746,
+          "fwd_gbs": 76.38447891,
+          "fb_ms": 0.33253189,
+          "fb_gbs": 67.7961561
+        },
+        "compile": {
+          "fwd_ms": 0.10734354,
+          "fwd_gbs": 112.33674409,
+          "fb_ms": 0.29170163,
+          "fb_gbs": 77.28576752
+        },
+        "q_vs_eager": 0.00220533,
+        "k_vs_eager": 0.00219534,
+        "q_vs_classic_x2": 0.67918624
+      },
+      "S4096": {
+        "B": 1,
+        "S": 4096,
+        "n_q": 16,
+        "n_kv": 4,
+        "D": 128,
+        "bytes_fwd": 48234496,
+        "liger": {
+          "fwd_ms": 0.28070977,
+          "fwd_gbs": 171.83048564,
+          "fb_ms": 0.71869273,
+          "fb_gbs": 125.47439516
+        },
+        "eager": {
+          "fwd_ms": 0.86727923,
+          "fwd_gbs": 55.61587808,
+          "fb_ms": 1.85802539,
+          "fb_gbs": 48.5340709
+        },
+        "compile": {
+          "fwd_ms": 0.41477585,
+          "fwd_gbs": 116.29051118,
+          "fb_ms": 1.06811829,
+          "fb_gbs": 84.4265444
+        },
+        "q_vs_eager": 0.0022461,
+        "k_vs_eager": 0.00225058,
+        "q_vs_classic_x2": 0.67909381
+      }
+    }
+  }
+}

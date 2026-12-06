@@ -13,12 +13,14 @@ Transformers ≥ 5 moved the interleave into `Qwen2VLRotaryEmbedding` itself
 (`recomposition_frequencies`) and dropped `apply_multimodal_rotary_pos_emb`,
 so the public cos/sin is now already-recomposed `(B, S, D)`.
 
-1. Numerics vs fp64 / classic HF M-RoPE for fp32/fp16/bf16 across GQA shapes.
+1. Numerics vs fp64 / half-width eager M-RoPE for fp32/fp16/bf16 across GQA
+   shapes; divergence of the removed HF `mrope_section * 2` helper (~0.6).
 2. API / layout footguns: unused `unsqueeze_dim`; in-place Q/K mutation under
-   BHSD-of-BSHD views; `retain_graph` with reused `dQ`/`dK`; section sum !=
-   D/2; only T/H used, W inferred; new-HF recomposed `(B,S,D)` vs `(3,B,S,D)`.
-3. Held / peak memory and bandwidth vs classic eager M-RoPE and torch.compile
-   at Qwen2-VL-ish GQA shapes.
+   BHSD-of-BSHD views; `retain_graph` with reused `dQ`/`dK`; n_q=1 / n_kv=1
+   makes transpose+contiguous a no-op so backward mutates caller grads;
+   section sum != D/2; only T/H used, W inferred; HF≥5 recomposed `(B,S,D)`.
+3. Held / peak memory and bandwidth vs eager M-RoPE and torch.compile at
+   Qwen2-VL-ish GQA shapes.
 
 Liger-Kernel is imported unmodified from the submodule.
 """
@@ -206,10 +208,12 @@ def make_qk_bshd_view(B, S, n_q, n_kv, D, dtype, seed=SEED):
     return q, k, dq, dk, q_bshd, k_bshd
 
 
-def classic_hf_mrope(q, k, cos, sin, mrope_section, unsqueeze_dim=1):
+def classic_hf_mrope_x2(q, k, cos, sin, mrope_section, unsqueeze_dim=1):
     """Pre-transformers-5 `apply_multimodal_rotary_pos_emb` (removed in 5.x).
 
-    cos/sin: (3, B, S, D). Section is doubled then used to interleave modalities.
+    Doubles `mrope_section` and interleaves on the already-duplicated `(3,B,S,D)`
+    table. That is NOT the same as half-width interleave + re-duplicate when the
+    three modality planes differ (rel L2 ~0.6); kept as a regression probe.
     """
     section = [2 * s for s in mrope_section]
     cos_i = torch.cat(
@@ -225,8 +229,35 @@ def classic_hf_mrope(q, k, cos, sin, mrope_section, unsqueeze_dim=1):
     return q_out, k_out
 
 
+def eager_mrope(q, k, cos, sin, mrope_section, unsqueeze_dim=1):
+    """Half-width section interleave then duplicate — matches Liger and HF≥5.
+
+    Liger's Triton kernel indexes `mrope_section` on the left half of each
+    modality plane and applies the same cos/sin to both halves via rotate-half.
+    Transformers≥5 does the same interleave inside
+    `Qwen2VLRotaryEmbedding.recomposition_frequencies` before a plain Llama
+    `apply_rotary_pos_emb`.
+    """
+    half = cos.shape[-1] // 2
+    c_half = cos[..., :half]
+    s_half = sin[..., :half]
+    c = torch.cat(
+        [m[i % 3] for i, m in enumerate(c_half.split(mrope_section, dim=-1))],
+        dim=-1,
+    )
+    s = torch.cat(
+        [m[i % 3] for i, m in enumerate(s_half.split(mrope_section, dim=-1))],
+        dim=-1,
+    )
+    cos_i = torch.cat((c, c), dim=-1).unsqueeze(unsqueeze_dim)
+    sin_i = torch.cat((s, s), dim=-1).unsqueeze(unsqueeze_dim)
+    q_out = (q * cos_i) + (rotate_half(q) * sin_i)
+    k_out = (k * cos_i) + (rotate_half(k) * sin_i)
+    return q_out, k_out
+
+
 def fp64_mrope(q, k, cos, sin, mrope_section):
-    return classic_hf_mrope(
+    return eager_mrope(
         q.double(),
         k.double(),
         cos.double(),
@@ -236,15 +267,10 @@ def fp64_mrope(q, k, cos, sin, mrope_section):
 
 
 def recompose_like_hf5(cos3, sin3, mrope_section):
-    """Mimic transformers≥5 `Qwen2VLRotaryEmbedding.recomposition_frequencies`.
-
-    Operates on the left-half freqs then duplicates, producing (B, S, D).
-    """
+    """Mimic transformers≥5 `recomposition_frequencies` → `(B, S, D)`."""
     half = cos3.shape[-1] // 2
-    # Work on left half of each modality plane: (3, B, S, half)
     c_half = cos3[..., :half]
     s_half = sin3[..., :half]
-    # HF splits the half-width by mrope_section (not *2).
     c = torch.cat(
         [m[i % 3] for i, m in enumerate(c_half.split(mrope_section, dim=-1))],
         dim=-1,
@@ -270,7 +296,9 @@ def run_variant(fn, q, k, cos, sin, mrope_section, dq, dk, unsqueeze_dim=1):
     qq = q.detach().clone().requires_grad_(True)
     kk = k.detach().clone().requires_grad_(True)
     oq, ok = fn(qq, kk, cos, sin, mrope_section, unsqueeze_dim)
-    torch.autograd.backward((oq, ok), (dq, dk))
+    # Clone grad buffers: when n_q==1 or n_kv==1, Liger's transpose+contiguous
+    # is a no-op and the in-place backward mutates the caller's dq/dk.
+    torch.autograd.backward((oq, ok), (dq.clone(), dk.clone()))
     return oq.detach(), ok.detach(), qq.grad.detach(), kk.grad.detach()
 
 
@@ -312,14 +340,15 @@ def sec_numerics():
             variants = {}
             for name, fn in (
                 ("liger", liger),
-                ("classic_hf", classic_hf_mrope),
+                ("eager", eager_mrope),
+                ("classic_x2", classic_hf_mrope_x2),
             ):
                 oq, ok, dqq, dkk = run_variant(fn, q, k, cos, sin, section, dq, dk)
                 variants[name] = pack(oq, ok, dqq, dkk, oq_ref, ok_ref, dq_ref, dk_ref, dt)
                 cleanup()
 
             try:
-                compiled = torch.compile(classic_hf_mrope, fullgraph=True)
+                compiled = torch.compile(eager_mrope, fullgraph=True)
                 oq, ok, dqq, dkk = run_variant(compiled, q, k, cos, sin, section, dq, dk)
                 variants["torch_compile"] = pack(
                     oq, ok, dqq, dkk, oq_ref, ok_ref, dq_ref, dk_ref, dt
@@ -328,16 +357,16 @@ def sec_numerics():
                 variants["torch_compile"] = {"error": err_text(exc)}
             cleanup()
 
-            # Cross-check liger vs classic HF directly
+            # Cross-check liger vs eager half-interleave
             oq_l, ok_l, dq_l, dk_l = run_variant(liger, q, k, cos, sin, section, dq, dk)
-            oq_h, ok_h, dq_h, dk_h = run_variant(
-                classic_hf_mrope, q, k, cos, sin, section, dq, dk
+            oq_e, ok_e, dq_e, dk_e = run_variant(
+                eager_mrope, q, k, cos, sin, section, dq, dk
             )
-            variants["liger_vs_classic"] = {
-                "q_rel": rel(oq_l, oq_h),
-                "k_rel": rel(ok_l, ok_h),
-                "dq_rel": rel(dq_l, dq_h),
-                "dk_rel": rel(dk_l, dk_h),
+            variants["liger_vs_eager"] = {
+                "q_rel": rel(oq_l, oq_e),
+                "k_rel": rel(ok_l, ok_e),
+                "dq_rel": rel(dq_l, dq_e),
+                "dk_rel": rel(dk_l, dk_e),
             }
             cleanup()
 
@@ -350,7 +379,7 @@ def sec_numerics():
             for vname, v in variants.items():
                 if "error" in v:
                     rows.append((dname, S, D, vname, "ERR", v["error"], "-", "-"))
-                elif vname == "liger_vs_classic":
+                elif vname == "liger_vs_eager":
                     rows.append(
                         (
                             dname,
@@ -454,29 +483,38 @@ def sec_edges():
     )
     cleanup()
 
-    # Classic HF requires sum(section)*2 == D; Liger fills remainder as width.
-    # section sum < D/2 → Liger still runs (W larger); classic HF split fails or mismatches.
+    # Eager / classic_x2 require sum(section) == D/2 (split sizes); Liger fills
+    # the remainder as width and still runs when the sum is short.
     sec_short = [8, 8, 8]  # sum 24 < 64
     try:
-        oq_h, ok_h = classic_hf_mrope(q, k, cos, sin, sec_short)
-        hf_ok = True
-        hf_err = None
+        oq_e, ok_e = eager_mrope(q, k, cos, sin, sec_short)
+        eager_ok = True
+        eager_err = None
     except Exception as exc:
-        oq_h = ok_h = None
-        hf_ok = False
-        hf_err = err_text(exc)
+        oq_e = ok_e = None
+        eager_ok = False
+        eager_err = err_text(exc)
+    try:
+        oq_x, ok_x = classic_hf_mrope_x2(q, k, cos, sin, sec_short)
+        x2_ok = True
+        x2_err = None
+    except Exception as exc:
+        x2_ok = False
+        x2_err = err_text(exc)
     try:
         oq_l, ok_l = liger(q.clone(), k.clone(), cos, sin, sec_short)
         lig_ok = True
         lig_err = None
-        vs = rel(oq_l, oq_h) if hf_ok else None
+        vs = rel(oq_l, oq_e) if eager_ok else None
     except Exception as exc:
         lig_ok = False
         lig_err = err_text(exc)
         vs = None
     data["section_sum_short"] = {
-        "hf_ok": hf_ok,
-        "hf_err": hf_err,
+        "eager_ok": eager_ok,
+        "eager_err": eager_err,
+        "classic_x2_ok": x2_ok,
+        "classic_x2_err": x2_err,
         "liger_ok": lig_ok,
         "liger_err": lig_err,
         "q_rel_if_both": vs,
@@ -485,73 +523,77 @@ def sec_edges():
     rows.append(
         (
             "section sum < D/2",
-            "hf/liger/rel",
-            f"hf={hf_ok}",
-            f"liger={lig_ok}",
-            vs if vs is not None else (lig_err or hf_err or "-"),
+            "eager/x2/liger",
+            f"eager={eager_ok}",
+            f"x2={x2_ok}",
+            f"liger={lig_ok} rel={vs}" if vs is not None else (lig_err or eager_err or x2_err or "-"),
         )
     )
     cleanup()
 
-    # All-temporal section: [D/2, 0, 0] — Liger W=0, H=0
+    # All-temporal section: [D/2, 0, 0] — Liger W=0, H=0; matches eager and x2
     sec_t = [D // 2, 0, 0]
     oq_l, ok_l, dq_l, dk_l = run_variant(liger, q, k, cos, sin, sec_t, dq, dk)
-    oq_h, ok_h, dq_h, dk_h = run_variant(classic_hf_mrope, q, k, cos, sin, sec_t, dq, dk)
+    oq_e, ok_e, dq_e, dk_e = run_variant(eager_mrope, q, k, cos, sin, sec_t, dq, dk)
+    oq_x, ok_x, dq_x, dk_x = run_variant(classic_hf_mrope_x2, q, k, cos, sin, sec_t, dq, dk)
     data["all_temporal"] = {
-        "q_rel": rel(oq_l, oq_h),
-        "dq_rel": rel(dq_l, dq_h),
-        "dk_rel": rel(dk_l, dk_h),
+        "q_rel_eager": rel(oq_l, oq_e),
+        "dq_rel_eager": rel(dq_l, dq_e),
+        "q_rel_x2": rel(oq_l, oq_x),
+        "dq_rel_x2": rel(dq_l, dq_x),
     }
     rows.append(
         (
             "all-temporal section",
-            "q/dq/dk vs HF",
-            data["all_temporal"]["q_rel"],
-            data["all_temporal"]["dq_rel"],
-            data["all_temporal"]["dk_rel"],
+            "vs eager / vs x2",
+            data["all_temporal"]["q_rel_eager"],
+            data["all_temporal"]["dq_rel_eager"],
+            data["all_temporal"]["q_rel_x2"],
         )
     )
     cleanup()
 
-    # New HF path: recompose to (B,S,D) then Llama apply — should match classic
-    # when fed the same 3-plane table. Liger still wants (3,B,S,D).
+    # HF≥5 recompose to (B,S,D) then Llama apply == eager on (3,B,S,D).
+    # Old x2 path diverges (~0.6) when modality planes differ.
     cos_r, sin_r = recompose_like_hf5(cos.float(), sin.float(), section)
     cos_r, sin_r = cos_r.to(q.dtype), sin_r.to(q.dtype)
     oq_new, ok_new = llama_apply(q, k, cos_r, sin_r)
-    oq_old, ok_old = classic_hf_mrope(q, k, cos, sin, section)
-    data["hf5_recompose_vs_classic"] = {
-        "q_rel": rel(oq_new, oq_old),
-        "k_rel": rel(ok_new, ok_old),
+    oq_e, ok_e = eager_mrope(q, k, cos, sin, section)
+    oq_x, ok_x = classic_hf_mrope_x2(q, k, cos, sin, section)
+    data["hf5_recompose"] = {
+        "vs_eager_q": rel(oq_new, oq_e),
+        "vs_eager_k": rel(ok_new, ok_e),
+        "vs_x2_q": rel(oq_new, oq_x),
         "recomposed_shape": list(cos_r.shape),
         "classic_shape": list(cos.shape),
     }
     rows.append(
         (
-            "HF5 recompose vs classic",
-            "q/k",
-            data["hf5_recompose_vs_classic"]["q_rel"],
-            data["hf5_recompose_vs_classic"]["k_rel"],
-            str(data["hf5_recompose_vs_classic"]["recomposed_shape"]),
+            "HF5 recompose",
+            "vs eager / vs x2",
+            data["hf5_recompose"]["vs_eager_q"],
+            data["hf5_recompose"]["vs_x2_q"],
+            str(data["hf5_recompose"]["recomposed_shape"]),
         )
     )
     cleanup()
 
-    # Pass recomposed (B,S,D) into Liger — wrong rank / wrong layout.
+    # Pass recomposed (B,S,D) into Liger — wrong rank; may run with NaNs.
     try:
         oq_bad, ok_bad = liger(q.clone(), k.clone(), cos_r, sin_r, section)
-        # If it somehow runs, compare (should be wildly wrong or crash).
         data["liger_on_recomposed"] = {
             "ok": True,
-            "q_rel_vs_classic": rel(oq_bad, oq_old),
+            "q_rel_vs_eager": rel(oq_bad, oq_e),
+            "q_finite": finite_frac(oq_bad),
             "cos_shape": list(cos_r.shape),
         }
         rows.append(
             (
                 "liger on HF5 (B,S,D)",
-                "ran",
-                data["liger_on_recomposed"]["q_rel_vs_classic"],
+                "rel/finite",
+                data["liger_on_recomposed"]["q_rel_vs_eager"],
+                data["liger_on_recomposed"]["q_finite"],
                 str(list(cos_r.shape)),
-                "-",
             )
         )
     except Exception as exc:
@@ -599,8 +641,15 @@ def sec_edges():
     data["inplace_bshd_view"] = {
         "q_storage_mutated": not bool(torch.equal(q_bshd, q_bshd_before)),
         "k_storage_mutated": not bool(torch.equal(k_bshd, k_bshd_before)),
-        "q_rel_vs_classic": rel(
-            oq_v, classic_hf_mrope(q_bshd_before.transpose(1, 2), k_bshd_before.transpose(1, 2), cos_v, sin_v, section)[0]
+        "q_rel_vs_eager": rel(
+            oq_v,
+            eager_mrope(
+                q_bshd_before.transpose(1, 2),
+                k_bshd_before.transpose(1, 2),
+                cos_v,
+                sin_v,
+                section,
+            )[0],
         ),
     }
     rows.append(
@@ -609,37 +658,40 @@ def sec_edges():
             "storage mutated",
             data["inplace_bshd_view"]["q_storage_mutated"],
             data["inplace_bshd_view"]["k_storage_mutated"],
-            data["inplace_bshd_view"]["q_rel_vs_classic"],
+            data["inplace_bshd_view"]["q_rel_vs_eager"],
         )
     )
     cleanup()
 
-    # retain_graph: fresh vs reused dQ/dK from randn_like(liger out)
+    # retain_graph: clone grads BEFORE first backward (backward is in-place on dq/dk)
     q0, k0, _, _ = make_qk(B, S, n_q, n_kv, D, torch.float32)
     cos0, sin0 = make_cos_sin_3plane(B, S, D, torch.float32)
     qq = q0.detach().clone().requires_grad_(True)
     kk = k0.detach().clone().requires_grad_(True)
     oq, ok = liger(qq, kk, cos0, sin0, section)
-    dq1 = torch.randn_like(oq)
-    dk1 = torch.randn_like(ok)
+    dq_seed = torch.randn_like(oq)
+    dk_seed = torch.randn_like(ok)
+    dq1 = dq_seed.clone()
+    dk1 = dk_seed.clone()
     torch.autograd.backward((oq, ok), (dq1, dk1), retain_graph=True)
     gq1, gk1 = qq.grad.detach().clone(), kk.grad.detach().clone()
+    dq1_after = dq1.detach().clone()
     qq.grad = None
     kk.grad = None
-    # Fresh grads
-    dq2 = dq1.clone()
-    dk2 = dk1.clone()
+    # Fresh grads from the same seed
+    dq2 = dq_seed.clone()
+    dk2 = dk_seed.clone()
     torch.autograd.backward((oq, ok), (dq2, dk2), retain_graph=True)
     gq2, gk2 = qq.grad.detach().clone(), kk.grad.detach().clone()
     qq.grad = None
     kk.grad = None
-    # Reuse same grad buffers (may already be inverse-rotated in place)
+    # Reuse post-first-backward grad buffers (already inverse-rotated in place)
     torch.autograd.backward((oq, ok), (dq1, dk1))
     data["retain_graph"] = {
         "fresh_2nd_dq_rel": rel(gq2, gq1),
         "fresh_bit_equal": bool(torch.equal(gq2, gq1)),
         "reused_dq_rel": rel(qq.grad, gq1),
-        "dq_buffer_mutated": not bool(torch.equal(dq1, dq2)),
+        "dq_buffer_mutated_by_bwd": not bool(torch.equal(dq1_after, dq_seed)),
     }
     rows.append(
         (
@@ -647,32 +699,60 @@ def sec_edges():
             "fresh/reused/mut",
             data["retain_graph"]["fresh_2nd_dq_rel"],
             data["retain_graph"]["reused_dq_rel"],
-            data["retain_graph"]["dq_buffer_mutated"],
+            data["retain_graph"]["dq_buffer_mutated_by_bwd"],
         )
     )
     cleanup()
 
-    # Non-power-of-two head counts / dims already in NUM_SHAPES; stress odd S + GQA
+    # Odd S + GQA stress
     q, k, dq, dk = make_qk(1, 131, 28, 4, 128, torch.bfloat16)
     cos, sin = make_cos_sin_3plane(1, 131, 128, torch.bfloat16)
     oq_l, ok_l, dq_l, dk_l = run_variant(liger, q, k, cos, sin, section, dq, dk)
-    oq_h, ok_h, dq_h, dk_h = run_variant(classic_hf_mrope, q, k, cos, sin, section, dq, dk)
+    oq_e, ok_e, dq_e, dk_e = run_variant(eager_mrope, q, k, cos, sin, section, dq, dk)
     data["odd_S_gqa"] = {
-        "q_rel": rel(oq_l, oq_h),
-        "k_rel": rel(ok_l, ok_h),
-        "dq_rel": rel(dq_l, dq_h),
-        "dk_rel": rel(dk_l, dk_h),
+        "q_rel": rel(oq_l, oq_e),
+        "k_rel": rel(ok_l, ok_e),
+        "dq_rel": rel(dq_l, dq_e),
+        "dk_rel": rel(dk_l, dk_e),
     }
     rows.append(
         (
             "S=131 GQA 28/4",
-            "q/k/dq vs HF",
+            "q/k/dq vs eager",
             data["odd_S_gqa"]["q_rel"],
             data["odd_S_gqa"]["k_rel"],
             data["odd_S_gqa"]["dq_rel"],
         )
     )
     cleanup()
+
+    # n_q=1 / n_kv=1: transpose(1,2) of contiguous BHSD is itself contiguous, so
+    # Liger's in-place backward mutates the caller's grad buffers (MQA / tiny GQA).
+    for label, n_q, n_kv in (("n_kv=1", 8, 1), ("n_q=1", 1, 1)):
+        q, k, dq, dk = make_qk(2, 64, n_q, n_kv, 128, torch.float32)
+        cos, sin = make_cos_sin_3plane(2, 64, 128, torch.float32)
+        dq_before = dq.clone()
+        dk_before = dk.clone()
+        qq = q.clone().requires_grad_(True)
+        kk = k.clone().requires_grad_(True)
+        oq, ok = liger(qq, kk, cos, sin, section)
+        torch.autograd.backward((oq, ok), (dq, dk))  # intentionally uncloned
+        data[f"inplace_grad_{label}"] = {
+            "dq_mutated": not bool(torch.equal(dq, dq_before)),
+            "dk_mutated": not bool(torch.equal(dk, dk_before)),
+            "q_transpose_contig": bool(q.transpose(1, 2).is_contiguous()),
+            "k_transpose_contig": bool(k.transpose(1, 2).is_contiguous()),
+        }
+        rows.append(
+            (
+                f"inplace grad {label}",
+                "dq/dk mutated",
+                data[f"inplace_grad_{label}"]["dq_mutated"],
+                data[f"inplace_grad_{label}"]["dk_mutated"],
+                f"qT={data[f'inplace_grad_{label}']['q_transpose_contig']} kT={data[f'inplace_grad_{label}']['k_transpose_contig']}",
+            )
+        )
+        cleanup()
 
     return {"table": table(["case", "metric", "a", "b", "c"], rows), "data": data}
 
@@ -707,7 +787,7 @@ def sec_memory():
     data = {}
     compiled = None
     try:
-        compiled = torch.compile(classic_hf_mrope, fullgraph=True)
+        compiled = torch.compile(eager_mrope, fullgraph=True)
     except Exception:
         pass
     for name, B, S, n_q, n_kv, D, section in MEM_SHAPES:
@@ -715,16 +795,21 @@ def sec_memory():
         cos, sin = make_cos_sin_3plane(B, S, D, torch.bfloat16)
         if compiled is not None:
             try:
-                # Warm compile on a tiny slice
-                qs, ks = q[:, :, :8, :16], k[:, :, :8, :16]
-                cs, ss = cos[:, :, :8, :16], sin[:, :, :8, :16]
-                # section scaled? just skip warm if shapes don't match section
-                run_variant(compiled, q[:, :, :4, :], k[:, :, :4, :], cos[:, :, :4, :], sin[:, :, :4, :], section, dq[:, :, :4, :], dk[:, :, :4, :])
+                run_variant(
+                    compiled,
+                    q[:, :, :4, :],
+                    k[:, :, :4, :],
+                    cos[:, :, :4, :],
+                    sin[:, :, :4, :],
+                    section,
+                    dq[:, :, :4, :],
+                    dk[:, :, :4, :],
+                )
             except Exception:
                 pass
         cleanup()
         entry = {}
-        variants = [("liger", liger), ("classic_hf", classic_hf_mrope)]
+        variants = [("liger", liger), ("eager", eager_mrope)]
         if compiled is not None:
             variants.append(("torch_compile", compiled))
         for vname, fn in variants:
@@ -769,15 +854,14 @@ def sec_bandwidth():
 
     compiled = None
     try:
-        compiled = torch.compile(classic_hf_mrope, fullgraph=True)
+        compiled = torch.compile(eager_mrope, fullgraph=True)
     except Exception:
         pass
 
-    section = [16, 24, 24]
     for label, B, S, n_q, n_kv, D, section in BW_SHAPES:
         q, k, dq, dk = make_qk(B, S, n_q, n_kv, D, torch.bfloat16)
         cos, sin = make_cos_sin_3plane(B, S, D, torch.bfloat16)
-        # Payload: read Q+K+cos+sin (3 planes), write Q+K ≈ 2*(Q+K) + 2*3*(B*S*D)
+        # Payload: read Q+K+cos+sin (3 planes), write Q+K
         bytes_fwd = (
             (q.numel() + k.numel()) * q.element_size() * 2
             + cos.numel() * cos.element_size()
@@ -809,7 +893,7 @@ def sec_bandwidth():
             gbs = (bytes_fb / 1e9) / (ms / 1e3)
             return ms, gbs
 
-        variants = [("liger", liger), ("classic_hf", classic_hf_mrope)]
+        variants = [("liger", liger), ("eager", eager_mrope)]
         if compiled is not None:
             variants.append(("compile", compiled))
         for vname, fn in variants:
@@ -824,9 +908,11 @@ def sec_bandwidth():
 
         try:
             oq_l, ok_l, _, _ = run_variant(liger, q, k, cos, sin, section, dq, dk)
-            oq_h, ok_h = classic_hf_mrope(q, k, cos, sin, section)
-            entry["q_vs_classic"] = rel(oq_l, oq_h)
-            entry["k_vs_classic"] = rel(ok_l, ok_h)
+            oq_e, ok_e = eager_mrope(q, k, cos, sin, section)
+            oq_x, ok_x = classic_hf_mrope_x2(q, k, cos, sin, section)
+            entry["q_vs_eager"] = rel(oq_l, oq_e)
+            entry["k_vs_eager"] = rel(ok_l, ok_e)
+            entry["q_vs_classic_x2"] = rel(oq_l, oq_x)
         except Exception as exc:
             entry["spot_error"] = err_text(exc)
         data[label] = entry
