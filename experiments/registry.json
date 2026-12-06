@@ -379,6 +379,16 @@
       "device": "cuda",
       "date": "2026-12-05",
       "status": "done"
+    },
+    {
+      "id": "0039",
+      "slug": "liger-qwen2vl-mrope",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/qwen2vl_mrope.py (LigerQwen2VLMRopeFunction / qwen2vl_mrope_forward / qwen2vl_mrope_backward) + transformers/qwen2vl_mrope.py",
+      "topic": "Qwen2-VL multimodal RoPE: half-width section interleave (HF≥5) vs removed apply_multimodal_rotary_pos_emb (mrope_section*2); (3,B,S,D) vs recomposed (B,S,D); unsqueeze_dim / section[2] ignored; short section sum; in-place Q/K and n_q=1/n_kv=1 grad mutation; retain_graph; numerics and memory/bandwidth vs eager / torch.compile",
+      "device": "cuda",
+      "date": "2026-12-06",
+      "status": "done"
     }
   ]
 }
