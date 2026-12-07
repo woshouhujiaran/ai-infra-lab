@@ -389,6 +389,16 @@
       "device": "cuda",
       "date": "2026-12-06",
       "status": "done"
+    },
+    {
+      "id": "0040",
+      "slug": "liger-llama4-rope",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/llama4_rope.py (LigerLlama4RopeFunction / llama4_rope_forward) + transformers/llama4_rope.py",
+      "topic": "Llama4 complex freqs_cis RoPE: numerics vs HF apply_rotary_emb / fp64; view_as_real vs complex layout; imag_sign=-1 conjugate backward and round-trip; B>1 per-batch position_ids reshape+truncate; real (imag-dropped) fused vs vision fallback; short freqs; in-place BSHD and retain_graph; head-parallel GQA grid; memory/bandwidth vs eager / torch.compile",
+      "device": "cuda",
+      "date": "2026-12-07",
+      "status": "done"
     }
   ]
 }

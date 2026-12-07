@@ -41,6 +41,6 @@ Candidates for the daily run. Pick the first unchecked item that installs on Win
 - [x] linkedin/Liger-Kernel ReLU² (`LigerReLUSquaredFunction`): Nemotron `relu2` — numerics vs fp64 / eager / `torch.compile`, NaN→0 via `tl.maximum`, fp16 `x²` overflow, 65536-column limit, raw-forward stride footgun, memory/bandwidth vs eager at Nemotron-ish widths (0037)
 - [x] linkedin/Liger-Kernel Attention Residuals (`LigerAttnResFunction`): Kimi depth-softmax residual — numerics vs fp64/eager, N=1 / uniform / one-hot, NaN/Inf, atomic_add dW determinism, MAX_BLOCKS padding, strided V / flat NBT layouts, memory/bandwidth vs eager (0038)
 - [x] linkedin/Liger-Kernel Qwen2-VL M-RoPE (`LigerQwen2VLMRopeFunction`): half-width section interleave vs removed HF `mrope_section*2`, `(3,B,S,D)` vs HF≥5 recomposed `(B,S,D)`, in-place Q/K and `n_q=1`/`n_kv=1` grad mutation, `retain_graph`, memory/bandwidth vs eager / `torch.compile` (0039)
-- [ ] linkedin/Liger-Kernel Llama4 RoPE (`llama4_rope`): complex freqs layout, imag_sign backward, head-parallel grid vs plain Liger RoPE (0024) / M-RoPE (0039)
+- [x] linkedin/Liger-Kernel Llama4 RoPE (`llama4_rope`): complex freqs layout, imag_sign backward, head-parallel grid vs plain Liger RoPE (0024) / M-RoPE (0039) (0040)
 - [ ] linkedin/Liger-Kernel fused linear JSD (`fused_linear_jsd`): chunk_mem_const / out_dtype fp32 logits vs separate LM-head + JSD (0009 / 0025)
 - [ ] linkedin/Liger-Kernel GRPO loss (`grpo_loss` / `fused_selective_log_softmax`): GRPO/DAPO/CISPO variants, temperature, mask, memory vs eager TRL-style
