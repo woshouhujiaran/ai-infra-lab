@@ -369,7 +369,10 @@ def sec_edges():
     freqs = make_freqs(1, 48, 64)
     oq_f, ok_f = llama4_rope_forward(q.clone(), k.clone(), freqs, imag_sign=1.0)
     oq_b, ok_b = llama4_rope_forward(q.clone(), k.clone(), freqs, imag_sign=-1.0)
-    oq_c, ok_c = llama4_rope_forward(q.clone(), k.clone(), torch.conj(freqs), imag_sign=1.0)
+    # resolve_conj(): view_as_real rejects unresolved conjugate tensors.
+    oq_c, ok_c = llama4_rope_forward(
+        q.clone(), k.clone(), torch.conj(freqs).resolve_conj(), imag_sign=1.0
+    )
     # Round-trip: forward then imag_sign=-1 on output should recover input (unit-modulus cis).
     mid_q, mid_k = llama4_rope_forward(q.clone(), k.clone(), freqs, imag_sign=1.0)
     back_q, back_k = llama4_rope_forward(mid_q.clone(), mid_k.clone(), freqs, imag_sign=-1.0)

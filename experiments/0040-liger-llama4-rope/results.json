@@ -1,0 +1,970 @@
+{
+  "id": "0040",
+  "slug": "liger-llama4-rope",
+  "upstream_commit": "1ab779ff0990d205e6003fa34c7618f0e8c50337",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib": 0,
+    "utilization_percent": 0,
+    "temperature_c": 49,
+    "memory_fraction_cap": 0.6,
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "seed": 0,
+  "elapsed_s": 28.5,
+  "peak_mib": 718.0,
+  "sections": {
+    "numerics": {
+      "fp32_B1_S128_q16_k4_D128": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 3e-08
+        },
+        "liger": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.5e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.5e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.5e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            128,
+            64,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp32_B2_S64_q8_k2_D64": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 3e-08
+        },
+        "liger": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 3.4e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 3.4e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 3.4e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            64,
+            32,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp32_B1_S97_q12_k2_D96": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 2e-08,
+          "dq_floor": 3e-08
+        },
+        "liger": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.3e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.3e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.3e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            97,
+            48,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp32_B1_S32_q4_k1_D128": {
+        "floor": {
+          "q_floor": 3e-08,
+          "k_floor": 3e-08,
+          "dq_floor": 2e-08
+        },
+        "liger": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.3e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.3e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 3e-08,
+          "k_rel": 3e-08,
+          "dq_rel": 3e-08,
+          "dk_rel": 3e-08,
+          "q_vs_floor": 3e-08,
+          "k_vs_floor": 3e-08,
+          "q_max": 2.3e-07,
+          "dq_max": 3e-08,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            32,
+            64,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp16_B1_S128_q16_k4_D128": {
+        "floor": {
+          "q_floor": 0.00020644,
+          "k_floor": 0.00020695,
+          "dq_floor": 0.00020641
+        },
+        "liger": {
+          "q_rel": 0.00020644,
+          "k_rel": 0.00020695,
+          "dq_rel": 0.00020641,
+          "dk_rel": 0.00020641,
+          "q_vs_floor": 3.86e-06,
+          "k_vs_floor": 0.0,
+          "q_max": 0.0018174,
+          "dq_max": 0.00012203,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00020644,
+          "k_rel": 0.00020695,
+          "dq_rel": 0.00020641,
+          "dk_rel": 0.00020641,
+          "q_vs_floor": 3.86e-06,
+          "k_vs_floor": 0.0,
+          "q_max": 0.0018174,
+          "dq_max": 0.00012203,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00020644,
+          "k_rel": 0.00020695,
+          "dq_rel": 0.00020641,
+          "dk_rel": 0.00020641,
+          "q_vs_floor": 3.86e-06,
+          "k_vs_floor": 0.0,
+          "q_max": 0.0018174,
+          "dq_max": 0.00012203,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            128,
+            64,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp16_B2_S64_q8_k2_D64": {
+        "floor": {
+          "q_floor": 0.0002068,
+          "k_floor": 0.00020508,
+          "dq_floor": 0.00020566
+        },
+        "liger": {
+          "q_rel": 0.0002068,
+          "k_rel": 0.00020508,
+          "dq_rel": 0.00020566,
+          "dk_rel": 0.00020417,
+          "q_vs_floor": 1.91e-06,
+          "k_vs_floor": 4.8e-07,
+          "q_max": 0.00178887,
+          "dq_max": 0.00012165,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.0002068,
+          "k_rel": 0.00020508,
+          "dq_rel": 0.00020566,
+          "dk_rel": 0.00020417,
+          "q_vs_floor": 1.91e-06,
+          "k_vs_floor": 4.8e-07,
+          "q_max": 0.00178887,
+          "dq_max": 0.00012165,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.0002068,
+          "k_rel": 0.00020508,
+          "dq_rel": 0.00020566,
+          "dk_rel": 0.00020417,
+          "q_vs_floor": 1.91e-06,
+          "k_vs_floor": 4.8e-07,
+          "q_max": 0.00178887,
+          "dq_max": 0.00012165,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            64,
+            32,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp16_B1_S97_q12_k2_D96": {
+        "floor": {
+          "q_floor": 0.00020527,
+          "k_floor": 0.00020585,
+          "dq_floor": 0.00020498
+        },
+        "liger": {
+          "q_rel": 0.00020527,
+          "k_rel": 0.00020585,
+          "dq_rel": 0.00020498,
+          "dk_rel": 0.0002058,
+          "q_vs_floor": 4.13e-06,
+          "k_vs_floor": 0.0,
+          "q_max": 0.00188303,
+          "dq_max": 0.00012194,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00020527,
+          "k_rel": 0.00020585,
+          "dq_rel": 0.00020498,
+          "dk_rel": 0.0002058,
+          "q_vs_floor": 4.13e-06,
+          "k_vs_floor": 0.0,
+          "q_max": 0.00188303,
+          "dq_max": 0.00012194,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00020527,
+          "k_rel": 0.00020585,
+          "dq_rel": 0.00020498,
+          "dk_rel": 0.0002058,
+          "q_vs_floor": 4.13e-06,
+          "k_vs_floor": 0.0,
+          "q_max": 0.00188303,
+          "dq_max": 0.00012194,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            97,
+            48,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "fp16_B1_S32_q4_k1_D128": {
+        "floor": {
+          "q_floor": 0.00020571,
+          "k_floor": 0.00020766,
+          "dq_floor": 0.00020205
+        },
+        "liger": {
+          "q_rel": 0.00020571,
+          "k_rel": 0.00020766,
+          "dq_rel": 0.00020205,
+          "dk_rel": 0.00020305,
+          "q_vs_floor": 6e-08,
+          "k_vs_floor": 0.0,
+          "q_max": 0.00154693,
+          "dq_max": 0.00012192,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00020571,
+          "k_rel": 0.00020766,
+          "dq_rel": 0.00020205,
+          "dk_rel": 0.00020305,
+          "q_vs_floor": 6e-08,
+          "k_vs_floor": 0.0,
+          "q_max": 0.00154693,
+          "dq_max": 0.00012192,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00020571,
+          "k_rel": 0.00020766,
+          "dq_rel": 0.00020205,
+          "dk_rel": 0.00020305,
+          "q_vs_floor": 6e-08,
+          "k_vs_floor": 0.0,
+          "q_max": 0.00154693,
+          "dq_max": 0.00012192,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            32,
+            64,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "bf16_B1_S128_q16_k4_D128": {
+        "floor": {
+          "q_floor": 0.00164426,
+          "k_floor": 0.00164302,
+          "dq_floor": 0.0016351
+        },
+        "liger": {
+          "q_rel": 0.00164426,
+          "k_rel": 0.00164302,
+          "dq_rel": 0.0016351,
+          "dk_rel": 0.00163858,
+          "q_vs_floor": 7.63e-06,
+          "k_vs_floor": 1.2e-07,
+          "q_max": 0.01479944,
+          "dq_max": 0.00097638,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00164426,
+          "k_rel": 0.00164302,
+          "dq_rel": 0.0016351,
+          "dk_rel": 0.00163858,
+          "q_vs_floor": 7.63e-06,
+          "k_vs_floor": 1.2e-07,
+          "q_max": 0.01479944,
+          "dq_max": 0.00097638,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00164426,
+          "k_rel": 0.00164302,
+          "dq_rel": 0.0016351,
+          "dk_rel": 0.00163858,
+          "q_vs_floor": 7.63e-06,
+          "k_vs_floor": 1.2e-07,
+          "q_max": 0.01479944,
+          "dq_max": 0.00097638,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            128,
+            64,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "bf16_B2_S64_q8_k2_D64": {
+        "floor": {
+          "q_floor": 0.00162667,
+          "k_floor": 0.00163469,
+          "dq_floor": 0.0016177
+        },
+        "liger": {
+          "q_rel": 0.00162667,
+          "k_rel": 0.00163469,
+          "dq_rel": 0.0016177,
+          "dk_rel": 0.00160867,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01386791,
+          "dq_max": 0.00097554,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00162667,
+          "k_rel": 0.00163469,
+          "dq_rel": 0.0016177,
+          "dk_rel": 0.00160867,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01386791,
+          "dq_max": 0.00097554,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00162667,
+          "k_rel": 0.00163469,
+          "dq_rel": 0.0016177,
+          "dk_rel": 0.00160867,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01386791,
+          "dq_max": 0.00097554,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            64,
+            32,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "bf16_B1_S97_q12_k2_D96": {
+        "floor": {
+          "q_floor": 0.00164325,
+          "k_floor": 0.00163589,
+          "dq_floor": 0.0016277
+        },
+        "liger": {
+          "q_rel": 0.00164325,
+          "k_rel": 0.00163589,
+          "dq_rel": 0.0016277,
+          "dk_rel": 0.00162463,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01372036,
+          "dq_max": 0.00097643,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00164325,
+          "k_rel": 0.00163589,
+          "dq_rel": 0.0016277,
+          "dk_rel": 0.00162463,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01372036,
+          "dq_max": 0.00097643,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00164325,
+          "k_rel": 0.00163589,
+          "dq_rel": 0.0016277,
+          "dk_rel": 0.00162463,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01372036,
+          "dq_max": 0.00097643,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            97,
+            48,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      },
+      "bf16_B1_S32_q4_k1_D128": {
+        "floor": {
+          "q_floor": 0.00157166,
+          "k_floor": 0.00157496,
+          "dq_floor": 0.0015837
+        },
+        "liger": {
+          "q_rel": 0.00157166,
+          "k_rel": 0.00157496,
+          "dq_rel": 0.0015837,
+          "dk_rel": 0.00157402,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01109593,
+          "dq_max": 0.00097565,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "eager_hf": {
+          "q_rel": 0.00157166,
+          "k_rel": 0.00157496,
+          "dq_rel": 0.0015837,
+          "dk_rel": 0.00157402,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01109593,
+          "dq_max": 0.00097565,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "torch_compile": {
+          "q_rel": 0.00157166,
+          "k_rel": 0.00157496,
+          "dq_rel": 0.0015837,
+          "dk_rel": 0.00157402,
+          "q_vs_floor": 0.0,
+          "k_vs_floor": 0.0,
+          "q_max": 0.01109593,
+          "dq_max": 0.00097565,
+          "q_finite": 1.0,
+          "dq_finite": 1.0
+        },
+        "liger_vs_eager": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0
+        },
+        "view_as_real_freqs": {
+          "q_rel_vs_complex": 0.0,
+          "k_rel_vs_complex": 0.0,
+          "freqs_shape": [
+            32,
+            64,
+            2
+          ],
+          "freqs_dtype": "torch.float32"
+        }
+      }
+    },
+    "edges": {
+      "inplace_fwd": {
+        "q_is_oq": true,
+        "k_is_ok": true,
+        "q_mutated": true,
+        "k_mutated": true,
+        "caller_clone_untouched": true
+      },
+      "imag_sign": {
+        "bwd_vs_conj_q": 0.0,
+        "bwd_vs_conj_k": 0.0,
+        "roundtrip_q": 6e-08,
+        "roundtrip_k": 6e-08,
+        "fwd_vs_bwd_not_equal": true
+      },
+      "batch_freqs": {
+        "diff_pos_q_rel": 0.44646694,
+        "diff_pos_k_rel": 0.44310374,
+        "same_pos_q_rel": 0.0,
+        "same_pos_k_rel": 0.0,
+        "freqs_diff_batch0_vs_1": 0.52540816
+      },
+      "real_freqs": {
+        "fused_path": {
+          "q_finite": 0.99890137,
+          "k_finite": 0.99902344,
+          "q_rel_vs_complex": NaN
+        },
+        "vision_wrapper": {
+          "used_fallback": true,
+          "q_rel_vs_ref": 0.0,
+          "k_rel_vs_ref": 0.0,
+          "q_finite": 1.0
+        }
+      },
+      "short_freqs": {
+        "liger_finite": 1.0,
+        "error": null,
+        "eager_ok": false,
+        "eager_error": "RuntimeError: The size of tensor a (64) must match the size of tensor b (32) at non-singleton dimension 1"
+      },
+      "retain_graph": {
+        "fresh_2nd_dq_rel": 0.0,
+        "fresh_2nd_dk_rel": 0.0,
+        "fresh_bit_equal": true,
+        "reused_dq_rel": 0.91436468,
+        "reused_dk_rel": 0.90789592,
+        "dq_buffer_mutated_by_bwd": true
+      },
+      "head_grid": {
+        "meta": {
+          "half_32": {
+            "BLOCK": 32,
+            "warps": 2
+          },
+          "half_48": {
+            "BLOCK": 64,
+            "warps": 4
+          },
+          "half_64": {
+            "BLOCK": 64,
+            "warps": 4
+          },
+          "half_128": {
+            "BLOCK": 128,
+            "warps": 4
+          }
+        },
+        "gqa_16_4": {
+          "q_rel": 0.0,
+          "k_rel": 0.0,
+          "dq_rel": 0.0,
+          "dk_rel": 0.0,
+          "grid": [
+            128,
+            16
+          ]
+        }
+      },
+      "functional": {
+        "q_rel": 0.0,
+        "k_rel": 0.0
+      }
+    },
+    "memory": {
+      "Llama4-text-ish": {
+        "liger": {
+          "held_fwd_mib": 0.0,
+          "peak_mib": 15.0,
+          "qk_mib": 5.0,
+          "freqs_mib": 0.25
+        },
+        "eager_hf": {
+          "held_fwd_mib": 5.0,
+          "peak_mib": 33.25,
+          "qk_mib": 5.0,
+          "freqs_mib": 0.25
+        },
+        "torch_compile": {
+          "held_fwd_mib": 5.0,
+          "peak_mib": 32.25,
+          "qk_mib": 5.0,
+          "freqs_mib": 0.25
+        }
+      },
+      "GQA-16/4": {
+        "liger": {
+          "held_fwd_mib": 0.0,
+          "peak_mib": 7.5,
+          "qk_mib": 2.5,
+          "freqs_mib": 0.25
+        },
+        "eager_hf": {
+          "held_fwd_mib": 2.5,
+          "peak_mib": 16.75,
+          "qk_mib": 2.5,
+          "freqs_mib": 0.25
+        },
+        "torch_compile": {
+          "held_fwd_mib": 2.5,
+          "peak_mib": 16.25,
+          "qk_mib": 2.5,
+          "freqs_mib": 0.25
+        }
+      },
+      "long_S": {
+        "liger": {
+          "held_fwd_mib": 0.0,
+          "peak_mib": 30.0,
+          "qk_mib": 10.0,
+          "freqs_mib": 1.0
+        },
+        "eager_hf": {
+          "held_fwd_mib": 10.0,
+          "peak_mib": 67.0,
+          "qk_mib": 10.0,
+          "freqs_mib": 1.0
+        },
+        "torch_compile": {
+          "held_fwd_mib": 10.0,
+          "peak_mib": 65.0,
+          "qk_mib": 10.0,
+          "freqs_mib": 1.0
+        }
+      }
+    },
+    "bandwidth": {
+      "copy": {
+        "mib": 128.0,
+        "ms": 13.22359467,
+        "gbs": 10.14986707
+      },
+      "S256": {
+        "B": 1,
+        "S": 256,
+        "n_q": 16,
+        "n_kv": 4,
+        "D": 128,
+        "bytes_fwd": 2752512,
+        "liger": {
+          "fwd_ms": 0.02600421,
+          "fwd_gbs": 105.84870654,
+          "fb_ms": 0.06016569,
+          "fb_gbs": 89.3192122
+        },
+        "eager_hf": {
+          "fwd_ms": 0.04668362,
+          "fwd_gbs": 58.96098387,
+          "fb_ms": 0.13946121,
+          "fb_gbs": 38.53366855
+        },
+        "compile": {
+          "fwd_ms": 0.04881534,
+          "fwd_gbs": 56.38620579,
+          "fb_ms": 0.16912819,
+          "fb_gbs": 31.77443158
+        },
+        "q_vs_eager": 0.0,
+        "k_vs_eager": 0.0,
+        "fwd_speedup_vs_eager": 1.79523304
+      },
+      "S1024": {
+        "B": 1,
+        "S": 1024,
+        "n_q": 16,
+        "n_kv": 4,
+        "D": 128,
+        "bytes_fwd": 11010048,
+        "liger": {
+          "fwd_ms": 0.09315645,
+          "fwd_gbs": 118.1887937,
+          "fb_ms": 0.18504429,
+          "fb_gbs": 116.16574462
+        },
+        "eager_hf": {
+          "fwd_ms": 0.15567854,
+          "fwd_gbs": 70.72296387,
+          "fb_ms": 0.28728889,
+          "fb_gbs": 74.82297084
+        },
+        "compile": {
+          "fwd_ms": 0.15677994,
+          "fwd_gbs": 70.22612834,
+          "fb_ms": 0.2810341,
+          "fb_gbs": 76.48825464
+        },
+        "q_vs_eager": 0.0,
+        "k_vs_eager": 0.0,
+        "fwd_speedup_vs_eager": 1.67115159
+      },
+      "S4096": {
+        "B": 1,
+        "S": 4096,
+        "n_q": 16,
+        "n_kv": 4,
+        "D": 128,
+        "bytes_fwd": 44040192,
+        "liger": {
+          "fwd_ms": 0.36941418,
+          "fwd_gbs": 119.21630113,
+          "fb_ms": 0.77846637,
+          "fb_gbs": 110.4520828
+        },
+        "eager_hf": {
+          "fwd_ms": 1.10129556,
+          "fwd_gbs": 39.98943936,
+          "fb_ms": 2.16282455,
+          "fb_gbs": 39.75506564
+        },
+        "compile": {
+          "fwd_ms": 1.02050872,
+          "fwd_gbs": 43.1551354,
+          "fb_ms": 1.88831624,
+          "fb_gbs": 45.53433913
+        },
+        "q_vs_eager": 0.0,
+        "k_vs_eager": 0.0,
+        "fwd_speedup_vs_eager": 2.98119461
+      }
+    }
+  }
+}
