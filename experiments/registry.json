@@ -399,6 +399,16 @@
       "device": "cuda",
       "date": "2026-12-07",
       "status": "done"
+    },
+    {
+      "id": "0041",
+      "slug": "liger-fused-linear-jsd",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/fused_linear_jsd.py (LigerFusedLinearJSDFunction / fused_linear_jsd_forward / fused_linear_jsd_backward) + transformers/fused_linear_jsd.py",
+      "topic": "Distillation JSD fused with the student LM head: out_dtype=float32 projection vs cast-after-matmul as teacher approaches student (bf16/fp16, autocast fp32 head); chunk_mem_const=1 on sm_89 vs Blackwell constants — latency/peak memory and next_pow2 chunk plans at Qwen3/Llama-3.2 distillation shapes; bf16 vs fp32 accum_dtype dW error vs chunk count; vs chunked_loss LigerFusedLinearJSDLoss, separate LM head + eager / compiled / Liger JSD; in-place grad rescale under retain_graph, all-ignored labels, teacher grads, beta/temperature validation",
+      "device": "cuda",
+      "date": "2026-12-09",
+      "status": "done"
     }
   ]
 }
