@@ -222,7 +222,7 @@ def ref_fp64(case, beta, T, chunk=256, use_labels=True):
         loss = per.sum() / n
         loss.backward()
         dx[s:e] = x.grad
-        total += float(loss)
+        total += float(loss.detach())
         del ls, lt, per, loss, x
     return total, dx, ws.grad.detach()
 
@@ -496,11 +496,14 @@ def sec_perf():
                 return LigerFusedLinearJSDFunction.apply(xs, ws, case["xt"], case["wt"], labels, beta, II, T,
                                                          None, None, None), (xs, ws)
 
-            def chunked_fwd():
-                xs, ws = leaf(case["xs"]), leaf(case["ws"])
-                mod = LigerFusedLinearJSDLoss(weight_hard_loss=0.0, weight_soft_loss=1.0, beta=beta,
-                                              ignore_index=II, temperature=T, compiled=True)
-                return mod(xs, ws, case["xt"], case["wt"], labels), (xs, ws)
+            def chunked_fwd(chunk_size):
+                def f():
+                    xs, ws = leaf(case["xs"]), leaf(case["ws"])
+                    mod = LigerFusedLinearJSDLoss(weight_hard_loss=0.0, weight_soft_loss=1.0, beta=beta,
+                                                  ignore_index=II, temperature=T, compiled=True,
+                                                  chunk_size=chunk_size)
+                    return mod(xs, ws, case["xt"], case["wt"], labels), (xs, ws)
+                return f
 
             def sep_fwd(fn):
                 def f():
@@ -520,7 +523,8 @@ def sec_perf():
                 name = f"liger_c{c}" + ("(sm89 default)" if c == 1 else "")
                 variants.append((name, c, liger_fwd))
             variants += [
-                ("chunked_loss(compiled)", None, chunked_fwd),
+                ("chunked_loss_cs1024(compiled)", None, chunked_fwd(1024)),
+                ("chunked_loss_cs128(compiled)", None, chunked_fwd(128)),
                 ("sep_fp32_eager", None, sep_fwd(sep_loss_fp32)),
                 ("sep_liger_jsd", None, sep_liger_fwd),
             ]

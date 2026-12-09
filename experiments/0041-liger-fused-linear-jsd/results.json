@@ -1,0 +1,1682 @@
+{
+  "id": "0041",
+  "slug": "liger-fused-linear-jsd",
+  "upstream_commit": "1ab779ff0990d205e6003fa34c7618f0e8c50337",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib": 73,
+    "utilization_percent": 10,
+    "temperature_c": 53,
+    "memory_fraction_cap": 0.6,
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "seed": 0,
+  "elapsed_s": 151.9,
+  "peak_mib": 4864.3,
+  "sections": {
+    "numerics": {
+      "rand_V8192/fp32/beta0.5/T1.0": {
+        "ref_loss": 0.64333086,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 0.64333093,
+          "loss_rel": 1.1e-07,
+          "dx_rel": 2.8e-06,
+          "dw_rel": 2.9e-06
+        },
+        "chunked_loss": {
+          "loss": 0.64333093,
+          "loss_rel": 1.1e-07,
+          "dx_rel": 2.89e-06,
+          "dw_rel": 2.89e-06
+        },
+        "sep_fp32_eager": {
+          "loss": 0.64333093,
+          "loss_rel": 1.1e-07,
+          "dx_rel": 2.89e-06,
+          "dw_rel": 2.89e-06
+        },
+        "sep_liger_jsd": {
+          "loss": 0.64333087,
+          "loss_rel": 1e-08,
+          "dx_rel": 2.93e-06,
+          "dw_rel": 2.97e-06
+        }
+      },
+      "rand_V8192/fp32/beta0.0/T1.0": {
+        "ref_loss": 8.43793987,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 8.43793869,
+          "loss_rel": 1.4e-07,
+          "dx_rel": 1.26e-06,
+          "dw_rel": 1.37e-06
+        },
+        "chunked_loss": {
+          "loss": 8.43793964,
+          "loss_rel": 3e-08,
+          "dx_rel": 2e-06,
+          "dw_rel": 2.2e-06
+        },
+        "sep_fp32_eager": {
+          "loss": 8.43793964,
+          "loss_rel": 3e-08,
+          "dx_rel": 2e-06,
+          "dw_rel": 2.2e-06
+        },
+        "sep_liger_jsd": {
+          "loss": 8.43793869,
+          "loss_rel": 1.4e-07,
+          "dx_rel": 2.01e-06,
+          "dw_rel": 2.2e-06
+        }
+      },
+      "rand_V8192/fp32/beta1.0/T1.0": {
+        "ref_loss": 8.43856822,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 8.43856812,
+          "loss_rel": 1e-08,
+          "dx_rel": 2.04e-06,
+          "dw_rel": 2.06e-06
+        },
+        "chunked_loss": {
+          "loss": 8.43856812,
+          "loss_rel": 1e-08,
+          "dx_rel": 2.03e-06,
+          "dw_rel": 2.05e-06
+        },
+        "sep_fp32_eager": {
+          "loss": 8.43856812,
+          "loss_rel": 1e-08,
+          "dx_rel": 2.03e-06,
+          "dw_rel": 2.05e-06
+        },
+        "sep_liger_jsd": {
+          "loss": 8.43856812,
+          "loss_rel": 1e-08,
+          "dx_rel": 2.06e-06,
+          "dw_rel": 2.08e-06
+        }
+      },
+      "rand_V8192/fp32/beta0.1/T2.0": {
+        "ref_loss": 0.15458214,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 0.15458219,
+          "loss_rel": 2.9e-07,
+          "dx_rel": 1e-06,
+          "dw_rel": 2.08e-06
+        },
+        "chunked_loss": {
+          "loss": 0.15458237,
+          "loss_rel": 1.45e-06,
+          "dx_rel": 2.57e-06,
+          "dw_rel": 3.25e-06
+        },
+        "sep_fp32_eager": {
+          "loss": 0.15458237,
+          "loss_rel": 1.45e-06,
+          "dx_rel": 2.56e-06,
+          "dw_rel": 3.26e-06
+        },
+        "sep_liger_jsd": {
+          "loss": 0.15458217,
+          "loss_rel": 1.9e-07,
+          "dx_rel": 1.02e-06,
+          "dw_rel": 2.12e-06
+        }
+      },
+      "rand_V8192/fp16/beta0.5/T1.0": {
+        "ref_loss": 0.64333093,
+        "dx_floor": 0.00305038,
+        "dw_floor": 0.0038465,
+        "liger": {
+          "loss": 0.64333087,
+          "loss_rel": 8e-08,
+          "dx_rel": 0.03098427,
+          "dw_rel": 0.0318447
+        },
+        "chunked_loss": {
+          "loss": 0.64306641,
+          "loss_rel": 0.00041117,
+          "dx_rel": 0.04899334,
+          "dw_rel": 0.04907103
+        },
+        "sep_fp32_eager": {
+          "loss": 0.64333242,
+          "loss_rel": 2.33e-06,
+          "dx_rel": 0.02895726,
+          "dw_rel": 0.02826267
+        },
+        "sep_liger_jsd": {
+          "loss": 0.64333236,
+          "loss_rel": 2.23e-06,
+          "dx_rel": 0.02895747,
+          "dw_rel": 0.02826273
+        }
+      },
+      "rand_V8192/fp16/beta0.0/T1.0": {
+        "ref_loss": 8.43808861,
+        "dx_floor": 0.00020671,
+        "dw_floor": 0.00021352,
+        "liger": {
+          "loss": 8.43807793,
+          "loss_rel": 1.27e-06,
+          "dx_rel": 0.0008347,
+          "dw_rel": 0.00113034
+        },
+        "chunked_loss": {
+          "loss": 8.4375,
+          "loss_rel": 6.976e-05,
+          "dx_rel": 0.00376765,
+          "dw_rel": 0.00359894
+        },
+        "sep_fp32_eager": {
+          "loss": 8.43822575,
+          "loss_rel": 1.625e-05,
+          "dx_rel": 0.0016432,
+          "dw_rel": 0.00178163
+        },
+        "sep_liger_jsd": {
+          "loss": 8.43822479,
+          "loss_rel": 1.614e-05,
+          "dx_rel": 0.0016432,
+          "dw_rel": 0.00178164
+        }
+      },
+      "rand_V8192/fp16/beta1.0/T1.0": {
+        "ref_loss": 8.43860679,
+        "dx_floor": 0.00020775,
+        "dw_floor": 0.00021074,
+        "liger": {
+          "loss": 8.43859863,
+          "loss_rel": 9.7e-07,
+          "dx_rel": 0.0005478,
+          "dw_rel": 0.00078818
+        },
+        "chunked_loss": {
+          "loss": 8.4375,
+          "loss_rel": 0.00013116,
+          "dx_rel": 0.00306298,
+          "dw_rel": 0.00288858
+        },
+        "sep_fp32_eager": {
+          "loss": 8.43873787,
+          "loss_rel": 1.553e-05,
+          "dx_rel": 0.00190111,
+          "dw_rel": 0.00191233
+        },
+        "sep_liger_jsd": {
+          "loss": 8.43873787,
+          "loss_rel": 1.553e-05,
+          "dx_rel": 0.00190119,
+          "dw_rel": 0.00191229
+        }
+      },
+      "rand_V8192/fp16/beta0.1/T2.0": {
+        "ref_loss": 0.15458183,
+        "dx_floor": 0.00725803,
+        "dw_floor": 0.01804355,
+        "liger": {
+          "loss": 0.15458174,
+          "loss_rel": 5.9e-07,
+          "dx_rel": 0.15756079,
+          "dw_rel": 0.22369425
+        },
+        "chunked_loss": {
+          "loss": 0.15344238,
+          "loss_rel": 0.00737117,
+          "dx_rel": 0.23660378,
+          "dw_rel": 0.26577139
+        },
+        "sep_fp32_eager": {
+          "loss": 0.15458229,
+          "loss_rel": 2.97e-06,
+          "dx_rel": 0.1552258,
+          "dw_rel": 0.20599043
+        },
+        "sep_liger_jsd": {
+          "loss": 0.15458208,
+          "loss_rel": 1.62e-06,
+          "dx_rel": 0.15522194,
+          "dw_rel": 0.20599118
+        }
+      },
+      "rand_V8192/bf16/beta0.5/T1.0": {
+        "ref_loss": 0.64333073,
+        "dx_floor": 0.00165537,
+        "dw_floor": 0.00165285,
+        "liger": {
+          "loss": 0.64333063,
+          "loss_rel": 1.5e-07,
+          "dx_rel": 0.00279064,
+          "dw_rel": 0.00535737
+        },
+        "chunked_loss": {
+          "loss": 0.640625,
+          "loss_rel": 0.00420581,
+          "dx_rel": 0.09314897,
+          "dw_rel": 0.09238826
+        },
+        "sep_fp32_eager": {
+          "loss": 0.64333415,
+          "loss_rel": 5.32e-06,
+          "dx_rel": 0.01228849,
+          "dw_rel": 0.0129119
+        },
+        "sep_liger_jsd": {
+          "loss": 0.64333415,
+          "loss_rel": 5.32e-06,
+          "dx_rel": 0.01228926,
+          "dw_rel": 0.01291229
+        }
+      },
+      "rand_V8192/bf16/beta0.0/T1.0": {
+        "ref_loss": 8.43761397,
+        "dx_floor": 0.00166453,
+        "dw_floor": 0.00166988,
+        "liger": {
+          "loss": 8.43760777,
+          "loss_rel": 7.4e-07,
+          "dx_rel": 0.0027165,
+          "dw_rel": 0.00466646
+        },
+        "chunked_loss": {
+          "loss": 8.4375,
+          "loss_rel": 1.351e-05,
+          "dx_rel": 0.01250375,
+          "dw_rel": 0.0133742
+        },
+        "sep_fp32_eager": {
+          "loss": 8.43762875,
+          "loss_rel": 1.75e-06,
+          "dx_rel": 0.01149988,
+          "dw_rel": 0.01253584
+        },
+        "sep_liger_jsd": {
+          "loss": 8.43762875,
+          "loss_rel": 1.75e-06,
+          "dx_rel": 0.01149983,
+          "dw_rel": 0.01253583
+        }
+      },
+      "rand_V8192/bf16/beta1.0/T1.0": {
+        "ref_loss": 8.4392578,
+        "dx_floor": 0.00164317,
+        "dw_floor": 0.00167061,
+        "liger": {
+          "loss": 8.43925285,
+          "loss_rel": 5.9e-07,
+          "dx_rel": 0.00283947,
+          "dw_rel": 0.0039047
+        },
+        "chunked_loss": {
+          "loss": 8.4375,
+          "loss_rel": 0.00020829,
+          "dx_rel": 0.0215196,
+          "dw_rel": 0.02009519
+        },
+        "sep_fp32_eager": {
+          "loss": 8.44045639,
+          "loss_rel": 0.00014203,
+          "dx_rel": 0.01358573,
+          "dw_rel": 0.0136171
+        },
+        "sep_liger_jsd": {
+          "loss": 8.44045544,
+          "loss_rel": 0.00014191,
+          "dx_rel": 0.01358573,
+          "dw_rel": 0.0136171
+        }
+      },
+      "rand_V8192/bf16/beta0.1/T2.0": {
+        "ref_loss": 0.15457891,
+        "dx_floor": 0.00165653,
+        "dw_floor": 0.00166725,
+        "liger": {
+          "loss": 0.15457888,
+          "loss_rel": 1.8e-07,
+          "dx_rel": 0.00200372,
+          "dw_rel": 0.00687345
+        },
+        "chunked_loss": {
+          "loss": 0.16113281,
+          "loss_rel": 0.04239845,
+          "dx_rel": 0.15826217,
+          "dw_rel": 0.1872749
+        },
+        "sep_fp32_eager": {
+          "loss": 0.15457986,
+          "loss_rel": 6.18e-06,
+          "dx_rel": 0.00461194,
+          "dw_rel": 0.00877232
+        },
+        "sep_liger_jsd": {
+          "loss": 0.15457967,
+          "loss_rel": 4.93e-06,
+          "dx_rel": 0.00461273,
+          "dw_rel": 0.00877199
+        }
+      },
+      "near_V32003_odd/fp32/beta0.5/T1.0": {
+        "ref_loss": 0.00265087,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 0.00265088,
+          "loss_rel": 2.89e-06,
+          "dx_rel": 1.318e-05,
+          "dw_rel": 1.321e-05
+        },
+        "chunked_loss": {
+          "loss": 0.0026509,
+          "loss_rel": 1.018e-05,
+          "dx_rel": 4.082e-05,
+          "dw_rel": 4.09e-05
+        },
+        "sep_fp32_eager": {
+          "loss": 0.0026509,
+          "loss_rel": 1.009e-05,
+          "dx_rel": 4.082e-05,
+          "dw_rel": 4.09e-05
+        },
+        "sep_liger_jsd": {
+          "loss": 0.00265088,
+          "loss_rel": 3.77e-06,
+          "dx_rel": 4.092e-05,
+          "dw_rel": 4.102e-05
+        }
+      },
+      "near_V32003_odd/fp32/beta0.0/T1.0": {
+        "ref_loss": 0.01062899,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 0.010629,
+          "loss_rel": 9.2e-07,
+          "dx_rel": 1.301e-05,
+          "dw_rel": 1.304e-05
+        },
+        "chunked_loss": {
+          "loss": 0.010629,
+          "loss_rel": 1.62e-06,
+          "dx_rel": 4.153e-05,
+          "dw_rel": 4.164e-05
+        },
+        "sep_fp32_eager": {
+          "loss": 0.010629,
+          "loss_rel": 1.62e-06,
+          "dx_rel": 4.153e-05,
+          "dw_rel": 4.164e-05
+        },
+        "sep_liger_jsd": {
+          "loss": 0.010629,
+          "loss_rel": 1.71e-06,
+          "dx_rel": 4.151e-05,
+          "dw_rel": 4.16e-05
+        }
+      },
+      "near_V32003_odd/fp32/beta1.0/T1.0": {
+        "ref_loss": 0.0106363,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 0.01063629,
+          "loss_rel": 6.8e-07,
+          "dx_rel": 1.312e-05,
+          "dw_rel": 1.315e-05
+        },
+        "chunked_loss": {
+          "loss": 0.01063629,
+          "loss_rel": 4.2e-07,
+          "dx_rel": 4.018e-05,
+          "dw_rel": 4.026e-05
+        },
+        "sep_fp32_eager": {
+          "loss": 0.01063629,
+          "loss_rel": 5e-07,
+          "dx_rel": 4.018e-05,
+          "dw_rel": 4.026e-05
+        },
+        "sep_liger_jsd": {
+          "loss": 0.01063629,
+          "loss_rel": 4.2e-07,
+          "dx_rel": 4.021e-05,
+          "dw_rel": 4.031e-05
+        }
+      },
+      "near_V32003_odd/fp32/beta0.1/T2.0": {
+        "ref_loss": 0.00025228,
+        "dx_floor": 3e-08,
+        "dw_floor": 3e-08,
+        "liger": {
+          "loss": 0.0002523,
+          "loss_rel": 7.14e-05,
+          "dx_rel": 2.693e-05,
+          "dw_rel": 2.646e-05
+        },
+        "chunked_loss": {
+          "loss": 0.00025264,
+          "loss_rel": 0.00143199,
+          "dx_rel": 7.056e-05,
+          "dw_rel": 5.416e-05
+        },
+        "sep_fp32_eager": {
+          "loss": 0.00025264,
+          "loss_rel": 0.00143199,
+          "dx_rel": 7.046e-05,
+          "dw_rel": 5.408e-05
+        },
+        "sep_liger_jsd": {
+          "loss": 0.0002523,
+          "loss_rel": 7.232e-05,
+          "dx_rel": 4.106e-05,
+          "dw_rel": 4.02e-05
+        }
+      },
+      "near_V32003_odd/fp16/beta0.5/T1.0": {
+        "ref_loss": 0.002651,
+        "dx_floor": 0.00531793,
+        "dw_floor": 0.00907539,
+        "liger": {
+          "loss": 0.00265101,
+          "loss_rel": 2.22e-06,
+          "dx_rel": 0.02948345,
+          "dw_rel": 0.03213025
+        },
+        "chunked_loss": {
+          "loss": 0.00246811,
+          "loss_rel": 0.06899041,
+          "dx_rel": 0.06384095,
+          "dw_rel": 0.05607571
+        },
+        "sep_fp32_eager": {
+          "loss": 0.0026522,
+          "loss_rel": 0.00045286,
+          "dx_rel": 0.04898719,
+          "dw_rel": 0.03938734
+        },
+        "sep_liger_jsd": {
+          "loss": 0.00265219,
+          "loss_rel": 0.00044715,
+          "dx_rel": 0.04898639,
+          "dw_rel": 0.03938732
+        }
+      },
+      "near_V32003_odd/fp16/beta0.0/T1.0": {
+        "ref_loss": 0.01062949,
+        "dx_floor": 0.00132436,
+        "dw_floor": 0.0022629,
+        "liger": {
+          "loss": 0.01062946,
+          "loss_rel": 2.96e-06,
+          "dx_rel": 0.01105243,
+          "dw_rel": 0.01241073
+        },
+        "chunked_loss": {
+          "loss": 0.01063538,
+          "loss_rel": 0.00055384,
+          "dx_rel": 0.16725537,
+          "dw_rel": 0.13236422
+        },
+        "sep_fp32_eager": {
+          "loss": 0.01063438,
+          "loss_rel": 0.00046053,
+          "dx_rel": 0.02936941,
+          "dw_rel": 0.02850381
+        },
+        "sep_liger_jsd": {
+          "loss": 0.01063439,
+          "loss_rel": 0.00046062,
+          "dx_rel": 0.02936902,
+          "dw_rel": 0.0285034
+        }
+      },
+      "near_V32003_odd/fp16/beta1.0/T1.0": {
+        "ref_loss": 0.01063686,
+        "dx_floor": 0.00132823,
+        "dw_floor": 0.00226158,
+        "liger": {
+          "loss": 0.01063687,
+          "loss_rel": 5.8e-07,
+          "dx_rel": 0.01101875,
+          "dw_rel": 0.01241592
+        },
+        "chunked_loss": {
+          "loss": 0.01063538,
+          "loss_rel": 0.00013942,
+          "dx_rel": 0.17419125,
+          "dw_rel": 0.1395073
+        },
+        "sep_fp32_eager": {
+          "loss": 0.01064141,
+          "loss_rel": 0.00042777,
+          "dx_rel": 0.02946273,
+          "dw_rel": 0.02853887
+        },
+        "sep_liger_jsd": {
+          "loss": 0.01064141,
+          "loss_rel": 0.00042785,
+          "dx_rel": 0.0294625,
+          "dw_rel": 0.02853887
+        }
+      },
+      "near_V32003_odd/fp16/beta0.1/T2.0": {
+        "ref_loss": 0.00025229,
+        "dx_floor": 0.43214924,
+        "dw_floor": 0.60566434,
+        "liger": {
+          "loss": 0.00025231,
+          "loss_rel": 6.994e-05,
+          "dx_rel": 0.8930152,
+          "dw_rel": 0.8180884
+        },
+        "chunked_loss": {
+          "loss": -0.00226212,
+          "loss_rel": 9.96631862,
+          "dx_rel": 0.97222701,
+          "dw_rel": 0.85073101
+        },
+        "sep_fp32_eager": {
+          "loss": 0.00025268,
+          "loss_rel": 0.00155853,
+          "dx_rel": 0.96360497,
+          "dw_rel": 0.817484
+        },
+        "sep_liger_jsd": {
+          "loss": 0.00025234,
+          "loss_rel": 0.00021275,
+          "dx_rel": 0.96360497,
+          "dw_rel": 0.817484
+        }
+      },
+      "near_V32003_odd/bf16/beta0.5/T1.0": {
+        "ref_loss": 0.00265556,
+        "dx_floor": 0.00166503,
+        "dw_floor": 0.00166033,
+        "liger": {
+          "loss": 0.00265557,
+          "loss_rel": 3.53e-06,
+          "dx_rel": 0.00240374,
+          "dw_rel": 0.00354018
+        },
+        "chunked_loss": {
+          "loss": -0.00169373,
+          "loss_rel": 1.63780358,
+          "dx_rel": 0.23136596,
+          "dw_rel": 0.23219448
+        },
+        "sep_fp32_eager": {
+          "loss": 0.00272986,
+          "loss_rel": 0.02797827,
+          "dx_rel": 0.20915429,
+          "dw_rel": 0.21050453
+        },
+        "sep_liger_jsd": {
+          "loss": 0.00272984,
+          "loss_rel": 0.0279709,
+          "dx_rel": 0.20915311,
+          "dw_rel": 0.21050434
+        }
+      },
+      "near_V32003_odd/bf16/beta0.0/T1.0": {
+        "ref_loss": 0.01064771,
+        "dx_floor": 0.00166041,
+        "dw_floor": 0.00165129,
+        "liger": {
+          "loss": 0.01064773,
+          "loss_rel": 2.01e-06,
+          "dx_rel": 0.0023356,
+          "dw_rel": 0.0034881
+        },
+        "chunked_loss": {
+          "loss": 0.01092529,
+          "loss_rel": 0.02606942,
+          "dx_rel": 0.22150154,
+          "dw_rel": 0.22103178
+        },
+        "sep_fp32_eager": {
+          "loss": 0.01094547,
+          "loss_rel": 0.02796456,
+          "dx_rel": 0.20979669,
+          "dw_rel": 0.21144779
+        },
+        "sep_liger_jsd": {
+          "loss": 0.01094547,
+          "loss_rel": 0.02796456,
+          "dx_rel": 0.20979684,
+          "dw_rel": 0.2114478
+        }
+      },
+      "near_V32003_odd/bf16/beta1.0/T1.0": {
+        "ref_loss": 0.0106552,
+        "dx_floor": 0.00165889,
+        "dw_floor": 0.00166268,
+        "liger": {
+          "loss": 0.01065519,
+          "loss_rel": 1.7e-06,
+          "dx_rel": 0.00233082,
+          "dw_rel": 0.00351681
+        },
+        "chunked_loss": {
+          "loss": 0.01123047,
+          "loss_rel": 0.05398916,
+          "dx_rel": 0.22534815,
+          "dw_rel": 0.22442581
+        },
+        "sep_fp32_eager": {
+          "loss": 0.01095513,
+          "loss_rel": 0.02814844,
+          "dx_rel": 0.2091434,
+          "dw_rel": 0.21028044
+        },
+        "sep_liger_jsd": {
+          "loss": 0.01095513,
+          "loss_rel": 0.02814862,
+          "dx_rel": 0.2091432,
+          "dw_rel": 0.21028044
+        }
+      },
+      "near_V32003_odd/bf16/beta0.1/T2.0": {
+        "ref_loss": 0.00025255,
+        "dx_floor": 0.00165867,
+        "dw_floor": 0.00166173,
+        "liger": {
+          "loss": 0.00025257,
+          "loss_rel": 7.177e-05,
+          "dx_rel": 0.00235327,
+          "dw_rel": 0.00673014
+        },
+        "chunked_loss": {
+          "loss": -0.00037956,
+          "loss_rel": 2.50290323,
+          "dx_rel": 4.09209394,
+          "dw_rel": 2.86769606
+        },
+        "sep_fp32_eager": {
+          "loss": 0.00025541,
+          "loss_rel": 0.01131964,
+          "dx_rel": 0.16399981,
+          "dw_rel": 0.16155994
+        },
+        "sep_liger_jsd": {
+          "loss": 0.00025507,
+          "loss_rel": 0.00994749,
+          "dx_rel": 0.16400668,
+          "dw_rel": 0.16156215
+        }
+      }
+    },
+    "out_dtype": {
+      "bf16/random/eps0.0": {
+        "ref_loss": 0.64558769,
+        "dx_floor": 0.00165928,
+        "dw_floor": 0.00165755,
+        "liger_out_dtype": {
+          "loss": 0.64558738,
+          "loss_rel": 4.7e-07,
+          "dx_rel": 0.00228274,
+          "dw_rel": 0.00513544
+        },
+        "liger_cast_after": {
+          "loss": 0.64560598,
+          "loss_rel": 2.833e-05,
+          "dx_rel": 0.01347065,
+          "dw_rel": 0.01476982
+        },
+        "sep_eager_cast_after": {
+          "loss": 0.64560604,
+          "loss_rel": 2.843e-05,
+          "dx_rel": 0.0141035,
+          "dw_rel": 0.01402251
+        },
+        "eager_fp32_inputs": {
+          "loss": 0.64558774,
+          "loss_rel": 8e-08,
+          "dx_rel": 3.65e-06,
+          "dw_rel": 3.63e-06
+        },
+        "chunked_loss": {
+          "loss": 0.64453125,
+          "loss_rel": 0.0016364,
+          "dx_rel": 0.11032582,
+          "dw_rel": 0.11179909
+        },
+        "liger_autocast_fp32_head": {
+          "loss": 0.64560598,
+          "loss_rel": 2.833e-05,
+          "dx_rel": 0.01347065,
+          "dw_rel": 0.01379995
+        }
+      },
+      "bf16/near/eps0.3": {
+        "ref_loss": 0.08749326,
+        "dx_floor": 0.00166143,
+        "dw_floor": 0.00165992,
+        "liger_out_dtype": {
+          "loss": 0.08749306,
+          "loss_rel": 2.21e-06,
+          "dx_rel": 0.00237581,
+          "dw_rel": 0.00394541
+        },
+        "liger_cast_after": {
+          "loss": 0.08752765,
+          "loss_rel": 0.00039308,
+          "dx_rel": 0.03223463,
+          "dw_rel": 0.03241922
+        },
+        "sep_eager_cast_after": {
+          "loss": 0.08752767,
+          "loss_rel": 0.00039334,
+          "dx_rel": 0.03252642,
+          "dw_rel": 0.03226427
+        },
+        "eager_fp32_inputs": {
+          "loss": 0.08749328,
+          "loss_rel": 2.6e-07,
+          "dx_rel": 5.69e-06,
+          "dw_rel": 5.66e-06
+        },
+        "chunked_loss": {
+          "loss": 0.08300781,
+          "loss_rel": 0.05126616,
+          "dx_rel": 0.03889442,
+          "dw_rel": 0.03872812
+        },
+        "liger_autocast_fp32_head": {
+          "loss": 0.08752765,
+          "loss_rel": 0.00039308,
+          "dx_rel": 0.03223463,
+          "dw_rel": 0.03219541
+        }
+      },
+      "bf16/near/eps0.03": {
+        "ref_loss": 0.00097474,
+        "dx_floor": 0.00165558,
+        "dw_floor": 0.00166219,
+        "liger_out_dtype": {
+          "loss": 0.00097475,
+          "loss_rel": 6.55e-06,
+          "dx_rel": 0.00234372,
+          "dw_rel": 0.00390232
+        },
+        "liger_cast_after": {
+          "loss": 0.00103696,
+          "loss_rel": 0.06383223,
+          "dx_rel": 0.3069363,
+          "dw_rel": 0.30559987
+        },
+        "sep_eager_cast_after": {
+          "loss": 0.00103698,
+          "loss_rel": 0.06385468,
+          "dx_rel": 0.30696955,
+          "dw_rel": 0.30558721
+        },
+        "eager_fp32_inputs": {
+          "loss": 0.00097477,
+          "loss_rel": 2.596e-05,
+          "dx_rel": 5.129e-05,
+          "dw_rel": 5.114e-05
+        },
+        "chunked_loss": {
+          "loss": -0.00308228,
+          "loss_rel": 4.16214782,
+          "dx_rel": 0.35431577,
+          "dw_rel": 0.35323034
+        },
+        "liger_autocast_fp32_head": {
+          "loss": 0.00103696,
+          "loss_rel": 0.06383223,
+          "dx_rel": 0.3069363,
+          "dw_rel": 0.30565
+        }
+      },
+      "bf16/near/eps0.003": {
+        "ref_loss": 1.063e-05,
+        "dx_floor": 0.00165696,
+        "dw_floor": 0.00165951,
+        "liger_out_dtype": {
+          "loss": 1.064e-05,
+          "loss_rel": 0.00109673,
+          "dx_rel": 0.0023988,
+          "dw_rel": 0.00389104
+        },
+        "liger_cast_after": {
+          "loss": 4.438e-05,
+          "loss_rel": 3.17724511,
+          "dx_rel": 2.00813382,
+          "dw_rel": 2.00979111
+        },
+        "sep_eager_cast_after": {
+          "loss": 4.438e-05,
+          "loss_rel": 3.17674831,
+          "dx_rel": 2.00817914,
+          "dw_rel": 2.00977058
+        },
+        "eager_fp32_inputs": {
+          "loss": 1.065e-05,
+          "loss_rel": 0.00228875,
+          "dx_rel": 0.0004598,
+          "dw_rel": 0.00045984
+        },
+        "chunked_loss": {
+          "loss": 0.00025368,
+          "loss_rel": 22.87470326,
+          "dx_rel": 2.38897232,
+          "dw_rel": 2.3904003
+        },
+        "liger_autocast_fp32_head": {
+          "loss": 4.438e-05,
+          "loss_rel": 3.17724511,
+          "dx_rel": 2.00813382,
+          "dw_rel": 2.01010902
+        }
+      },
+      "fp16/random/eps0.0": {
+        "ref_loss": 0.64559206,
+        "dx_floor": 0.01776917,
+        "dw_floor": 0.01573507,
+        "liger_out_dtype": {
+          "loss": 0.64559156,
+          "loss_rel": 7.8e-07,
+          "dx_rel": 0.0756615,
+          "dw_rel": 0.08421384
+        },
+        "liger_cast_after": {
+          "loss": 0.64559126,
+          "loss_rel": 1.24e-06,
+          "dx_rel": 0.07563479,
+          "dw_rel": 0.0842293
+        },
+        "sep_eager_cast_after": {
+          "loss": 0.64559132,
+          "loss_rel": 1.15e-06,
+          "dx_rel": 0.09915788,
+          "dw_rel": 0.07712113
+        },
+        "eager_fp32_inputs": {
+          "loss": 0.64559209,
+          "loss_rel": 5e-08,
+          "dx_rel": 4.67e-06,
+          "dw_rel": 4.76e-06
+        },
+        "chunked_loss": {
+          "loss": 0.64550781,
+          "loss_rel": 0.00013049,
+          "dx_rel": 0.45465034,
+          "dw_rel": 0.38717875
+        }
+      },
+      "fp16/near/eps0.3": {
+        "ref_loss": 0.08748325,
+        "dx_floor": 0.00274006,
+        "dw_floor": 0.00234582,
+        "liger_out_dtype": {
+          "loss": 0.08748295,
+          "loss_rel": 3.47e-06,
+          "dx_rel": 0.01459503,
+          "dw_rel": 0.01571284
+        },
+        "liger_cast_after": {
+          "loss": 0.0874828,
+          "loss_rel": 5.17e-06,
+          "dx_rel": 0.01509632,
+          "dw_rel": 0.0161799
+        },
+        "sep_eager_cast_after": {
+          "loss": 0.08748281,
+          "loss_rel": 5.09e-06,
+          "dx_rel": 0.01800802,
+          "dw_rel": 0.01439272
+        },
+        "eager_fp32_inputs": {
+          "loss": 0.08748327,
+          "loss_rel": 2e-07,
+          "dx_rel": 1.025e-05,
+          "dw_rel": 1.023e-05
+        },
+        "chunked_loss": {
+          "loss": 0.08721924,
+          "loss_rel": 0.00301791,
+          "dx_rel": 0.04539373,
+          "dw_rel": 0.0371338
+        }
+      },
+      "fp16/near/eps0.03": {
+        "ref_loss": 0.00097151,
+        "dx_floor": 0.02268338,
+        "dw_floor": 0.01938228,
+        "liger_out_dtype": {
+          "loss": 0.00097151,
+          "loss_rel": 4.32e-06,
+          "dx_rel": 0.05998805,
+          "dw_rel": 0.06135292
+        },
+        "liger_cast_after": {
+          "loss": 0.00097184,
+          "loss_rel": 0.00034464,
+          "dx_rel": 0.06952291,
+          "dw_rel": 0.07065979
+        },
+        "sep_eager_cast_after": {
+          "loss": 0.00097186,
+          "loss_rel": 0.00035884,
+          "dx_rel": 0.10690791,
+          "dw_rel": 0.06694544
+        },
+        "eager_fp32_inputs": {
+          "loss": 0.00097153,
+          "loss_rel": 2.092e-05,
+          "dx_rel": 9.376e-05,
+          "dw_rel": 9.348e-05
+        },
+        "chunked_loss": {
+          "loss": 0.00079441,
+          "loss_rel": 0.18229292,
+          "dx_rel": 0.12746429,
+          "dw_rel": 0.09732494
+        }
+      },
+      "fp16/near/eps0.003": {
+        "ref_loss": 9.77e-06,
+        "dx_floor": 0.22560094,
+        "dw_floor": 0.1433999,
+        "liger_out_dtype": {
+          "loss": 9.79e-06,
+          "loss_rel": 0.00122615,
+          "dx_rel": 0.29897709,
+          "dw_rel": 0.21245169
+        },
+        "liger_cast_after": {
+          "loss": 1.073e-05,
+          "loss_rel": 0.09823335,
+          "dx_rel": 0.47620961,
+          "dw_rel": 0.42620534
+        },
+        "sep_eager_cast_after": {
+          "loss": 1.074e-05,
+          "loss_rel": 0.09877435,
+          "dx_rel": 0.59476938,
+          "dw_rel": 0.42510997
+        },
+        "eager_fp32_inputs": {
+          "loss": 9.79e-06,
+          "loss_rel": 0.00201587,
+          "dx_rel": 0.00096093,
+          "dw_rel": 0.00096011
+        },
+        "chunked_loss": {
+          "loss": -0.00047588,
+          "loss_rel": 49.68778831,
+          "dx_rel": 0.62588761,
+          "dw_rel": 0.49478918
+        }
+      }
+    },
+    "chunks": {
+      "plan": {
+        "Qwen3-0.6B<-1.7B/BT1024/sm89(c=1)": {
+          "inc_factor": 149,
+          "chunk_size": 8,
+          "num_chunks": 128,
+          "chunk_fp32_logits_mib": 4.63671875
+        },
+        "Qwen3-0.6B<-1.7B/BT1024/sm100(c=8)": {
+          "inc_factor": 19,
+          "chunk_size": 64,
+          "num_chunks": 16,
+          "chunk_fp32_logits_mib": 37.09375
+        },
+        "Qwen3-0.6B<-1.7B/BT1024/sm103(c=16)": {
+          "inc_factor": 10,
+          "chunk_size": 128,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 74.1875
+        },
+        "Qwen3-0.6B<-1.7B/BT4096/sm89(c=1)": {
+          "inc_factor": 149,
+          "chunk_size": 32,
+          "num_chunks": 128,
+          "chunk_fp32_logits_mib": 18.546875
+        },
+        "Qwen3-0.6B<-1.7B/BT4096/sm100(c=8)": {
+          "inc_factor": 19,
+          "chunk_size": 256,
+          "num_chunks": 16,
+          "chunk_fp32_logits_mib": 148.375
+        },
+        "Qwen3-0.6B<-1.7B/BT4096/sm103(c=16)": {
+          "inc_factor": 10,
+          "chunk_size": 512,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 296.75
+        },
+        "Qwen3-0.6B<-1.7B/BT16384/sm89(c=1)": {
+          "inc_factor": 149,
+          "chunk_size": 128,
+          "num_chunks": 128,
+          "chunk_fp32_logits_mib": 74.1875
+        },
+        "Qwen3-0.6B<-1.7B/BT16384/sm100(c=8)": {
+          "inc_factor": 19,
+          "chunk_size": 1024,
+          "num_chunks": 16,
+          "chunk_fp32_logits_mib": 593.5
+        },
+        "Qwen3-0.6B<-1.7B/BT16384/sm103(c=16)": {
+          "inc_factor": 10,
+          "chunk_size": 2048,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 1187.0
+        },
+        "Llama3.2-1B<-3B/BT1024/sm89(c=1)": {
+          "inc_factor": 63,
+          "chunk_size": 32,
+          "num_chunks": 32,
+          "chunk_fp32_logits_mib": 15.65625
+        },
+        "Llama3.2-1B<-3B/BT1024/sm100(c=8)": {
+          "inc_factor": 8,
+          "chunk_size": 128,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 62.625
+        },
+        "Llama3.2-1B<-3B/BT1024/sm103(c=16)": {
+          "inc_factor": 4,
+          "chunk_size": 256,
+          "num_chunks": 4,
+          "chunk_fp32_logits_mib": 125.25
+        },
+        "Llama3.2-1B<-3B/BT4096/sm89(c=1)": {
+          "inc_factor": 63,
+          "chunk_size": 128,
+          "num_chunks": 32,
+          "chunk_fp32_logits_mib": 62.625
+        },
+        "Llama3.2-1B<-3B/BT4096/sm100(c=8)": {
+          "inc_factor": 8,
+          "chunk_size": 512,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 250.5
+        },
+        "Llama3.2-1B<-3B/BT4096/sm103(c=16)": {
+          "inc_factor": 4,
+          "chunk_size": 1024,
+          "num_chunks": 4,
+          "chunk_fp32_logits_mib": 501.0
+        },
+        "Llama3.2-1B<-3B/BT16384/sm89(c=1)": {
+          "inc_factor": 63,
+          "chunk_size": 512,
+          "num_chunks": 32,
+          "chunk_fp32_logits_mib": 250.5
+        },
+        "Llama3.2-1B<-3B/BT16384/sm100(c=8)": {
+          "inc_factor": 8,
+          "chunk_size": 2048,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 1002.0
+        },
+        "Llama3.2-1B<-3B/BT16384/sm103(c=16)": {
+          "inc_factor": 4,
+          "chunk_size": 4096,
+          "num_chunks": 4,
+          "chunk_fp32_logits_mib": 2004.0
+        },
+        "V32000-H4096/BT1024/sm89(c=1)": {
+          "inc_factor": 8,
+          "chunk_size": 128,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 15.625
+        },
+        "V32000-H4096/BT1024/sm100(c=8)": {
+          "inc_factor": 1,
+          "chunk_size": 1024,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 125.0
+        },
+        "V32000-H4096/BT1024/sm103(c=16)": {
+          "inc_factor": 1,
+          "chunk_size": 1024,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 125.0
+        },
+        "V32000-H4096/BT4096/sm89(c=1)": {
+          "inc_factor": 8,
+          "chunk_size": 512,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 62.5
+        },
+        "V32000-H4096/BT4096/sm100(c=8)": {
+          "inc_factor": 1,
+          "chunk_size": 4096,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 500.0
+        },
+        "V32000-H4096/BT4096/sm103(c=16)": {
+          "inc_factor": 1,
+          "chunk_size": 4096,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 500.0
+        },
+        "V32000-H4096/BT16384/sm89(c=1)": {
+          "inc_factor": 8,
+          "chunk_size": 2048,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 250.0
+        },
+        "V32000-H4096/BT16384/sm100(c=8)": {
+          "inc_factor": 1,
+          "chunk_size": 16384,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 2000.0
+        },
+        "V32000-H4096/BT16384/sm103(c=16)": {
+          "inc_factor": 1,
+          "chunk_size": 16384,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 2000.0
+        }
+      },
+      "accum": {
+        "c1/None(bf16)": {
+          "inc_factor": 32,
+          "chunk_size": 128,
+          "num_chunks": 32,
+          "chunk_fp32_logits_mib": 15.625,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00282271,
+          "dw_rel": 0.00670228
+        },
+        "c1/fp32": {
+          "inc_factor": 32,
+          "chunk_size": 128,
+          "num_chunks": 32,
+          "chunk_fp32_logits_mib": 15.625,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00282271,
+          "dw_rel": 0.00232833
+        },
+        "c2/None(bf16)": {
+          "inc_factor": 16,
+          "chunk_size": 256,
+          "num_chunks": 16,
+          "chunk_fp32_logits_mib": 31.25,
+          "loss": 0.64563507,
+          "loss_rel": 5.5e-07,
+          "dx_rel": 0.00477836,
+          "dw_rel": 0.00506948
+        },
+        "c2/fp32": {
+          "inc_factor": 16,
+          "chunk_size": 256,
+          "num_chunks": 16,
+          "chunk_fp32_logits_mib": 31.25,
+          "loss": 0.64563507,
+          "loss_rel": 5.5e-07,
+          "dx_rel": 0.00477836,
+          "dw_rel": 0.0023283
+        },
+        "c4/None(bf16)": {
+          "inc_factor": 8,
+          "chunk_size": 512,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 62.5,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00477836,
+          "dw_rel": 0.00388381
+        },
+        "c4/fp32": {
+          "inc_factor": 8,
+          "chunk_size": 512,
+          "num_chunks": 8,
+          "chunk_fp32_logits_mib": 62.5,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00477836,
+          "dw_rel": 0.00232835
+        },
+        "c8/None(bf16)": {
+          "inc_factor": 4,
+          "chunk_size": 1024,
+          "num_chunks": 4,
+          "chunk_fp32_logits_mib": 125.0,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00325972,
+          "dw_rel": 0.0030881
+        },
+        "c8/fp32": {
+          "inc_factor": 4,
+          "chunk_size": 1024,
+          "num_chunks": 4,
+          "chunk_fp32_logits_mib": 125.0,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00325972,
+          "dw_rel": 0.00232833
+        },
+        "c16/None(bf16)": {
+          "inc_factor": 2,
+          "chunk_size": 2048,
+          "num_chunks": 2,
+          "chunk_fp32_logits_mib": 250.0,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00325972,
+          "dw_rel": 0.00260851
+        },
+        "c16/fp32": {
+          "inc_factor": 2,
+          "chunk_size": 2048,
+          "num_chunks": 2,
+          "chunk_fp32_logits_mib": 250.0,
+          "loss": 0.64563513,
+          "loss_rel": 4.5e-07,
+          "dx_rel": 0.00325972,
+          "dw_rel": 0.00232825
+        },
+        "c32/None(bf16)": {
+          "inc_factor": 1,
+          "chunk_size": 4096,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 500.0,
+          "loss": 0.64563519,
+          "loss_rel": 3.6e-07,
+          "dx_rel": 0.00325972,
+          "dw_rel": 0.00232808
+        },
+        "c32/fp32": {
+          "inc_factor": 1,
+          "chunk_size": 4096,
+          "num_chunks": 1,
+          "chunk_fp32_logits_mib": 500.0,
+          "loss": 0.64563519,
+          "loss_rel": 3.6e-07,
+          "dx_rel": 0.00325972,
+          "dw_rel": 0.00232808
+        }
+      },
+      "accum_shape": {
+        "BT": 4096,
+        "H": 1024,
+        "V": 32000,
+        "dx_floor": 0.00165753,
+        "dw_floor": 0.00165774
+      }
+    },
+    "edges": {
+      "all_labels_ignored": {
+        "liger_loss": 0.0,
+        "liger_dx_finite": true,
+        "chunked_loss_loss": 0.0,
+        "chunked_loss_dx_finite": true,
+        "sep_fp32_loss": NaN,
+        "sep_fp32_dx_finite": false
+      },
+      "grad_output_3": {
+        "dx_rel_vs_3ref": 2.14e-06,
+        "dw_rel_vs_3ref": 2.17e-06
+      },
+      "retain_graph_twice_scale1.0": {
+        "first_vs_ref": 2.14e-06,
+        "second_vs_ref": 2.14e-06,
+        "second_over_first_norm": 1.0
+      },
+      "retain_graph_twice_scale3.0": {
+        "first_vs_ref": 2.14e-06,
+        "second_vs_ref": 1.99999842,
+        "second_over_first_norm": 3.0
+      },
+      "scaled2_then_unit_backward": {
+        "unit_grad_over_ref_norm": 1.99999898
+      },
+      "first_grad_mutated_by_later_backward": {
+        "first_grad_changed": false,
+        "first_grad_over_ref_norm_after": 0.99999949
+      },
+      "teacher_requires_grad": {
+        "xt_grad_is_none": true,
+        "wt_grad_is_none": true
+      },
+      "beta_1.5": {
+        "loss": NaN,
+        "dx_finite_frac": 0.2109375
+      },
+      "beta_-0.5": {
+        "loss": NaN,
+        "dx_finite_frac": 0.2109375
+      },
+      "temperature_0_function": {
+        "loss": NaN,
+        "dx_finite_frac": 0.0
+      },
+      "labels_2d": {
+        "error": "AssertionError: the shape of shift_labels must be (BT,). Got: torch.Size([4, 32])"
+      },
+      "row_strided_student_input": {
+        "loss_rel": 3e-08,
+        "dx_rel": 2.14e-06,
+        "dw_rel": 2.16e-06,
+        "x_stride": "(512, 1)"
+      },
+      "bf16_student_fp32_teacher": {
+        "loss": 0.64078569,
+        "loss_rel": 1.4e-07,
+        "dx_rel": 0.00282986,
+        "dw_rel": 0.00418975
+      },
+      "no_labels": {
+        "loss_rel": 6e-08
+      },
+      "temperature_grad_scale": {
+        "dx_norm_T2_over_T1": 0.83229316,
+        "loss_T2_over_T1": 0.5658598
+      }
+    },
+    "perf": {
+      "Qwen3-0.6B<-1.7B/BT1024": {
+        "BT": 1024,
+        "H_s": 1024,
+        "H_t": 2048,
+        "V": 151936,
+        "weights_mib": 890.25,
+        "liger_c1(sm89 default)": {
+          "loss": 0.64652693,
+          "held_mib": 597.50048828,
+          "peak_extra_mib": 639.23095703,
+          "ms": 1098.3059,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 128,
+          "chunk_size": 8
+        },
+        "liger_c2": {
+          "loss": 0.64652687,
+          "held_mib": 597.50048828,
+          "peak_extra_mib": 680.96142578,
+          "ms": 627.3748,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 64,
+          "chunk_size": 16
+        },
+        "liger_c4": {
+          "loss": 0.64652693,
+          "held_mib": 597.50048828,
+          "peak_extra_mib": 764.42236328,
+          "ms": 387.4562,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 32,
+          "chunk_size": 32
+        },
+        "liger_c8": {
+          "loss": 0.64652705,
+          "held_mib": 597.50048828,
+          "peak_extra_mib": 939.50048828,
+          "ms": 248.614,
+          "loss_rel_vs_liger_c1": 1.8e-07,
+          "num_chunks": 16,
+          "chunk_size": 64
+        },
+        "liger_c16": {
+          "loss": 0.64652693,
+          "held_mib": 597.50048828,
+          "peak_extra_mib": 1265.18798828,
+          "ms": 232.879,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 8,
+          "chunk_size": 128
+        },
+        "chunked_loss_cs1024(compiled)": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 298.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.20 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate"
+        },
+        "chunked_loss_cs128(compiled)": {
+          "loss": 0.64674264,
+          "held_mib": 597.50048828,
+          "peak_extra_mib": 971.81591797,
+          "ms": 247.5754,
+          "loss_rel_vs_liger_c1": 0.00033364
+        },
+        "sep_fp32_eager": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 8.00 GiB of which 2.79 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated "
+        },
+        "sep_liger_jsd": {
+          "loss": 0.64652956,
+          "held_mib": 1486.75048828,
+          "peak_extra_mib": 2674.75585938,
+          "ms": 226.6279,
+          "loss_rel_vs_liger_c1": 4.06e-06
+        },
+        "sep_fp32_compile": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 594.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.21 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate"
+        }
+      },
+      "Qwen3-0.6B<-1.7B/BT4096": {
+        "BT": 4096,
+        "H_s": 1024,
+        "H_t": 2048,
+        "V": 151936,
+        "weights_mib": 890.25,
+        "liger_c1(sm89 default)": {
+          "loss": 0.64662433,
+          "held_mib": 609.50048828,
+          "peak_extra_mib": 776.42236328,
+          "ms": 1281.4575,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 128,
+          "chunk_size": 32
+        },
+        "liger_c2": {
+          "loss": 0.64662445,
+          "held_mib": 609.50048828,
+          "peak_extra_mib": 951.50048828,
+          "ms": 806.5439,
+          "loss_rel_vs_liger_c1": 1.8e-07,
+          "num_chunks": 64,
+          "chunk_size": 64
+        },
+        "liger_c4": {
+          "loss": 0.64662433,
+          "held_mib": 609.50048828,
+          "peak_extra_mib": 1277.18798828,
+          "ms": 703.3478,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 32,
+          "chunk_size": 128
+        },
+        "liger_c8": {
+          "loss": 0.64662439,
+          "held_mib": 609.50048828,
+          "peak_extra_mib": 1944.87548828,
+          "ms": 690.5787,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 16,
+          "chunk_size": 256
+        },
+        "liger_c16": {
+          "loss": 0.64662439,
+          "held_mib": 609.50048828,
+          "peak_extra_mib": 3280.25048828,
+          "ms": 697.649,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 8,
+          "chunk_size": 512
+        },
+        "chunked_loss_cs1024(compiled)": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 298.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.17 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate"
+        },
+        "chunked_loss_cs128(compiled)": {
+          "loss": 0.64662433,
+          "held_mib": 609.50048828,
+          "peak_extra_mib": 983.81591797,
+          "ms": 713.7148,
+          "loss_rel_vs_liger_c1": 0.0
+        },
+        "sep_fp32_eager": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.32 GiB. GPU 0 has a total capacity of 8.00 GiB of which 3.91 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated "
+        },
+        "sep_liger_jsd": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.32 GiB. GPU 0 has a total capacity of 8.00 GiB of which 3.91 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated "
+        }
+      },
+      "Llama3.2-1B<-3B/BT1024": {
+        "BT": 1024,
+        "H_s": 2048,
+        "H_t": 3072,
+        "V": 128256,
+        "weights_mib": 1252.5,
+        "liger_c1(sm89 default)": {
+          "loss": 0.64681178,
+          "held_mib": 1012.00048828,
+          "peak_extra_mib": 1156.00048828,
+          "ms": 534.2026,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 32,
+          "chunk_size": 32
+        },
+        "liger_c2": {
+          "loss": 0.64681178,
+          "held_mib": 1012.00048828,
+          "peak_extra_mib": 1156.00048828,
+          "ms": 525.0081,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 32,
+          "chunk_size": 32
+        },
+        "liger_c4": {
+          "loss": 0.64681184,
+          "held_mib": 1012.00048828,
+          "peak_extra_mib": 1300.00048828,
+          "ms": 353.5785,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 16,
+          "chunk_size": 64
+        },
+        "liger_c8": {
+          "loss": 0.64681184,
+          "held_mib": 1012.00048828,
+          "peak_extra_mib": 1575.62548828,
+          "ms": 292.0522,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 8,
+          "chunk_size": 128
+        },
+        "liger_c16": {
+          "loss": 0.64681184,
+          "held_mib": 1012.00048828,
+          "peak_extra_mib": 2146.00048828,
+          "ms": 287.761,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 4,
+          "chunk_size": 256
+        },
+        "chunked_loss_cs1024(compiled)": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 502.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.33 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate"
+        },
+        "chunked_loss_cs128(compiled)": {
+          "loss": 0.64677656,
+          "held_mib": 1012.00048828,
+          "peak_extra_mib": 1546.00146484,
+          "ms": 366.3477,
+          "loss_rel_vs_liger_c1": 5.446e-05
+        },
+        "sep_fp32_eager": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1002.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.18 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocat"
+        },
+        "sep_liger_jsd": {
+          "loss": 0.6468153,
+          "held_mib": 1510.00048828,
+          "peak_extra_mib": 2514.00488281,
+          "ms": 301.1454,
+          "loss_rel_vs_liger_c1": 5.44e-06
+        },
+        "sep_fp32_compile": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 502.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.18 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate"
+        }
+      },
+      "Llama3.2-1B<-3B/BT4096": {
+        "BT": 4096,
+        "H_s": 2048,
+        "H_t": 3072,
+        "V": 128256,
+        "weights_mib": 1252.5,
+        "liger_c1(sm89 default)": {
+          "loss": 0.64673746,
+          "held_mib": 1036.00048828,
+          "peak_extra_mib": 1599.62548828,
+          "ms": 829.0466,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 32,
+          "chunk_size": 128
+        },
+        "liger_c2": {
+          "loss": 0.64673746,
+          "held_mib": 1036.00048828,
+          "peak_extra_mib": 1599.62548828,
+          "ms": 806.2681,
+          "loss_rel_vs_liger_c1": 0.0,
+          "num_chunks": 32,
+          "chunk_size": 128
+        },
+        "liger_c4": {
+          "loss": 0.6467374,
+          "held_mib": 1036.00048828,
+          "peak_extra_mib": 2170.00048828,
+          "ms": 795.108,
+          "loss_rel_vs_liger_c1": 9e-08,
+          "num_chunks": 16,
+          "chunk_size": 256
+        },
+        "liger_c8": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 252.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.12 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate",
+          "num_chunks": 8,
+          "chunk_size": 512
+        },
+        "liger_c16": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 502.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.12 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate",
+          "num_chunks": 4,
+          "chunk_size": 1024
+        },
+        "chunked_loss_cs1024(compiled)": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 502.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.38 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocate"
+        },
+        "chunked_loss_cs128(compiled)": {
+          "loss": 0.64661592,
+          "held_mib": 1036.00048828,
+          "peak_extra_mib": 1570.00146484,
+          "ms": 901.7156,
+          "loss_rel_vs_liger_c1": 0.00018792
+        },
+        "sep_fp32_eager": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.96 GiB. GPU 0 has a total capacity of 8.00 GiB of which 3.11 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated "
+        },
+        "sep_liger_jsd": {
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.96 GiB. GPU 0 has a total capacity of 8.00 GiB of which 3.11 GiB is free. Process 35540 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated "
+        }
+      }
+    }
+  }
+}
