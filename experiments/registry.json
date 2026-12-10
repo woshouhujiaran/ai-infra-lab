@@ -409,6 +409,16 @@
       "device": "cuda",
       "date": "2026-12-09",
       "status": "done"
+    },
+    {
+      "id": "0042",
+      "slug": "liger-grpo-loss",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/grpo_loss.py (GrpoLossFunction / _grpo_loss_fwd_kernel / _grpo_loss_bwd_kernel / _seq kernels / fused_selective_log_softmax) + transformers/grpo_loss.py (triton_grpo_loss)",
+      "topic": "RL policy loss on (B, L+1, V) logits: GRPO/BNPO/DR-GRPO/DAPO/LUSPO/CISPO/SAPO, token vs sequence (GSPO), delta, bias-corrected KL, vLLM IS ratio vs fp64 / TRL-style bf16 / fp32 eager; LUSPO (B,1) dloss out-of-bounds backward; delta < 1+eps_high backward mismatch; in-place dlogits clobbering (aux loss order, retain_graph); L/temperature/beta/eps tl.constexpr recompile cost vs runtime-L copy over varying completion lengths; latency/memory vs eager / torch.compile at Qwen3 / Llama-3 vocab; API defaults and shape edges",
+      "device": "cuda",
+      "date": "2026-12-10",
+      "status": "done"
     }
   ]
 }
