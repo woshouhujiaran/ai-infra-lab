@@ -283,7 +283,7 @@ def ref_run(case, cfg, mode):
     loss = reduce_loss(ptl, mask, cfg["loss_type"], B, L)
     (g,) = torch.autograd.grad(loss, leaf)
     msum = mask.sum().clamp(min=1.0)
-    kl_mean = float((kl * mask).sum() / msum) if kl is not None else None
+    kl_mean = float((kl.detach() * mask).sum() / msum) if kl is not None else None
     clip = float((clipped * mask).sum() / msum)
     return float(loss), g, kl_mean, clip
 
@@ -337,7 +337,8 @@ def num_configs(case):
         ("sapo", {"loss_type": "sapo"}),
         ("dapo beta 0", {"loss_type": "dapo", "beta": 0.0}),
         ("grpo on-policy (old None)", {"loss_type": "grpo", "old": None}),
-        ("grpo delta 1.1", {"loss_type": "grpo", "delta": 1.1}),
+        ("grpo delta 1.5 (> 1+eps_high)", {"loss_type": "grpo", "delta": 1.5}),
+        ("grpo delta 1.1 (< 1+eps_high)", {"loss_type": "grpo", "delta": 1.1}),
         ("grpo bias-corrected KL", {"loss_type": "grpo", "bias_kl": True}),
         ("dapo vllm ratio (B,L)", {"loss_type": "dapo", "vllm": case["vllm"]}),
         ("grpo sequence (GSPO)", {"loss_type": "grpo", "level": "sequence"}),
@@ -489,7 +490,7 @@ def sec_inplace():
 # ---------------------------------------------------------------- 3. constexpr recompiles
 def grpo_step(B, L, V, T=0.9, beta=0.04, eps_high=0.28, seed=0):
     g = torch.Generator(device=DEV).manual_seed(seed)
-    logits = (torch.randn(B, L + 1, V, device=DEV, generator=g) * 2).to(BF16).requires_grad_(True)
+    logits = torch.randn(B, L + 1, V, device=DEV, generator=g, dtype=BF16).mul_(2).requires_grad_(True)
     ids = torch.randint(0, V, (B, L), device=DEV, generator=g)
     old = torch.randn(B, L, device=DEV, generator=g) * 0.1 - 10
     ref = torch.randn(B, L, device=DEV, generator=g) * 0.1 - 10
@@ -515,17 +516,29 @@ def sec_recompile():
     sweep_rows, sweep = [], {}
     for label, ctx in (("upstream (L constexpr)", contextlib.nullcontext), ("runtime L", runtime_L_kernels)):
         with ctx():
-            mod = G
             for L in lengths:
                 run = grpo_step(B, L, V)
+                before = kernel_counts(G)
                 cold, _ = sync_ms(run)
-                warm = statistics.median([sync_ms(run)[0] for _ in range(3)])
-                counts = kernel_counts(mod)
-                sweep[f"{label}|{L}"] = {"cold_ms": cold, "warm_ms": warm, **counts}
-                sweep_rows.append([label, L, cold, warm, counts["_grpo_loss_fwd_kernel"],
-                                   counts["_grpo_loss_bwd_kernel"]])
+                new = {k: v - before[k] for k, v in kernel_counts(G).items()}
+                sweep[f"{label}|{L}"] = {"cold_ms": cold, "new_variants": new}
+                sweep_rows.append([label, L, cold, new["_grpo_loss_fwd_kernel"], new["_grpo_loss_bwd_kernel"]])
                 del run
         cleanup()
+
+    warm_rows, warm = [], {}
+    for Vw in (32000, 151936):
+        for L in (256, 333, 777):
+            for label, ctx in (("upstream", contextlib.nullcontext), ("runtime L", runtime_L_kernels)):
+                with ctx():
+                    run = grpo_step(B, L, Vw)
+                    for _ in range(3):
+                        sync_ms(run)
+                    ms = statistics.median([sync_ms(run)[0] for _ in range(10)])
+                    warm[f"{Vw}|{L}|{label}"] = ms
+                    del run
+            warm_rows.append([Vw, L, warm[f"{Vw}|{L}|upstream"], warm[f"{Vw}|{L}|runtime L"]])
+            cleanup()
 
     # other constexpr scalars on the upstream kernels
     sc_rows, sc = [], {}
@@ -533,10 +546,11 @@ def sec_recompile():
                      ("temperature 0.9000001", {"T": 0.9000001}), ("beta 0.05", {"beta": 0.05}),
                      ("beta 0.0", {"beta": 0.0}), ("eps_high 0.3", {"eps_high": 0.3})):
         run = grpo_step(B, 256, V, **kw)
+        before = kernel_counts(G)
         cold, _ = sync_ms(run)
-        warm = statistics.median([sync_ms(run)[0] for _ in range(3)])
-        sc[name] = {"cold_ms": cold, "warm_ms": warm, **kernel_counts(G)}
-        sc_rows.append([name, cold, warm, sc[name]["_grpo_loss_fwd_kernel"]])
+        new = {k: v - before[k] for k, v in kernel_counts(G).items()}
+        sc[name] = {"cold_ms": cold, "new_variants": new}
+        sc_rows.append([name, cold, new["_grpo_loss_fwd_kernel"], new["_grpo_loss_bwd_kernel"]])
         del run
     cleanup()
 
@@ -576,12 +590,14 @@ def sec_recompile():
     del case, g_up, g_rt, g_rt_seq, g_up_seq
     cleanup()
     return {
-        "sweep_table": table(["kernels", "L", "first call ms", "warm ms", "fwd variants", "bwd variants"],
+        "sweep_table": table(["kernels", "L", "first call ms", "new fwd variants", "new bwd variants"],
                              sweep_rows),
-        "scalar_table": table(["upstream, L 256", "first call ms", "warm ms", "fwd variants"], sc_rows),
+        "warm_table": table(["V", "L", "upstream warm ms", "runtime L warm ms"], warm_rows),
+        "scalar_table": table(["upstream, L 256", "first call ms", "new fwd variants", "new bwd variants"],
+                              sc_rows),
         "sim_table": table(["kernels", "first pass s", "cached pass s", "compile overhead s", "fwd variants",
                             "bwd variants"], sim_rows),
-        "data": {"sweep": sweep, "scalars": sc, "sim": sim, "runtime_L_identical": identical,
+        "data": {"sweep": sweep, "warm": warm, "scalars": sc, "sim": sim, "runtime_L_identical": identical,
                  "constexpr_L_replaced": RT_N_REPLACED},
     }
 
@@ -589,7 +605,7 @@ def sec_recompile():
 # ---------------------------------------------------------------- 4. perf / memory
 def perf_inputs(B, L, V, seed=0):
     g = torch.Generator(device=DEV).manual_seed(seed)
-    logits = (torch.randn(B, L + 1, V, device=DEV, generator=g) * 2).to(BF16)
+    logits = torch.randn(B, L + 1, V, device=DEV, generator=g, dtype=BF16).mul_(2)
     ids = torch.randint(0, V, (B, L), device=DEV, generator=g)
     old = torch.randn(B, L, device=DEV, generator=g) * 0.1 - 10
     ref = torch.randn(B, L, device=DEV, generator=g) * 0.1 - 10
@@ -610,7 +626,7 @@ _COMPILED = torch.compile(lambda *a: eager_loss(*a, "fp32"), dynamic=False)
 
 
 def perf_variant(inp, variant):
-    logits = inp["logits"].detach().clone().requires_grad_(True)
+    logits = inp["logits"].requires_grad_(True)
     args = (inp["ids"], inp["old"], inp["ref"], inp["adv"], inp["mask"])
 
     def run():
@@ -644,7 +660,7 @@ def logp_variant(inp, variant):
     return run
 
 
-def measure(run, held_bytes, iters=3):
+def measure(run, iters=7):
     torch.cuda.synchronize()
     out = run()
     del out
@@ -667,36 +683,38 @@ def sec_perf():
                 "fp32 torch.compile"]
     rows, data = [], {}
     for label, B, L, V in shapes:
-        inp = perf_inputs(B, L, V)
-        logits_mib = inp["logits"].numel() * 2 / 2**20
+        logits_mib = B * (L + 1) * V * 2 / 2**20
         for v in variants:
             key = f"{label} B{B} L{L}|{v}"
+            inp = logits = run = None
             try:
+                inp = perf_inputs(B, L, V)
                 logits, run = perf_variant(inp, v)
-                ms, peak = measure(run, 0)
+                ms, peak = measure(run)
                 data[key] = {"ms": ms, "extra_peak_mib": peak, "logits_mib": logits_mib}
-                del logits, run
             except torch.OutOfMemoryError:
                 data[key] = {"ms": None, "extra_peak_mib": None, "oom": True, "logits_mib": logits_mib}
             except Exception as exc:
                 data[key] = {"error": err_text(exc)}
+            inp = logits = run = None
             cleanup()
             d = data[key]
             rows.append([f"{label} B{B} L{L}", logits_mib, "fwd+bwd", v,
                          "OOM" if d.get("oom") else d.get("ms", d.get("error")), d.get("extra_peak_mib")])
         for v in ("fused_selective_log_softmax", "TRL-style bf16 rows", "fp32 upcast"):
             key = f"{label} B{B} L{L}|logp {v}"
+            inp = None
             try:
-                ms, peak = measure(logp_variant(inp, v), 0)
+                inp = perf_inputs(B, L, V)
+                ms, peak = measure(logp_variant(inp, v))
                 data[key] = {"ms": ms, "extra_peak_mib": peak}
             except torch.OutOfMemoryError:
                 data[key] = {"ms": None, "oom": True}
+            inp = None
             cleanup()
             d = data[key]
             rows.append([f"{label} B{B} L{L}", logits_mib, "no-grad logp", v,
                          "OOM" if d.get("oom") else d.get("ms"), d.get("extra_peak_mib")])
-        del inp
-        cleanup()
     return {"table": table(["shape", "logits MiB", "path", "variant", "median ms", "extra peak MiB"], rows),
             "data": data}
 
@@ -816,10 +834,26 @@ def sec_edges():
     # reduce=False + manual reduction equals reduce=True
     lg = case["logits"].clone().requires_grad_(True)
     ptl, _, _ = triton_grpo_loss(lg, case["old"], None, case["ids"], case["adv"], case["mask"], temperature=1.0,
-                                 beta=0.0, loss_type="grpo", reduce=False, inplace=False)
+                                 beta=0.0, eps_high=0.28, loss_type="grpo", reduce=False, inplace=False)
     manual = reduce_loss(ptl, case["mask"].float(), "grpo", B, L)
     (gm,) = torch.autograd.grad(manual, lg)
     add("reduce=False + manual grpo reduction", {"loss_rel": scalar_rel(float(manual), r_loss), "grad_rel": rel(gm, r_g)})
+
+    # luspo: reduce=True backward builds dloss as (B, 1) and the kernel indexes it with (B, L) strides
+    lcfg = {"loss_type": "luspo", "beta": 0.0}
+    l_ref = ref_run(case, lcfg, "fp64")
+    grads = [liger_run(case, lcfg)[1] for _ in range(2)]
+    add("luspo reduce=True backward", {
+        "grad_rel": rel(grads[0], l_ref[1]), "grad_finite_frac": float(torch.isfinite(grads[0]).float().mean()),
+        "two_runs_bit_equal": bool(torch.equal(grads[0], grads[1]))})
+    lg = case["logits"].clone().requires_grad_(True)
+    ptl, _, _ = triton_grpo_loss(lg, case["old"], None, case["ids"], case["adv"], case["mask"], temperature=1.0,
+                                 beta=0.0, eps_high=0.28, loss_type="luspo", reduce=False, inplace=False)
+    manual = reduce_loss(ptl, case["mask"].float(), "luspo", B, L)
+    (gm,) = torch.autograd.grad(manual, lg)
+    add("luspo reduce=False + manual reduction", {"loss_rel": scalar_rel(float(manual), l_ref[0]),
+                                                  "grad_rel": rel(gm, l_ref[1])})
+    del grads, gm, lg, ptl
 
     # temperature 0
     try:
@@ -862,7 +896,8 @@ def main():
     print("== recompile ==", flush=True)
     sections["recompile"] = sec_recompile()
     md += ["## constexpr L: first-call cost per completion length (B 4, V 32000, fwd+bwd)", "",
-           sections["recompile"]["sweep_table"], "", "### Other constexpr scalars", "",
+           sections["recompile"]["sweep_table"], "", "### Warm fwd+bwd (B 4, median of 10)", "",
+           sections["recompile"]["warm_table"], "", "### Other constexpr scalars", "",
            sections["recompile"]["scalar_table"], "",
            "### Simulated run: 24 steps, max completion length uniform in [64, 512], B 4, V 151936", "",
            sections["recompile"]["sim_table"], "",

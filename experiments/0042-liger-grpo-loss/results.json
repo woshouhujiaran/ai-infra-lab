@@ -1,0 +1,962 @@
+{
+  "id": "0042",
+  "slug": "liger-grpo-loss",
+  "upstream_commit": "1ab779ff0990d205e6003fa34c7618f0e8c50337",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib": 0,
+    "utilization_percent": 0,
+    "temperature_c": 45,
+    "memory_fraction_cap": 0.6,
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "seed": 0,
+  "elapsed_s": 100.8,
+  "peak_mib": 4176.3,
+  "sections": {
+    "numerics": {
+      "configs": {
+        "grpo": {
+          "ref_loss": 0.00937699,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00175771,
+          "liger": {
+            "loss_rel": 7.4e-07,
+            "grad_rel": 0.00175771,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.03494232,
+            "grad_rel": 0.12534823,
+            "grad_x_floor": 71.31326835,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 5e-08,
+            "grad_rel": 0.00175771,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "bnpo": {
+          "ref_loss": -0.17926967,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00158264,
+          "liger": {
+            "loss_rel": 1.1e-07,
+            "grad_rel": 0.00158264,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00356181,
+            "grad_rel": 0.12884983,
+            "grad_x_floor": 81.41427231,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 3e-08,
+            "grad_rel": 0.00158264,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "dr_grpo": {
+          "ref_loss": -0.10767384,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.0017615,
+          "liger": {
+            "loss_rel": 1e-07,
+            "grad_rel": 0.0017615,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.0035619,
+            "grad_rel": 0.12889754,
+            "grad_x_floor": 73.17485016,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 3e-08,
+            "grad_rel": 0.0017615,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "dapo": {
+          "ref_loss": -0.17926967,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00158264,
+          "liger": {
+            "loss_rel": 1.1e-07,
+            "grad_rel": 0.00158264,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00356181,
+            "grad_rel": 0.12884983,
+            "grad_x_floor": 81.41427231,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 3e-08,
+            "grad_rel": 0.00158264,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "luspo": {
+          "ref_loss": -30.10835691,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00162167,
+          "liger": {
+            "loss_rel": 5e-08,
+            "grad_rel": 3.4886939038866406e+36,
+            "grad_x_floor": 2.1512912375805206e+39,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00241585,
+            "grad_rel": 0.14068456,
+            "grad_x_floor": 86.75265777,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 8e-08,
+            "grad_rel": 0.00162167,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "cispo (eps_high 1.1)": {
+          "ref_loss": 1.26112911,
+          "ref_clip": 0.14151925,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00149095,
+          "liger": {
+            "loss_rel": 1.2e-07,
+            "grad_rel": 0.00149095,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00173859,
+            "grad_rel": 0.01577931,
+            "grad_x_floor": 10.58341631,
+            "clip_abs": 0.00208116,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 2e-08,
+            "grad_rel": 0.00149095,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "sapo": {
+          "ref_loss": -0.03134205,
+          "ref_clip": 0.0,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.0016808,
+          "liger": {
+            "loss_rel": 3.19e-06,
+            "grad_rel": 0.0016808,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00808561,
+            "grad_rel": 0.01916046,
+            "grad_x_floor": 11.39958935,
+            "clip_abs": 0.0,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 8.1e-07,
+            "grad_rel": 0.0016808,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "dapo beta 0": {
+          "ref_loss": -0.18111069,
+          "ref_clip": 0.05202914,
+          "ref_kl": null,
+          "grad_floor_bf16": 0.00169984,
+          "liger": {
+            "loss_rel": 1.1e-07,
+            "grad_rel": 0.00169984,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": null
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00348685,
+            "grad_rel": 0.12881571,
+            "grad_x_floor": 75.78129131,
+            "clip_abs": 0.0062435,
+            "kl_rel": null
+          },
+          "fp32": {
+            "loss_rel": 5e-08,
+            "grad_rel": 0.00169984,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": null
+          },
+          "inplace_bit_equal": true
+        },
+        "grpo on-policy (old None)": {
+          "ref_loss": 0.00182277,
+          "ref_clip": 0.0,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.0018767,
+          "liger": {
+            "loss_rel": 9.93e-06,
+            "grad_rel": 0.0018767,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.00798054,
+            "grad_rel": 0.00395366,
+            "grad_x_floor": 2.10670939,
+            "clip_abs": 0.0,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 9.93e-06,
+            "grad_rel": 0.0018767,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "grpo delta 1.5 (> 1+eps_high)": {
+          "ref_loss": 0.00921803,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00175906,
+          "liger": {
+            "loss_rel": 3.2e-07,
+            "grad_rel": 0.00175906,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.0370357,
+            "grad_rel": 0.12560746,
+            "grad_x_floor": 71.40585668,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 4.9e-07,
+            "grad_rel": 0.00175906,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "grpo delta 1.1 (< 1+eps_high)": {
+          "ref_loss": 0.01640462,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00180168,
+          "liger": {
+            "loss_rel": 2.3e-06,
+            "grad_rel": 0.48881917,
+            "grad_x_floor": 271.31235651,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.01914892,
+            "grad_rel": 0.24880032,
+            "grad_x_floor": 138.09319501,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 4.9e-07,
+            "grad_rel": 0.00180168,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "grpo bias-corrected KL": {
+          "ref_loss": 0.00937006,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04613354,
+          "grad_floor_bf16": 0.00175139,
+          "liger": {
+            "loss_rel": 1.6e-06,
+            "grad_rel": 0.00175139,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 8e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.03477975,
+            "grad_rel": 0.12527488,
+            "grad_x_floor": 71.52872367,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00268462
+          },
+          "fp32": {
+            "loss_rel": 2.37e-06,
+            "grad_rel": 0.00175139,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.6e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "dapo vllm ratio (B,L)": {
+          "ref_loss": -0.17957602,
+          "ref_clip": 0.05202914,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00163532,
+          "liger": {
+            "loss_rel": 1.2e-07,
+            "grad_rel": 0.00163532,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.0039132,
+            "grad_rel": 0.13444692,
+            "grad_x_floor": 82.21458605,
+            "clip_abs": 0.0062435,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 4e-08,
+            "grad_rel": 0.00163532,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "grpo sequence (GSPO)": {
+          "ref_loss": 0.00674788,
+          "ref_clip": 0.0,
+          "ref_kl": 0.04602557,
+          "grad_floor_bf16": 0.00179277,
+          "liger": {
+            "loss_rel": 5.22e-06,
+            "grad_rel": 0.00179277,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 7e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.05933663,
+            "grad_rel": 0.00408765,
+            "grad_x_floor": 2.28006942,
+            "clip_abs": 0.0,
+            "kl_rel": 0.00381526
+          },
+          "fp32": {
+            "loss_rel": 1.9e-06,
+            "grad_rel": 0.00179277,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.8e-07
+          },
+          "inplace_bit_equal": true
+        },
+        "grpo sequence + delta + bias KL": {
+          "ref_loss": 0.00673927,
+          "ref_clip": 0.0,
+          "ref_kl": 0.0459517,
+          "grad_floor_bf16": 0.00184621,
+          "liger": {
+            "loss_rel": 1.26e-06,
+            "grad_rel": 0.00184621,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 3e-08
+          },
+          "trl_bf16": {
+            "loss_rel": 0.05939532,
+            "grad_rel": 0.00410073,
+            "grad_x_floor": 2.22116296,
+            "clip_abs": 0.0,
+            "kl_rel": 0.00357594
+          },
+          "fp32": {
+            "loss_rel": 9.5e-07,
+            "grad_rel": 0.00184621,
+            "grad_x_floor": 1.0,
+            "clip_abs": 0.0,
+            "kl_rel": 1.1e-07
+          },
+          "inplace_bit_equal": true
+        }
+      },
+      "temperature": {
+        "0.6": {
+          "floor": 0.00161536,
+          "liger_grad": 0.00161536,
+          "trl_bf16_grad": 0.14328678,
+          "liger_loss": 4.6e-06,
+          "trl_bf16_loss": 0.01954672
+        },
+        "1.0": {
+          "floor": 0.00157181,
+          "liger_grad": 0.00157181,
+          "trl_bf16_grad": 0.03924311,
+          "liger_loss": 3.75e-06,
+          "trl_bf16_loss": 0.02930725
+        },
+        "1.3": {
+          "floor": 0.00159,
+          "liger_grad": 0.00159,
+          "trl_bf16_grad": 0.13469479,
+          "liger_loss": 3.71e-06,
+          "trl_bf16_loss": 0.01779767
+        }
+      },
+      "shape": [
+        8,
+        200,
+        32003
+      ]
+    },
+    "inplace": {
+      "leaf logits after backward (default inplace=True)": {
+        "frac_changed": 0.99999994,
+        "max_abs_logits_after": 0.00309753,
+        "grad_shares_storage_with_logits": true
+      },
+      "LM head + GRPO, aux z-loss none: inplace=True vs False": {
+        "dhidden_rel": 0.0,
+        "dW_rel": 0.0
+      },
+      "LM head + GRPO, aux z-loss before: inplace=True vs False": {
+        "dhidden_rel": NaN,
+        "dW_rel": Infinity
+      },
+      "LM head + GRPO, aux z-loss after: inplace=True vs False": {
+        "dhidden_rel": 0.0,
+        "dW_rel": 0.0
+      },
+      "entropy of logits read after backward (inplace=True)": {
+        "before": 7.29640341,
+        "after": 10.20620155
+      },
+      "retain_graph second backward, inplace=False": {
+        "dhidden_rel_2nd_vs_1st": 0.0,
+        "dW_rel_2nd_vs_1st": 0.0
+      },
+      "retain_graph second backward, inplace=True": {
+        "dhidden_rel_2nd_vs_1st": NaN,
+        "dW_rel_2nd_vs_1st": NaN
+      }
+    },
+    "recompile": {
+      "sweep": {
+        "upstream (L constexpr)|128": {
+          "cold_ms": 672.2005,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "upstream (L constexpr)|129": {
+          "cold_ms": 643.8915,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "upstream (L constexpr)|200": {
+          "cold_ms": 616.3429,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "upstream (L constexpr)|256": {
+          "cold_ms": 613.3444,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "upstream (L constexpr)|333": {
+          "cold_ms": 625.1166,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "upstream (L constexpr)|512": {
+          "cold_ms": 672.507,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "upstream (L constexpr)|777": {
+          "cold_ms": 669.9493,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "runtime L|128": {
+          "cold_ms": 643.572,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "runtime L|129": {
+          "cold_ms": 652.4533,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "runtime L|200": {
+          "cold_ms": 15.851,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 0,
+            "_grpo_loss_bwd_kernel": 0
+          }
+        },
+        "runtime L|256": {
+          "cold_ms": 21.1057,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 0,
+            "_grpo_loss_bwd_kernel": 0
+          }
+        },
+        "runtime L|333": {
+          "cold_ms": 28.1262,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 0,
+            "_grpo_loss_bwd_kernel": 0
+          }
+        },
+        "runtime L|512": {
+          "cold_ms": 43.3146,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 0,
+            "_grpo_loss_bwd_kernel": 0
+          }
+        },
+        "runtime L|777": {
+          "cold_ms": 64.476,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 0,
+            "_grpo_loss_bwd_kernel": 0
+          }
+        }
+      },
+      "warm": {
+        "32000|256|upstream": 1.12635,
+        "32000|256|runtime L": 1.08885,
+        "32000|333|upstream": 1.62745,
+        "32000|333|runtime L": 1.50515,
+        "32000|777|upstream": 3.2001,
+        "32000|777|runtime L": 3.24825,
+        "151936|256|upstream": 4.39715,
+        "151936|256|runtime L": 4.3732,
+        "151936|333|upstream": 7.54325,
+        "151936|333|runtime L": 7.4707,
+        "151936|777|upstream": 16.8326,
+        "151936|777|runtime L": 14.2898
+      },
+      "scalars": {
+        "baseline T 0.9 beta 0.04": {
+          "cold_ms": 1.3212,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 0,
+            "_grpo_loss_bwd_kernel": 0
+          }
+        },
+        "temperature 1.0": {
+          "cold_ms": 820.2436,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "temperature 0.9000001": {
+          "cold_ms": 627.7431,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "beta 0.05": {
+          "cold_ms": 623.4549,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "beta 0.0": {
+          "cold_ms": 640.2037,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        },
+        "eps_high 0.3": {
+          "cold_ms": 629.7996,
+          "new_variants": {
+            "_grpo_loss_fwd_kernel": 1,
+            "_grpo_loss_bwd_kernel": 1
+          }
+        }
+      },
+      "sim": {
+        "lengths": [
+          496,
+          261,
+          452,
+          279,
+          84,
+          196,
+          325,
+          312,
+          271,
+          465,
+          488,
+          219,
+          308,
+          247,
+          362,
+          175,
+          322,
+          135,
+          208,
+          135,
+          450,
+          112,
+          380,
+          473
+        ],
+        "B": 4,
+        "V": 151936,
+        "upstream (L constexpr)": {
+          "first_pass_ms": 19670.4257,
+          "cached_pass_ms": 166.7061,
+          "compile_overhead_ms": 19503.7196,
+          "_grpo_loss_fwd_kernel": 50,
+          "_grpo_loss_bwd_kernel": 51
+        },
+        "runtime L": {
+          "first_pass_ms": 1785.6557,
+          "cached_pass_ms": 138.3929,
+          "compile_overhead_ms": 1647.2628,
+          "_grpo_loss_fwd_kernel": 6,
+          "_grpo_loss_bwd_kernel": 6
+        }
+      },
+      "runtime_L_identical": {
+        "token": true,
+        "sequence": true
+      },
+      "constexpr_L_replaced": 5
+    },
+    "edges": {
+      "fused_selective_log_softmax default temperature (0.9) vs T=1": {
+        "rel_err_masked": 0.03424666,
+        "mean_logp_T1": -7.20488107,
+        "mean_logp_default": -7.22623968
+      },
+      "fused_selective_log_softmax T=1 vs fp64": {
+        "rel_err_masked": 4e-08,
+        "masked_positions_value": 0.0
+      },
+      "fused_selective_log_softmax with prompt+completion ids/mask": {
+        "bit_equal": true
+      },
+      "cispo with default eps_high 0.4: clipped-token fraction": {
+        "is_clipped_frac": 0.53173774
+      },
+      "cispo eps_high 5.0: clipped-token fraction": {
+        "is_clipped_frac": 0.0
+      },
+      "logits (B, L, V) with ids/mask (B, L): no +1 position": {
+        "error": "RuntimeError: The size of tensor a (199) must match the size of tensor b (200) at non-singleton dimension 1"
+      },
+      "  ... per-row logp error when ids keep L columns (rows 0..7)": {
+        "rel": [
+          5e-08,
+          0.89338809,
+          0.89859462,
+          0.86408591,
+          0.95398151,
+          0.92608457,
+          1.00034661,
+          0.89290427
+        ],
+        "ref_loss_L-1": 0.00762926
+      },
+      "completion_ids = full_ids[:, -L:] (strided)": {
+        "error": "AssertionError: "
+      },
+      "completion_mask = full_mask[:, -L:] (strided)": {
+        "error": "AssertionError: "
+      },
+      "bool mask": {
+        "loss_rel_vs_long_mask": 0.0,
+        "grad_bit_equal": true
+      },
+      "float mask": {
+        "loss_rel_vs_long_mask": 0.0,
+        "grad_bit_equal": true
+      },
+      "advantages (B,1)": {
+        "loss_rel_vs_long_mask": 0.0,
+        "grad_bit_equal": true
+      },
+      "vllm (B,)": {
+        "loss_rel": 2e-08,
+        "grad_rel": 0.00160738
+      },
+      "vllm (B,1)": {
+        "loss_rel": 2e-08,
+        "grad_rel": 0.00160738
+      },
+      "vllm (B,L) broadcast": {
+        "loss_rel": 2e-08,
+        "grad_rel": 0.00160738
+      },
+      "one all-masked row (grpo)": {
+        "loss_rel": 2.3e-07,
+        "grad_rel": 0.0016857,
+        "row_grad_max": 0.0
+      },
+      "all tokens masked (dapo)": {
+        "loss": 0.0,
+        "grad_max": 0.0
+      },
+      "reduce=False + manual grpo reduction": {
+        "loss_rel": 3.67e-06,
+        "grad_rel": 0.00168314
+      },
+      "luspo reduce=True backward": {
+        "grad_rel": 8.72740419,
+        "grad_finite_frac": 1.0,
+        "two_runs_bit_equal": true
+      },
+      "luspo reduce=False + manual reduction": {
+        "loss_rel": 1e-08,
+        "grad_rel": 0.00161157
+      },
+      "temperature 0": {
+        "loss": 1e-08,
+        "grad_finite_frac": 0.40236318
+      }
+    },
+    "perf": {
+      "Qwen3 V151936 B8 L256|liger inplace": {
+        "ms": 9.5806,
+        "extra_peak_mib": 0.04882812,
+        "logits_mib": 595.81835938
+      },
+      "Qwen3 V151936 B8 L256|liger inplace=False": {
+        "ms": 9.6063,
+        "extra_peak_mib": 596.02636719,
+        "logits_mib": 595.81835938
+      },
+      "Qwen3 V151936 B8 L256|TRL-style bf16 eager": {
+        "ms": 49.6292,
+        "extra_peak_mib": 1190.00097656,
+        "logits_mib": 595.81835938
+      },
+      "Qwen3 V151936 B8 L256|fp32 eager": {
+        "ms": 84.2443,
+        "extra_peak_mib": 3564.00097656,
+        "logits_mib": 595.81835938
+      },
+      "Qwen3 V151936 B8 L256|fp32 torch.compile": {
+        "ms": 22.4844,
+        "extra_peak_mib": 1784.02441406,
+        "logits_mib": 595.81835938
+      },
+      "Qwen3 V151936 B8 L256|logp fused_selective_log_softmax": {
+        "ms": 2.0061,
+        "extra_peak_mib": 0.0078125
+      },
+      "Qwen3 V151936 B8 L256|logp TRL-style bf16 rows": {
+        "ms": 12.3127,
+        "extra_peak_mib": 668.19140625
+      },
+      "Qwen3 V151936 B8 L256|logp fp32 upcast": {
+        "ms": 32.4356,
+        "extra_peak_mib": 2376.0
+      },
+      "Qwen3 V151936 B8 L512|liger inplace": {
+        "ms": 15.5222,
+        "extra_peak_mib": 0.09570312,
+        "logits_mib": 1189.31835938
+      },
+      "Qwen3 V151936 B8 L512|liger inplace=False": {
+        "ms": 15.3169,
+        "extra_peak_mib": 1190.04980469,
+        "logits_mib": 1189.31835938
+      },
+      "Qwen3 V151936 B8 L512|TRL-style bf16 eager": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 1189.31835938
+      },
+      "Qwen3 V151936 B8 L512|fp32 eager": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 1189.31835938
+      },
+      "Qwen3 V151936 B8 L512|fp32 torch.compile": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 1189.31835938
+      },
+      "Qwen3 V151936 B8 L512|logp fused_selective_log_softmax": {
+        "ms": 3.8572,
+        "extra_peak_mib": 0.015625
+      },
+      "Qwen3 V151936 B8 L512|logp TRL-style bf16 rows": {
+        "ms": 24.5903,
+        "extra_peak_mib": 1336.3828125
+      },
+      "Qwen3 V151936 B8 L512|logp fp32 upcast": {
+        "ms": null,
+        "oom": true
+      },
+      "Qwen3 V151936 B16 L512|liger inplace": {
+        "ms": 25.6234,
+        "extra_peak_mib": 0.18945312,
+        "logits_mib": 2378.63671875
+      },
+      "Qwen3 V151936 B16 L512|liger inplace=False": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 2378.63671875
+      },
+      "Qwen3 V151936 B16 L512|TRL-style bf16 eager": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 2378.63671875
+      },
+      "Qwen3 V151936 B16 L512|fp32 eager": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 2378.63671875
+      },
+      "Qwen3 V151936 B16 L512|fp32 torch.compile": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 2378.63671875
+      },
+      "Qwen3 V151936 B16 L512|logp fused_selective_log_softmax": {
+        "ms": 9.9471,
+        "extra_peak_mib": 0.03125
+      },
+      "Qwen3 V151936 B16 L512|logp TRL-style bf16 rows": {
+        "ms": null,
+        "oom": true
+      },
+      "Qwen3 V151936 B16 L512|logp fp32 upcast": {
+        "ms": null,
+        "oom": true
+      },
+      "Llama3 V128256 B8 L512|liger inplace": {
+        "ms": 10.8684,
+        "extra_peak_mib": 0.09570312,
+        "logits_mib": 1003.95703125
+      },
+      "Llama3 V128256 B8 L512|liger inplace=False": {
+        "ms": 10.7509,
+        "extra_peak_mib": 1004.04980469,
+        "logits_mib": 1003.95703125
+      },
+      "Llama3 V128256 B8 L512|TRL-style bf16 eager": {
+        "ms": 69.9325,
+        "extra_peak_mib": 2009.265625,
+        "logits_mib": 1003.95703125
+      },
+      "Llama3 V128256 B8 L512|fp32 eager": {
+        "ms": null,
+        "extra_peak_mib": null,
+        "oom": true,
+        "logits_mib": 1003.95703125
+      },
+      "Llama3 V128256 B8 L512|fp32 torch.compile": {
+        "ms": 37.8796,
+        "extra_peak_mib": 3008.04785156,
+        "logits_mib": 1003.95703125
+      },
+      "Llama3 V128256 B8 L512|logp fused_selective_log_softmax": {
+        "ms": 2.968,
+        "extra_peak_mib": 0.015625
+      },
+      "Llama3 V128256 B8 L512|logp TRL-style bf16 rows": {
+        "ms": 20.7212,
+        "extra_peak_mib": 1127.2578125
+      },
+      "Llama3 V128256 B8 L512|logp fp32 upcast": {
+        "ms": null,
+        "oom": true
+      }
+    }
+  }
+}
