@@ -419,6 +419,16 @@
       "device": "cuda",
       "date": "2026-12-10",
       "status": "done"
+    },
+    {
+      "id": "0043",
+      "slug": "liger-tiled-mlp",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/tiled_mlp.py (LigerTiledMLPFunction / apply_tiled_mlp) + transformers/tiled_mlp.py (LigerTiledSwiGLUMLP)",
+      "topic": "DeepSpeed-style sequence-tiled MLP with backward recompute at Llama-3.2-1B MLP shape: extra peak / held memory and latency vs eager / untiled LigerSwiGLUMLP / non-reentrant checkpoint for S 4k–64k; shard-count sweep (1–256); auto ceil(S/H) shards vs batch at fixed token count; fp32/bf16 numerics vs fp64 and bf16 dW accumulation error vs shards; x without grad (no weight grads), dropout RNG in recompute vs checkpoint, output width != hidden, uneven / excess shards, grad accumulation, stride-0 dY",
+      "device": "cuda",
+      "date": "2026-12-11",
+      "status": "done"
     }
   ]
 }

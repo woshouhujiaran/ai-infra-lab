@@ -44,3 +44,4 @@ Candidates for the daily run. Pick the first unchecked item that installs on Win
 - [x] linkedin/Liger-Kernel Llama4 RoPE (`llama4_rope`): complex freqs layout, imag_sign backward, head-parallel grid vs plain Liger RoPE (0024) / M-RoPE (0039) (0040)
 - [x] linkedin/Liger-Kernel fused linear JSD (`fused_linear_jsd`): chunk_mem_const / out_dtype fp32 logits vs separate LM-head + JSD (0009 / 0025) (0041)
 - [x] linkedin/Liger-Kernel GRPO loss (`grpo_loss` / `fused_selective_log_softmax`): GRPO/DAPO/CISPO variants, temperature, mask, memory vs eager TRL-style (0042)
+- [x] linkedin/Liger-Kernel tiled MLP (`LigerTiledMLPFunction` / `LigerTiledSwiGLUMLP`): memory vs sequence length against untiled / checkpoint, recompute cost vs shard count, auto shards with B > 1, bf16 dW accumulation over shards, input-without-grad / dropout / output-width edges (0043)
