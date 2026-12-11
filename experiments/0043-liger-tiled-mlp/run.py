@@ -166,17 +166,17 @@ def sec_numerics():
     names = ["dX", "dW_gate", "dW_up", "dW_down"]
     rows, data = [], []
     for dtype in (torch.float32, BF16):
-        base, _ = make_pair(h, i, dtype)
-        base.load_state_dict({k: v.to(dtype) for k, v in ref_mod.state_dict().items()})
+        base, tiled = make_pair(h, i, dtype)
+        base.load_state_dict(ref_mod.state_dict())
+        tiled.load_state_dict(ref_mod.state_dict())
         x, dy = x64.to(dtype), dy64.to(dtype)
-        variants = [("eager", lambda t: eager_mlp(base, t), base),
-                    ("liger untiled", base, base)]
-        for n in (1, 2, 4, 8, 16, 32, 64):
-            tiled = LigerTiledSwiGLUMLP(cfg(h, i), num_shards=n).to(DEV, dtype)
-            tiled.load_state_dict(base.state_dict())
-            variants.append((f"tiled shards={n}", tiled, tiled))
+        variants = [("eager", lambda t: eager_mlp(base, t), base, None),
+                    ("liger untiled", base, base, None)]
+        variants += [(f"tiled shards={n}", tiled, tiled, n) for n in (1, 2, 4, 8, 16, 32, 64)]
         y_u, g_u = run_fb(base, base, x, dy)
-        for name, fwd, mod in variants:
+        g_u = [t.clone() for t in g_u]
+        for name, fwd, mod, n in variants:
+            tiled.num_shards = n
             y, g = run_fb(fwd, mod, x, dy)
             rec = {"dtype": str(dtype).replace("torch.", ""), "variant": name, "Y": rel(y, y_ref)}
             for k, a, b in zip(names, g, g_ref):
@@ -188,7 +188,8 @@ def sec_numerics():
             rows.append([rec["dtype"], name, rec["Y"], rec["dX"], rec["dW_gate"], rec["dW_up"], rec["dW_down"],
                          rec["Y_eq_untiled"], rec["dX_eq_untiled"], rec["dWdown_vs_untiled"]])
             del y, g
-        del base, variants, x, dy, y_u, g_u
+            mod.zero_grad(set_to_none=True)
+        del base, tiled, variants, x, dy, y_u, g_u
         cleanup()
     del ref_mod, x64, dy64, y_ref, g_ref
     cleanup()
@@ -420,7 +421,7 @@ def sec_edges():
     tiled.zero_grad(set_to_none=True)
     for t in (x0, x1):
         base(t).backward(dy)
-        tiled(t).backward(dy)
+        tiled(t.detach().clone().requires_grad_(True)).backward(dy)
     add("grad accumulation, 2 micro-batches", {
         "dW_gate_rel": rel(tiled.gate_proj.weight.grad, base.gate_proj.weight.grad),
         "dW_down_rel": rel(tiled.down_proj.weight.grad, base.down_proj.weight.grad)})

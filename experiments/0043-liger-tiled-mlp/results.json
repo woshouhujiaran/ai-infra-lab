@@ -1,0 +1,631 @@
+{
+  "id": "0043",
+  "slug": "liger-tiled-mlp",
+  "upstream_commit": "1ab779ff0990d205e6003fa34c7618f0e8c50337",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib": 0,
+    "utilization_percent": 0,
+    "temperature_c": 58,
+    "memory_fraction_cap": 0.6,
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "seed": 0,
+  "elapsed_s": 78.0,
+  "peak_mib": 4432.2,
+  "sections": {
+    "numerics": {
+      "data": [
+        {
+          "dtype": "float32",
+          "variant": "eager",
+          "Y": 2.03e-06,
+          "dX": 2.02e-06,
+          "dW_gate": 1.32e-06,
+          "dW_up": 1.35e-06,
+          "dW_down": 1.35e-06,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 1.7e-07
+        },
+        {
+          "dtype": "float32",
+          "variant": "liger untiled",
+          "Y": 2.03e-06,
+          "dX": 2.02e-06,
+          "dW_gate": 1.32e-06,
+          "dW_up": 1.35e-06,
+          "dW_down": 1.35e-06,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 0.0
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=1",
+          "Y": 2.03e-06,
+          "dX": 2.02e-06,
+          "dW_gate": 1.32e-06,
+          "dW_up": 1.35e-06,
+          "dW_down": 1.35e-06,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 0.0
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=2",
+          "Y": 2.03e-06,
+          "dX": 2.02e-06,
+          "dW_gate": 1.26e-06,
+          "dW_up": 1.29e-06,
+          "dW_down": 1.29e-06,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 5.5e-07
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=4",
+          "Y": 1.37e-06,
+          "dX": 1.35e-06,
+          "dW_gate": 1.32e-06,
+          "dW_up": 1.35e-06,
+          "dW_down": 1.35e-06,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 0.0
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=8",
+          "Y": 1.37e-06,
+          "dX": 1.35e-06,
+          "dW_gate": 1.26e-06,
+          "dW_up": 1.29e-06,
+          "dW_down": 1.29e-06,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 5.5e-07
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=16",
+          "Y": 6.7e-07,
+          "dX": 7.7e-07,
+          "dW_gate": 5.5e-07,
+          "dW_up": 5.4e-07,
+          "dW_down": 5.4e-07,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 1.42e-06
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=32",
+          "Y": 6.7e-07,
+          "dX": 7.1e-07,
+          "dW_gate": 5.2e-07,
+          "dW_up": 5.1e-07,
+          "dW_down": 5.1e-07,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 1.42e-06
+        },
+        {
+          "dtype": "float32",
+          "variant": "tiled shards=64",
+          "Y": 6.7e-07,
+          "dX": 6.8e-07,
+          "dW_gate": 5.8e-07,
+          "dW_up": 5.7e-07,
+          "dW_down": 5.7e-07,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 1.42e-06
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "eager",
+          "Y": 0.00571527,
+          "dX": 0.00575621,
+          "dW_gate": 0.0054388,
+          "dW_up": 0.00544671,
+          "dW_down": 0.00544595,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 0.0
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "liger untiled",
+          "Y": 0.00571527,
+          "dX": 0.00549829,
+          "dW_gate": 0.00518057,
+          "dW_up": 0.00515924,
+          "dW_down": 0.00544595,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 0.0
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=1",
+          "Y": 0.00571527,
+          "dX": 0.00549829,
+          "dW_gate": 0.00518057,
+          "dW_up": 0.00515924,
+          "dW_down": 0.00544595,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 0.0
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=2",
+          "Y": 0.00546732,
+          "dX": 0.00549829,
+          "dW_gate": 0.00548633,
+          "dW_up": 0.00546669,
+          "dW_down": 0.00573659,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 0.00285977
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=4",
+          "Y": 0.00571527,
+          "dX": 0.0059843,
+          "dW_gate": 0.00583383,
+          "dW_up": 0.00581317,
+          "dW_down": 0.00607026,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 0.00352932
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=8",
+          "Y": 0.00571527,
+          "dX": 0.0059843,
+          "dW_gate": 0.00635445,
+          "dW_up": 0.00633724,
+          "dW_down": 0.00657358,
+          "Y_eq_untiled": true,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 0.00435684
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=16",
+          "Y": 0.00644275,
+          "dX": 0.00646374,
+          "dW_gate": 0.0074178,
+          "dW_up": 0.0074082,
+          "dW_down": 0.00761389,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 0.00657858
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=32",
+          "Y": 0.00698766,
+          "dX": 0.00700023,
+          "dW_gate": 0.00899056,
+          "dW_up": 0.0089885,
+          "dW_down": 0.00915974,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": false,
+          "dWdown_vs_untiled": 0.0085227
+        },
+        {
+          "dtype": "bfloat16",
+          "variant": "tiled shards=64",
+          "Y": 0.00546717,
+          "dX": 0.00549829,
+          "dW_gate": 0.01092179,
+          "dW_up": 0.01091324,
+          "dW_down": 0.01105537,
+          "Y_eq_untiled": false,
+          "dX_eq_untiled": true,
+          "dWdown_vs_untiled": 0.00990096
+        }
+      ]
+    },
+    "memory": {
+      "untiled_16k": {
+        "held_mib": 832.0,
+        "peak_mib": 1120.0,
+        "fwd_nograd_ms": 57.5097,
+        "fwd_bwd_ms": 173.582
+      },
+      "data": [
+        {
+          "S": 4096,
+          "method": "eager",
+          "held_mib": 272.0,
+          "peak_mib": 400.0,
+          "fwd_nograd_ms": 14.9599,
+          "fwd_bwd_ms": 46.1375
+        },
+        {
+          "S": 4096,
+          "method": "liger untiled",
+          "held_mib": 208.0,
+          "peak_mib": 304.0,
+          "fwd_nograd_ms": 14.532,
+          "fwd_bwd_ms": 44.4995
+        },
+        {
+          "S": 4096,
+          "method": "checkpoint(liger)",
+          "held_mib": 16.0,
+          "peak_mib": 304.0,
+          "fwd_nograd_ms": 14.7217,
+          "fwd_bwd_ms": 54.602
+        },
+        {
+          "S": 4096,
+          "method": "tiled auto (2)",
+          "held_mib": 16.0,
+          "peak_mib": 200.0,
+          "fwd_nograd_ms": 14.9409,
+          "fwd_bwd_ms": 60.5933
+        },
+        {
+          "S": 8192,
+          "method": "eager",
+          "held_mib": 544.0,
+          "peak_mib": 800.0,
+          "fwd_nograd_ms": 29.8601,
+          "fwd_bwd_ms": 90.9167
+        },
+        {
+          "S": 8192,
+          "method": "liger untiled",
+          "held_mib": 416.0,
+          "peak_mib": 576.0,
+          "fwd_nograd_ms": 28.75,
+          "fwd_bwd_ms": 87.6957
+        },
+        {
+          "S": 8192,
+          "method": "checkpoint(liger)",
+          "held_mib": 32.0,
+          "peak_mib": 576.0,
+          "fwd_nograd_ms": 28.9636,
+          "fwd_bwd_ms": 107.643
+        },
+        {
+          "S": 8192,
+          "method": "tiled auto (4)",
+          "held_mib": 32.0,
+          "peak_mib": 232.0,
+          "fwd_nograd_ms": 29.4534,
+          "fwd_bwd_ms": 120.9636
+        },
+        {
+          "S": 16384,
+          "method": "eager",
+          "held_mib": 1088.0,
+          "peak_mib": 1600.0,
+          "fwd_nograd_ms": 59.7052,
+          "fwd_bwd_ms": 180.0377
+        },
+        {
+          "S": 16384,
+          "method": "liger untiled",
+          "held_mib": 832.0,
+          "peak_mib": 1120.0,
+          "fwd_nograd_ms": 57.4578,
+          "fwd_bwd_ms": 173.539
+        },
+        {
+          "S": 16384,
+          "method": "checkpoint(liger)",
+          "held_mib": 64.0,
+          "peak_mib": 1120.0,
+          "fwd_nograd_ms": 57.6397,
+          "fwd_bwd_ms": 212.9087
+        },
+        {
+          "S": 16384,
+          "method": "tiled auto (8)",
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 58.7874,
+          "fwd_bwd_ms": 241.591
+        },
+        {
+          "S": 32768,
+          "method": "eager",
+          "held_mib": 2176.0,
+          "peak_mib": 3200.0,
+          "fwd_nograd_ms": 119.1835,
+          "fwd_bwd_ms": 356.9226
+        },
+        {
+          "S": 32768,
+          "method": "liger untiled",
+          "held_mib": 1664.0,
+          "peak_mib": 2208.0,
+          "fwd_nograd_ms": 114.533,
+          "fwd_bwd_ms": 343.5264
+        },
+        {
+          "S": 32768,
+          "method": "checkpoint(liger)",
+          "held_mib": 128.0,
+          "peak_mib": 2208.0,
+          "fwd_nograd_ms": 115.0665,
+          "fwd_bwd_ms": 422.8756
+        },
+        {
+          "S": 32768,
+          "method": "tiled auto (16)",
+          "held_mib": 128.0,
+          "peak_mib": 424.0,
+          "fwd_nograd_ms": 117.2974,
+          "fwd_bwd_ms": 483.4581
+        },
+        {
+          "S": 65536,
+          "method": "eager",
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.60 GiB is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated memory 4.05 GiB is allocated by PyTorch, and 259."
+        },
+        {
+          "S": 65536,
+          "method": "liger untiled",
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.35 GiB is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated memory 4.33 GiB is allocated by PyTorch, and 227."
+        },
+        {
+          "S": 65536,
+          "method": "checkpoint(liger)",
+          "error": "OOM",
+          "detail": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 2.60 GiB is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. 4.80 GiB allowed; Of the allocated memory 3.30 GiB is allocated by PyTorch, and 1.00"
+        },
+        {
+          "S": 65536,
+          "method": "tiled auto (32)",
+          "held_mib": 256.0,
+          "peak_mib": 680.0,
+          "fwd_nograd_ms": 234.4061,
+          "fwd_bwd_ms": 967.4361
+        }
+      ],
+      "shard_data": [
+        {
+          "shards": 1,
+          "held_mib": 64.0,
+          "peak_mib": 1248.0,
+          "fwd_nograd_ms": 58.1307,
+          "fwd_bwd_ms": 232.5917,
+          "fwd_bwd_vs_untiled": 1.33995288
+        },
+        {
+          "shards": 2,
+          "held_mib": 64.0,
+          "peak_mib": 704.0,
+          "fwd_nograd_ms": 58.0202,
+          "fwd_bwd_ms": 233.9849,
+          "fwd_bwd_vs_untiled": 1.34797905
+        },
+        {
+          "shards": 4,
+          "held_mib": 64.0,
+          "peak_mib": 432.0,
+          "fwd_nograd_ms": 58.142,
+          "fwd_bwd_ms": 236.4847,
+          "fwd_bwd_vs_untiled": 1.36238032
+        },
+        {
+          "shards": 8,
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 58.829,
+          "fwd_bwd_ms": 241.8674,
+          "fwd_bwd_vs_untiled": 1.39338987
+        },
+        {
+          "shards": 16,
+          "held_mib": 64.0,
+          "peak_mib": 228.0,
+          "fwd_nograd_ms": 59.2971,
+          "fwd_bwd_ms": 251.796,
+          "fwd_bwd_vs_untiled": 1.45058819
+        },
+        {
+          "shards": 32,
+          "held_mib": 64.0,
+          "peak_mib": 194.0,
+          "fwd_nograd_ms": 58.5833,
+          "fwd_bwd_ms": 270.4992,
+          "fwd_bwd_vs_untiled": 1.55833669
+        },
+        {
+          "shards": 64,
+          "held_mib": 64.0,
+          "peak_mib": 177.0,
+          "fwd_nograd_ms": 60.8719,
+          "fwd_bwd_ms": 313.5555,
+          "fwd_bwd_vs_untiled": 1.80638257
+        },
+        {
+          "shards": 256,
+          "held_mib": 64.0,
+          "peak_mib": 164.25,
+          "fwd_nograd_ms": 119.5335,
+          "fwd_bwd_ms": 780.5672,
+          "fwd_bwd_vs_untiled": 4.4968211
+        }
+      ]
+    },
+    "batch": {
+      "data": [
+        {
+          "B": 1,
+          "S": 16384,
+          "mode": "auto",
+          "shards": 8,
+          "fwd_tokens_per_shard": 2048,
+          "bwd_tokens_per_shard": 2048,
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 58.7425,
+          "fwd_bwd_ms": 241.8686
+        },
+        {
+          "B": 1,
+          "S": 16384,
+          "mode": "fixed 8",
+          "shards": 8,
+          "fwd_tokens_per_shard": 2048,
+          "bwd_tokens_per_shard": 2048,
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 58.7413,
+          "fwd_bwd_ms": 241.9115
+        },
+        {
+          "B": 4,
+          "S": 4096,
+          "mode": "auto",
+          "shards": 2,
+          "fwd_tokens_per_shard": 8192,
+          "bwd_tokens_per_shard": 8192,
+          "held_mib": 64.0,
+          "peak_mib": 704.0,
+          "fwd_nograd_ms": 59.0425,
+          "fwd_bwd_ms": 235.0864
+        },
+        {
+          "B": 4,
+          "S": 4096,
+          "mode": "fixed 8",
+          "shards": 8,
+          "fwd_tokens_per_shard": 2048,
+          "bwd_tokens_per_shard": 2048,
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 59.6068,
+          "fwd_bwd_ms": 242.6759
+        },
+        {
+          "B": 16,
+          "S": 1024,
+          "mode": "auto",
+          "shards": 1,
+          "fwd_tokens_per_shard": 16384,
+          "bwd_tokens_per_shard": 16384,
+          "held_mib": 64.0,
+          "peak_mib": 1248.0,
+          "fwd_nograd_ms": 58.1902,
+          "fwd_bwd_ms": 232.5665
+        },
+        {
+          "B": 16,
+          "S": 1024,
+          "mode": "fixed 8",
+          "shards": 8,
+          "fwd_tokens_per_shard": 2048,
+          "bwd_tokens_per_shard": 2048,
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 59.6337,
+          "fwd_bwd_ms": 242.7524
+        },
+        {
+          "B": "-",
+          "S": 16384,
+          "mode": "auto, 2D [tokens, H]",
+          "shards": 8,
+          "held_mib": 64.0,
+          "peak_mib": 296.0,
+          "fwd_nograd_ms": 58.7816,
+          "fwd_bwd_ms": 241.809
+        }
+      ]
+    },
+    "edges": {
+      "data": [
+        {
+          "case": "x.requires_grad=False, weights trainable",
+          "untiled_out_requires_grad": true,
+          "untiled_dW_down_is_none": false,
+          "tiled_out_requires_grad": false,
+          "tiled_backward": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn",
+          "tiled_dW_down_is_none": true
+        },
+        {
+          "case": "x no grad, downstream param trainable",
+          "loss_backward": "ok",
+          "downstream_w_grad_set": true,
+          "mlp_dW_down_is_none": true
+        },
+        {
+          "case": "dropout p=0.1 inside fn (same seed)",
+          "tiled_Y_eq_plain": true,
+          "tiled_dX_rel_vs_plain": 0.44546972,
+          "tiled_dW_down_rel_vs_plain": 0.4467289,
+          "checkpoint_Y_eq_plain": true,
+          "checkpoint_dX_rel_vs_plain": 0.0
+        },
+        {
+          "case": "fn output width I != hidden H",
+          "forward_shape": "(2, 1000, 1536)",
+          "backward": "RuntimeError: Mismatch in shape: grad_output[0] has a shape of torch.Size([500, 512]) and output[0] has a shape of torch.Size([500, 1536])."
+        },
+        {
+          "case": "shards=3 on S=1000",
+          "Y_rel": 3.8e-07,
+          "dX_rel": 4.8e-07,
+          "dW_down_rel": 4.2e-07,
+          "fwd_bwd_ms_cold": 6.7688
+        },
+        {
+          "case": "shards=7 on S=1000",
+          "Y_rel": 6.1e-07,
+          "dX_rel": 6.1e-07,
+          "dW_down_rel": 6.2e-07,
+          "fwd_bwd_ms_cold": 19.3953
+        },
+        {
+          "case": "shards=1500 > S=1000",
+          "Y_rel": 5.4e-07,
+          "dX_rel": 5.4e-07,
+          "dW_down_rel": 8e-07,
+          "fwd_bwd_ms_cold": 968.7969
+        },
+        {
+          "case": "shards=5000 > B*S=2000",
+          "Y_rel": 5.4e-07,
+          "dX_rel": 5.6e-07,
+          "dW_down_rel": 9.5e-07,
+          "fwd_bwd_ms_cold": 1773.5749
+        },
+        {
+          "case": "2D [2000, H], shards=6",
+          "Y_rel": 3.9e-07,
+          "dX_rel": 3.9e-07,
+          "dW_down_rel": 4.3e-07,
+          "fwd_bwd_ms_cold": 14.5786
+        },
+        {
+          "case": "grad accumulation, 2 micro-batches",
+          "dW_gate_rel": 5.9e-07,
+          "dW_down_rel": 5.9e-07
+        },
+        {
+          "case": "stride-0 dY from y.sum()",
+          "dX_rel": 5.7e-07
+        }
+      ]
+    }
+  }
+}
