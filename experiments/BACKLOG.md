@@ -45,3 +45,4 @@ Candidates for the daily run. Pick the first unchecked item that installs on Win
 - [x] linkedin/Liger-Kernel fused linear JSD (`fused_linear_jsd`): chunk_mem_const / out_dtype fp32 logits vs separate LM-head + JSD (0009 / 0025) (0041)
 - [x] linkedin/Liger-Kernel GRPO loss (`grpo_loss` / `fused_selective_log_softmax`): GRPO/DAPO/CISPO variants, temperature, mask, memory vs eager TRL-style (0042)
 - [x] linkedin/Liger-Kernel tiled MLP (`LigerTiledMLPFunction` / `LigerTiledSwiGLUMLP`): memory vs sequence length against untiled / checkpoint, recompute cost vs shard count, auto shards with B > 1, bf16 dW accumulation over shards, input-without-grad / dropout / output-width edges (0043)
+- [x] linkedin/Liger-Kernel fused linear KL (`LigerFusedLinearKLDivFunction`): native-precision GEMM vs fp32 projection as teacher → student, default `chunk_mem_const=16` vs FLCE C=1, soft-label memory vs separate LM head + KL / `torch.compile`, retain_graph rescale (0044)

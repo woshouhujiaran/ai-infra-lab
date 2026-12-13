@@ -429,6 +429,16 @@
       "device": "cuda",
       "date": "2026-12-11",
       "status": "done"
+    },
+    {
+      "id": "0044",
+      "slug": "liger-fused-linear-kl-div",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/fused_linear_kl_div.py (LigerFusedLinearKLDivFunction / fused_linear_kl_div_forward / fused_linear_kl_div_backward) + transformers/fused_linear_kl_div.py",
+      "topic": "Offline-distillation KL fused with the student LM head: native-precision GEMM (no out_dtype=fp32 unlike fused linear JSD) vs cast-after-matmul / fp32-projection as teacher → student; default chunk_mem_const=16 vs FLCE floor C=1 at Qwen3/Llama shapes; bf16 dW accum vs chunk count; soft-label (BT,V) memory vs separate LM head + F.kl_div / LigerKLDivLoss / torch.compile; retain_graph in-place rescale, reduction/temperature/label edges",
+      "device": "cuda",
+      "date": "2026-12-13",
+      "status": "done"
     }
   ]
 }
