@@ -1,0 +1,757 @@
+{
+  "experiment": "0045-liger-fused-ce-tvd",
+  "date": "2026-12-15",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib": 0,
+    "utilization_percent": 0,
+    "temperature_c": 43,
+    "memory_fraction_cap": 0.6,
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "upstream_commit": "1ab779ff0990d205e6003fa34c7618f0e8c50337",
+  "seed": 0,
+  "MAX_FUSED_SIZE": 16384,
+  "torch": "2.14.1+cu126",
+  "triton": "3.8.0",
+  "numerics": {
+    "rows": {
+      "V4k/fp32": {
+        "BT": 64,
+        "V": 4096,
+        "dtype": "fp32",
+        "ce_floor": 3e-08,
+        "tvd_floor": 1e-08,
+        "grad_floor": 2e-08,
+        "ref_ce_mean": 11.72395333,
+        "ref_tvd_mean": 0.70778274,
+        "liger": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 2e-07,
+          "grad_rel": 1.7e-07,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 6e-08,
+          "grad_rel": 6e-08,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 6e-08,
+          "grad_rel": 6e-08,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V4k/fp16": {
+        "BT": 64,
+        "V": 4096,
+        "dtype": "fp16",
+        "ce_floor": 0.00019315,
+        "tvd_floor": 0.00015168,
+        "grad_floor": 0.00021168,
+        "ref_ce_mean": 11.7239348,
+        "ref_tvd_mean": 0.70778373,
+        "liger": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 2.9e-07,
+          "grad_rel": 0.00021168,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 5e-08,
+          "grad_rel": 0.00021168,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 0.00019315,
+          "tvd_rel": 5e-08,
+          "grad_rel": 0.00026163,
+          "ce_dtype": "float16",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V4k/bf16": {
+        "BT": 64,
+        "V": 4096,
+        "dtype": "bf16",
+        "ce_floor": 0.00137275,
+        "tvd_floor": 0.00107177,
+        "grad_floor": 0.00172731,
+        "ref_ce_mean": 11.72294944,
+        "ref_tvd_mean": 0.70778267,
+        "liger": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 2.8e-07,
+          "grad_rel": 0.00172731,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 6e-08,
+          "grad_rel": 0.00172731,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 0.00137275,
+          "tvd_rel": 6e-08,
+          "grad_rel": 0.00212501,
+          "ce_dtype": "bfloat16",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V32k/fp32": {
+        "BT": 32,
+        "V": 32000,
+        "dtype": "fp32",
+        "ce_floor": 3e-08,
+        "tvd_floor": 2e-08,
+        "grad_floor": 1e-08,
+        "ref_ce_mean": 14.84908678,
+        "ref_tvd_mean": 0.75536878,
+        "liger": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 3e-07,
+          "grad_rel": 1.6e-07,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 6e-08,
+          "grad_rel": 3e-08,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 6e-08,
+          "grad_rel": 2e-08,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V32k/fp16": {
+        "BT": 32,
+        "V": 32000,
+        "dtype": "fp16",
+        "ce_floor": 0.000225,
+        "tvd_floor": 0.00015561,
+        "grad_floor": 0.00023248,
+        "ref_ce_mean": 14.84907797,
+        "ref_tvd_mean": 0.75536736,
+        "liger": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 3.2e-07,
+          "grad_rel": 0.00023248,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 5e-08,
+          "grad_rel": 0.00023248,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 0.000225,
+          "tvd_rel": 5e-08,
+          "grad_rel": 0.0002554,
+          "ce_dtype": "float16",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V32k/bf16": {
+        "BT": 32,
+        "V": 32000,
+        "dtype": "bf16",
+        "ce_floor": 0.00179376,
+        "tvd_floor": 0.0012284,
+        "grad_floor": 0.00182634,
+        "ref_ce_mean": 14.85168663,
+        "ref_tvd_mean": 0.75538319,
+        "liger": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 2.9e-07,
+          "grad_rel": 0.00182634,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 5e-08,
+          "grad_rel": 0.00182634,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 0.00179376,
+          "tvd_rel": 5e-08,
+          "grad_rel": 0.00193735,
+          "ce_dtype": "bfloat16",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V30k_odd/fp32": {
+        "BT": 32,
+        "V": 30001,
+        "dtype": "fp32",
+        "ce_floor": 3e-08,
+        "tvd_floor": 2e-08,
+        "grad_floor": 2e-08,
+        "ref_ce_mean": 15.12044364,
+        "ref_tvd_mean": 0.75607704,
+        "liger": {
+          "ce_rel": 5e-08,
+          "tvd_rel": 3.2e-07,
+          "grad_rel": 2.1e-07,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 4e-08,
+          "grad_rel": 3e-08,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 4e-08,
+          "tvd_rel": 4e-08,
+          "grad_rel": 4e-08,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V30k_odd/fp16": {
+        "BT": 32,
+        "V": 30001,
+        "dtype": "fp16",
+        "ce_floor": 0.00021591,
+        "tvd_floor": 0.0001311,
+        "grad_floor": 0.00023245,
+        "ref_ce_mean": 15.12029342,
+        "ref_tvd_mean": 0.75607577,
+        "liger": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 3.2e-07,
+          "grad_rel": 0.00023245,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 6e-08,
+          "grad_rel": 0.00023245,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 0.00021591,
+          "tvd_rel": 6e-08,
+          "grad_rel": 0.00024441,
+          "ce_dtype": "float16",
+          "tvd_dtype": "float32"
+        }
+      },
+      "V30k_odd/bf16": {
+        "BT": 32,
+        "V": 30001,
+        "dtype": "bf16",
+        "ce_floor": 0.00200219,
+        "tvd_floor": 0.00117586,
+        "grad_floor": 0.00182175,
+        "ref_ce_mean": 15.12029339,
+        "ref_tvd_mean": 0.7560918,
+        "liger": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 2.8e-07,
+          "grad_rel": 0.00182175,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "eager": {
+          "ce_rel": 3e-08,
+          "tvd_rel": 4e-08,
+          "grad_rel": 0.00182175,
+          "ce_dtype": "float32",
+          "tvd_dtype": "float32"
+        },
+        "sep_liger_ce": {
+          "ce_rel": 0.00200219,
+          "tvd_rel": 4e-08,
+          "grad_rel": 0.00195603,
+          "ce_dtype": "bfloat16",
+          "tvd_dtype": "float32"
+        }
+      }
+    },
+    "md": "| shape    | dtype | variant      | ce_rel    | tvd_rel   | grad_rel  | grad_floor | ce_dtype | err |\n| -------- | ----- | ------------ | --------- | --------- | --------- | ---------- | -------- | --- |\n| V4k      | fp32  | liger        | 3.779e-08 | 2.030e-07 | 1.747e-07 | 1.593e-08  | float32  | -   |\n| V4k      | fp32  | eager        | 3.935e-08 | 5.803e-08 | 5.807e-08 | 1.593e-08  | float32  | -   |\n| V4k      | fp32  | sep_liger_ce | 3.779e-08 | 5.803e-08 | 5.704e-08 | 1.593e-08  | float32  | -   |\n| V4k      | fp16  | liger        | 3.504e-08 | 2.864e-07 | 2.117e-04 | 2.117e-04  | float32  | -   |\n| V4k      | fp16  | eager        | 2.907e-08 | 5.404e-08 | 2.117e-04 | 2.117e-04  | float32  | -   |\n| V4k      | fp16  | sep_liger_ce | 1.931e-04 | 5.404e-08 | 2.616e-04 | 2.117e-04  | float16  | -   |\n| V4k      | bf16  | liger        | 2.966e-08 | 2.772e-07 | 0.001727  | 0.001727   | float32  | -   |\n| V4k      | bf16  | eager        | 2.691e-08 | 5.925e-08 | 0.001727  | 0.001727   | float32  | -   |\n| V4k      | bf16  | sep_liger_ce | 0.001373  | 5.925e-08 | 0.002125  | 0.001727   | bfloat16 | -   |\n| V32k     | fp32  | liger        | 3.989e-08 | 2.981e-07 | 1.574e-07 | 8.586e-09  | float32  | -   |\n| V32k     | fp32  | eager        | 3.868e-08 | 5.520e-08 | 3.146e-08 | 8.586e-09  | float32  | -   |\n| V32k     | fp32  | sep_liger_ce | 3.989e-08 | 5.520e-08 | 2.236e-08 | 8.586e-09  | float32  | -   |\n| V32k     | fp16  | liger        | 2.882e-08 | 3.211e-07 | 2.325e-04 | 2.325e-04  | float32  | -   |\n| V32k     | fp16  | eager        | 2.800e-08 | 4.553e-08 | 2.325e-04 | 2.325e-04  | float32  | -   |\n| V32k     | fp16  | sep_liger_ce | 2.250e-04 | 4.553e-08 | 2.554e-04 | 2.325e-04  | float16  | -   |\n| V32k     | bf16  | liger        | 2.920e-08 | 2.878e-07 | 0.001826  | 0.001826   | float32  | -   |\n| V32k     | bf16  | eager        | 2.680e-08 | 5.056e-08 | 0.001826  | 0.001826   | float32  | -   |\n| V32k     | bf16  | sep_liger_ce | 0.001794  | 5.056e-08 | 0.001937  | 0.001826   | bfloat16 | -   |\n| V30k_odd | fp32  | liger        | 4.628e-08 | 3.223e-07 | 2.104e-07 | 1.554e-08  | float32  | -   |\n| V30k_odd | fp32  | eager        | 3.624e-08 | 3.722e-08 | 3.388e-08 | 1.554e-08  | float32  | -   |\n| V30k_odd | fp32  | sep_liger_ce | 4.497e-08 | 3.722e-08 | 3.508e-08 | 1.554e-08  | float32  | -   |\n| V30k_odd | fp16  | liger        | 2.540e-08 | 3.195e-07 | 2.324e-04 | 2.324e-04  | float32  | -   |\n| V30k_odd | fp16  | eager        | 2.547e-08 | 5.736e-08 | 2.324e-04 | 2.324e-04  | float32  | -   |\n| V30k_odd | fp16  | sep_liger_ce | 2.159e-04 | 5.736e-08 | 2.444e-04 | 2.324e-04  | float16  | -   |\n| V30k_odd | bf16  | liger        | 2.757e-08 | 2.846e-07 | 0.001822  | 0.001822   | float32  | -   |\n| V30k_odd | bf16  | eager        | 2.623e-08 | 4.368e-08 | 0.001822  | 0.001822   | float32  | -   |\n| V30k_odd | bf16  | sep_liger_ce | 0.002002  | 4.368e-08 | 0.001956  | 0.001822   | bfloat16 | -   |"
+  },
+  "streaming": {
+    "plans": {
+      "32k": {
+        "V": 32000,
+        "BLOCK_SIZE": 16384,
+        "num_warps": 16,
+        "num_tiles": 2,
+        "MAX_FUSED_SIZE": 16384
+      },
+      "Llama-3 128k": {
+        "V": 128256,
+        "BLOCK_SIZE": 16384,
+        "num_warps": 16,
+        "num_tiles": 8,
+        "MAX_FUSED_SIZE": 16384
+      },
+      "Qwen3 152k": {
+        "V": 151936,
+        "BLOCK_SIZE": 16384,
+        "num_warps": 16,
+        "num_tiles": 10,
+        "MAX_FUSED_SIZE": 16384
+      }
+    },
+    "rows": {
+      "32k": {
+        "ce_rel": 4e-08,
+        "tvd_rel": 2.5e-07,
+        "grad_rel": 0.00011305,
+        "plan": {
+          "V": 32000,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 2,
+          "MAX_FUSED_SIZE": 16384
+        }
+      },
+      "Llama-3 128k": {
+        "ce_rel": 3e-08,
+        "tvd_rel": 2.3e-07,
+        "grad_rel": 1.225e-05,
+        "plan": {
+          "V": 128256,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 8,
+          "MAX_FUSED_SIZE": 16384
+        }
+      },
+      "Qwen3 152k": {
+        "ce_rel": 2e-08,
+        "tvd_rel": 2.3e-07,
+        "grad_rel": 1.229e-05,
+        "plan": {
+          "V": 151936,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 10,
+          "MAX_FUSED_SIZE": 16384
+        }
+      }
+    },
+    "md": "| shape        | V      | BLOCK | tiles | ce_rel    | tvd_rel   | grad_rel  | err |\n| ------------ | ------ | ----- | ----- | --------- | --------- | --------- | --- |\n| 32k          | 32000  | 16384 | 2     | 3.619e-08 | 2.467e-07 | 1.130e-04 | -   |\n| Llama-3 128k | 128256 | 16384 | 8     | 2.954e-08 | 2.341e-07 | 1.225e-05 | -   |\n| Qwen3 152k   | 151936 | 16384 | 10    | 2.317e-08 | 2.264e-07 | 1.229e-05 | -   |"
+  },
+  "perf": {
+    "rows": {
+      "32k/BT64": {
+        "BT": 64,
+        "V": 32000,
+        "input_mib": 7.8,
+        "plan": {
+          "V": 32000,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 2,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 1.208,
+          "held_mib": 7.8,
+          "peak_mib": 11.7,
+          "times_ms": [
+            1.2,
+            1.21,
+            1.45
+          ]
+        },
+        "eager": {
+          "ms": 2.72,
+          "held_mib": 31.3,
+          "peak_mib": 62.5,
+          "times_ms": [
+            2.54,
+            2.72,
+            2.86
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 3.3099,
+          "held_mib": 35.2,
+          "peak_mib": 54.7,
+          "times_ms": [
+            3.16,
+            3.31,
+            4.06
+          ]
+        }
+      },
+      "32k/BT256": {
+        "BT": 256,
+        "V": 32000,
+        "input_mib": 31.2,
+        "plan": {
+          "V": 32000,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 2,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 2.3596,
+          "held_mib": 32.0,
+          "peak_mib": 48.0,
+          "times_ms": [
+            1.9,
+            2.36,
+            3.1
+          ]
+        },
+        "eager": {
+          "ms": 9.2349,
+          "held_mib": 128.0,
+          "peak_mib": 256.0,
+          "times_ms": [
+            9.14,
+            9.23,
+            9.95
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 9.5767,
+          "held_mib": 143.6,
+          "peak_mib": 224.0,
+          "times_ms": [
+            9.0,
+            9.58,
+            9.93
+          ]
+        },
+        "compile": {
+          "ms": 25.9379,
+          "held_mib": 32.0,
+          "peak_mib": 80.0,
+          "times_ms": [
+            25.25,
+            25.94
+          ]
+        }
+      },
+      "32k/BT1024": {
+        "BT": 1024,
+        "V": 32000,
+        "input_mib": 125.0,
+        "plan": {
+          "V": 32000,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 2,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 4.6773,
+          "held_mib": 125.0,
+          "peak_mib": 187.5,
+          "times_ms": [
+            4.44,
+            4.68,
+            5.68
+          ]
+        },
+        "eager": {
+          "ms": 37.8789,
+          "held_mib": 503.0,
+          "peak_mib": 1007.0,
+          "times_ms": [
+            34.61,
+            37.88,
+            37.93
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 40.5889,
+          "held_mib": 565.5,
+          "peak_mib": 880.0,
+          "times_ms": [
+            37.22,
+            40.59,
+            41.77
+          ]
+        }
+      },
+      "Llama-3 128k/BT64": {
+        "BT": 64,
+        "V": 128256,
+        "input_mib": 31.3,
+        "plan": {
+          "V": 128256,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 8,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 1.3056,
+          "held_mib": 31.3,
+          "peak_mib": 47.0,
+          "times_ms": [
+            1.08,
+            1.31,
+            1.48
+          ]
+        },
+        "eager": {
+          "ms": 8.7787,
+          "held_mib": 125.9,
+          "peak_mib": 251.9,
+          "times_ms": [
+            8.05,
+            8.78,
+            8.85
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 11.0579,
+          "held_mib": 140.9,
+          "peak_mib": 219.9,
+          "times_ms": [
+            11.05,
+            11.06,
+            13.04
+          ]
+        },
+        "compile": {
+          "ms": 7.2062,
+          "held_mib": 31.3,
+          "peak_mib": 78.3,
+          "times_ms": [
+            6.83,
+            7.21
+          ]
+        }
+      },
+      "Llama-3 128k/BT256": {
+        "BT": 256,
+        "V": 128256,
+        "input_mib": 125.2,
+        "plan": {
+          "V": 128256,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 8,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 6.612,
+          "held_mib": 125.3,
+          "peak_mib": 187.9,
+          "times_ms": [
+            6.12,
+            6.61,
+            6.73
+          ]
+        },
+        "eager": {
+          "ms": 35.8057,
+          "held_mib": 503.3,
+          "peak_mib": 1007.3,
+          "times_ms": [
+            35.77,
+            35.81,
+            40.4
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 37.9022,
+          "held_mib": 565.9,
+          "peak_mib": 881.3,
+          "times_ms": [
+            36.25,
+            37.9,
+            38.82
+          ]
+        }
+      },
+      "Qwen3 152k/BT64": {
+        "BT": 64,
+        "V": 151936,
+        "input_mib": 37.1,
+        "plan": {
+          "V": 151936,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 10,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 1.0611,
+          "held_mib": 37.1,
+          "peak_mib": 55.6,
+          "times_ms": [
+            1.02,
+            1.06,
+            1.15
+          ]
+        },
+        "eager": {
+          "ms": 10.9624,
+          "held_mib": 150.2,
+          "peak_mib": 299.5,
+          "times_ms": [
+            10.84,
+            10.96,
+            10.98
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 15.5075,
+          "held_mib": 166.9,
+          "peak_mib": 261.5,
+          "times_ms": [
+            15.43,
+            15.51,
+            16.4
+          ]
+        },
+        "compile": {
+          "ms": 6.5351,
+          "held_mib": 37.1,
+          "peak_mib": 92.7,
+          "times_ms": [
+            6.27,
+            6.54
+          ]
+        }
+      },
+      "Qwen3 152k/BT256": {
+        "BT": 256,
+        "V": 151936,
+        "input_mib": 148.4,
+        "plan": {
+          "V": 151936,
+          "BLOCK_SIZE": 16384,
+          "num_warps": 16,
+          "num_tiles": 10,
+          "MAX_FUSED_SIZE": 16384
+        },
+        "liger": {
+          "ms": 7.9079,
+          "held_mib": 148.4,
+          "peak_mib": 222.6,
+          "times_ms": [
+            7.83,
+            7.91,
+            11.22
+          ]
+        },
+        "eager": {
+          "ms": 43.2612,
+          "held_mib": 593.5,
+          "peak_mib": 1187.0,
+          "times_ms": [
+            43.12,
+            43.26,
+            43.52
+          ]
+        },
+        "sep_liger_ce": {
+          "ms": 43.29,
+          "held_mib": 667.7,
+          "peak_mib": 1038.6,
+          "times_ms": [
+            42.97,
+            43.29,
+            44.25
+          ]
+        }
+      }
+    },
+    "md": "| vocab        | BT   | variant      | ms    | held_MiB | peak_MiB | input_MiB | err |\n| ------------ | ---- | ------------ | ----- | -------- | -------- | --------- | --- |\n| 32k          | 64   | liger        | 1.208 | 7.8      | 11.7     | 7.812     | -   |\n| 32k          | 64   | eager        | 2.72  | 31.3     | 62.5     | 7.812     | -   |\n| 32k          | 64   | sep_liger_ce | 3.31  | 35.2     | 54.7     | 7.812     | -   |\n| 32k          | 256  | liger        | 2.36  | 32       | 48       | 31.25     | -   |\n| 32k          | 256  | eager        | 9.235 | 128      | 256      | 31.25     | -   |\n| 32k          | 256  | sep_liger_ce | 9.577 | 143.6    | 224      | 31.25     | -   |\n| 32k          | 256  | compile      | 25.94 | 32       | 80       | 31.25     | -   |\n| 32k          | 1024 | liger        | 4.677 | 125      | 187.5    | 125       | -   |\n| 32k          | 1024 | eager        | 37.88 | 503      | 1007     | 125       | -   |\n| 32k          | 1024 | sep_liger_ce | 40.59 | 565.5    | 880      | 125       | -   |\n| Llama-3 128k | 64   | liger        | 1.306 | 31.3     | 47       | 31.31     | -   |\n| Llama-3 128k | 64   | eager        | 8.779 | 125.9    | 251.9    | 31.31     | -   |\n| Llama-3 128k | 64   | sep_liger_ce | 11.06 | 140.9    | 219.9    | 31.31     | -   |\n| Llama-3 128k | 64   | compile      | 7.206 | 31.3     | 78.3     | 31.31     | -   |\n| Llama-3 128k | 256  | liger        | 6.612 | 125.3    | 187.9    | 125.2     | -   |\n| Llama-3 128k | 256  | eager        | 35.81 | 503.3    | 1007     | 125.2     | -   |\n| Llama-3 128k | 256  | sep_liger_ce | 37.9  | 565.9    | 881.3    | 125.2     | -   |\n| Qwen3 152k   | 64   | liger        | 1.061 | 37.1     | 55.6     | 37.09     | -   |\n| Qwen3 152k   | 64   | eager        | 10.96 | 150.2    | 299.5    | 37.09     | -   |\n| Qwen3 152k   | 64   | sep_liger_ce | 15.51 | 166.9    | 261.5    | 37.09     | -   |\n| Qwen3 152k   | 64   | compile      | 6.535 | 37.1     | 92.7     | 37.09     | -   |\n| Qwen3 152k   | 256  | liger        | 7.908 | 148.4    | 222.6    | 148.4     | -   |\n| Qwen3 152k   | 256  | eager        | 43.26 | 593.5    | 1187     | 148.4     | -   |\n| Qwen3 152k   | 256  | sep_liger_ce | 43.29 | 667.7    | 1039     | 148.4     | -   |"
+  },
+  "edges": {
+    "ignore_partial": {
+      "n_ignored": 13,
+      "ignored_ce_abs_max": 0.0,
+      "ignored_tvd_abs_max": 0.0,
+      "ignored_grad_abs_max": 0.0,
+      "kept_grad_abs_max": 1.0
+    },
+    "ignore_all": {
+      "ce_abs_max": 0.0,
+      "tvd_abs_max": 0.0,
+      "grad_abs_max": 0.0
+    },
+    "self_distill": {
+      "tvd_abs_max": 0.0,
+      "grad_abs_max": 0.0,
+      "ce_finite": true
+    },
+    "constructed_ties": {
+      "n_ties": 1016,
+      "tvd_rel": 1.4e-07,
+      "grad_rel": 3e-08
+    },
+    "teacher_no_grad": {
+      "student_grad_is_none": false,
+      "teacher_grad_is_none": true,
+      "student_grad_abs_max": 1.0
+    },
+    "nonfinite": {
+      "ce_nan_rows": 1,
+      "tvd_nan_rows": 2,
+      "grad_nan_rows": 1,
+      "ce_has_inf": false,
+      "tvd_has_inf": false
+    },
+    "retain_graph_scaled": {
+      "g3_vs_3g1_rel": 5e-08,
+      "g3_vs_g1_rel": 2.00000004,
+      "note": "recompute path; should be exact 3x unlike in-place fused linear losses"
+    },
+    "module_wrapper": {
+      "ce_rel": 0.0,
+      "tvd_rel": 0.0
+    },
+    "shape_validation": {
+      "mismatch_V": "ValueError: student_logits and teacher_logits must have the same shape. Got (4, 128) and (4, 256).",
+      "not_2d": "ValueError: student_logits must be 2D (BT, V). Got 3D.",
+      "bad_target": "ValueError: target must have shape (4,). Got (3,)."
+    },
+    "loss_dtype": {
+      "ce": "float32",
+      "tvd": "float32"
+    }
+  },
+  "peak_memory_mib": 1706.3,
+  "summary_lines": [
+    "- bf16 @ V32k: liger ce/tvd/grad rel = 2.920e-08 / 2.878e-07 / 0.001826 (grad floor 0.001826)",
+    "- stream Llama-3 128k: 8 tiles, ce/tvd/grad rel = 2.954e-08 / 2.341e-07 / 1.225e-05",
+    "- stream Qwen3 152k: 10 tiles, ce/tvd/grad rel = 2.317e-08 / 2.264e-07 / 1.229e-05",
+    "- perf 32k/BT256: liger 2.36 ms / held 32 MiB vs eager 9.235 ms / held 128 MiB",
+    "- perf Llama BT64: liger 1.306 ms / held 31.3 MiB vs eager 8.779 ms / held 125.9 MiB",
+    "- perf Qwen BT64: liger 1.061 ms / held 37.1 MiB vs eager 10.96 ms / held 150.2 MiB",
+    "- ignore partial (13 rows): ignored ce/tvd/grad abs max = 0 / 0 / 0; kept grad abs max = 1\n- ignore all: ce/tvd/grad abs max = 0 / 0 / 0\n- self-distill: tvd abs max = 0, grad abs max = 0\n- constructed ties (n=1016): tvd_rel=1.413e-07, grad_rel=3.230e-08\n- teacher requires_grad=True \u2192 teacher.grad is None = True\n- nonfinite rows: ce_nan=1, tvd_nan=2, grad_nan_rows=1\n- retain_graph + 3x second backward: g3 vs 3\u00b7g1 rel = 4.867e-08\n- LigerFusedCETVDLoss module vs Function: ce_rel=0, tvd_rel=0\n- loss dtype: ce=float32, tvd=float32\n- shape mismatch_V: ValueError: student_logits and teacher_logits must have the same shape. Got (4, 128) and (4, 256).\n- shape not_2d: ValueError: student_logits must be 2D (BT, V). Got 3D.\n- shape bad_target: ValueError: target must have shape (4,). Got (3,)."
+  ]
+}

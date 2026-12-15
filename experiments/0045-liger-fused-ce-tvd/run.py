@@ -268,21 +268,33 @@ def run_eager(student, teacher, target, ignore_index=II, grad_ce=None, grad_tvd=
 
 
 def run_sep_liger_ce(student, teacher, target, ignore_index=II, grad_ce=None, grad_tvd=None):
-    """Separate Liger CE (none) + eager softmax TVD — two ops, two (BT,V) tiles."""
+    """Separate Liger CE (none) + eager softmax TVD — two ops, two (BT,V) tiles.
+
+    Liger CE overwrites the logits buffer with dlogits during forward, so TVD
+    must run on the live student leaf *before* CE, and CE gets a clone.
+    """
     s = leaf(student)
     t = teacher.detach()
-    ce = LigerCrossEntropyFunction.apply(s, target, ignore_index, 0.0, "none")
     p = torch.softmax(s.float(), dim=-1)
     q = torch.softmax(t.float(), dim=-1)
     tvd = 0.5 * (p - q).abs().sum(dim=-1)
     ignored = target == ignore_index
     tvd = torch.where(ignored, torch.zeros_like(tvd), tvd)
+    s_ce = s.detach().clone().requires_grad_(True)
+    ce, _, _, _ = LigerCrossEntropyFunction.apply(
+        s_ce, target, None, ignore_index, 0.0, 0.0, "none"
+    )
     if grad_ce is None:
         grad_ce = torch.ones_like(ce)
     if grad_tvd is None:
         grad_tvd = torch.ones_like(tvd)
     (ce.float() * grad_ce + tvd * grad_tvd).sum().backward()
-    return ce.detach(), tvd.detach(), s.grad, None
+    grad = torch.zeros_like(s)
+    if s.grad is not None:
+        grad = grad + s.grad
+    if s_ce.grad is not None:
+        grad = grad + s_ce.grad
+    return ce.detach(), tvd.detach(), grad, None
 
 
 # ---------------------------------------------------------------- 1. numerics
@@ -401,11 +413,13 @@ def measure_variant(fn, student, teacher, target, repeats=3):
         if fn is run_liger:
             ce, tvd = LigerFusedCETVDFunction.apply(s, t, target, II)
         elif fn is run_sep_liger_ce:
-            ce = LigerCrossEntropyFunction.apply(s, target, II, 0.0, "none")
+            # Mirror run_sep_liger_ce: TVD on live logits, CE on a clone (CE mutates).
             p = torch.softmax(s.float(), dim=-1)
             q = torch.softmax(t.float(), dim=-1)
             tvd = 0.5 * (p - q).abs().sum(dim=-1)
             tvd = torch.where(target == II, torch.zeros_like(tvd), tvd)
+            s_ce = s.detach().clone().requires_grad_(True)
+            ce, _, _, _ = LigerCrossEntropyFunction.apply(s_ce, target, None, II, 0.0, 0.0, "none")
         else:
             # eager and compiled_eager share the same math; compile wraps the call
             if fn is compiled_eager:
@@ -547,7 +561,7 @@ def sec_edges():
     ce, tvd = LigerFusedCETVDFunction.apply(s, logits.detach().clone(), target, II)
     tvd.sum().backward()
     out["self_distill"] = {
-        "tvd_abs_max": float(tvd.abs().max()),
+        "tvd_abs_max": float(tvd.detach().abs().max()),
         "grad_abs_max": float(s.grad.abs().max()),
         "ce_finite": bool(torch.isfinite(ce).all()),
     }
