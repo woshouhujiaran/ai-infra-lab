@@ -439,6 +439,16 @@
       "device": "cuda",
       "date": "2026-12-13",
       "status": "done"
+    },
+    {
+      "id": "0045",
+      "slug": "liger-fused-ce-tvd",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/fused_ce_tvd.py (LigerFusedCETVDFunction / _fused_ce_tvd_forward_kernel / _fused_ce_tvd_backward_kernel) + transformers/fused_ce_tvd.py (LigerFusedCETVDLoss)",
+      "topic": "Hard-label CE + soft TVD fused in one vocab-streaming pass (MAX_FUSED_SIZE=16384): unreduced (BT,) fp32 terms, O(BT) LSE/sigma state; numerics vs fp64/eager at 4k–30k and streaming 32k–152k; held/peak/latency vs eager / torch.compile / separate Liger CE + eager TVD; ignore_index, self-distill, teacher no-grad, retain_graph, Module wrapper, shape edges",
+      "device": "cuda",
+      "date": "2026-12-15",
+      "status": "done"
     }
   ]
 }
