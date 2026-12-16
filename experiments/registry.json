@@ -449,6 +449,16 @@
       "device": "cuda",
       "date": "2026-12-15",
       "status": "done"
+    },
+    {
+      "id": "0046",
+      "slug": "liger-vocab-parallel-ce",
+      "upstream": "linkedin/Liger-Kernel",
+      "component": "src/liger_kernel/ops/vocab_parallel_cross_entropy.py (LigerVocabParallelCEFunction / liger_vocab_parallel_ce_forward_kernel / liger_vocab_parallel_ce_backward_kernel) + transformers/vocab_parallel_cross_entropy.py (LigerVocabParallelCrossEntropy)",
+      "topic": "Megatron-style vocab-parallel CE two-kernel path: TP=1 vs F.cross_entropy / Liger CE for fp32/fp16/bf16 with pytorch vs megatron label smoothing; always-fp32 loss and held (BT,V) fp32 exp tile vs Liger CE in-place; retain_graph in-place bwd overwrite; OOB off-rank targets; Module wrapper; single-process TP=2/4 Triton kernel shard parity (global vs partition mode)",
+      "device": "cuda",
+      "date": "2026-12-16",
+      "status": "done"
     }
   ]
 }
