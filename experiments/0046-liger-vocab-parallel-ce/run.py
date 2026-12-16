@@ -16,19 +16,18 @@ the same path is the single-GPU vocab-parallel CE.
    fused CE in 0009 / 0045).
 3. API edges: in-place bwd + retain_graph, OOB / off-rank targets, Module
    wrapper, reduction/formula/mode validation, non-3D logits.
-4. Simulated TP=2 on one GPU via gloo (two processes, both `cuda:0`): shard
-   parity vs a global `F.cross_entropy` reference for formula×mode×smoothing.
+4. Single-process TP=2/4 simulation that drives the same Triton kernels as the
+   upstream Function and all-reduces stats in Python (multi-process gloo on one
+   Windows GPU access-violates): shard parity vs global `F.cross_entropy`.
 
 Liger-Kernel is imported unmodified from the submodule.
 """
 import gc
 import json
 import math
-import os
 import statistics
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -38,36 +37,24 @@ LIGER_SRC = ROOT / "upstream" / "Liger-Kernel" / "src"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(LIGER_SRC))
 
-import multiprocessing as _mp  # noqa: E402
-
 from lab import gpu_guard  # noqa: E402
 
-# mp.spawn children re-import this module; only the parent may claim the GPU.
-_IN_MP_CHILD = _mp.current_process().name != "MainProcess"
-GPU = {} if _IN_MP_CHILD else gpu_guard.acquire()
+GPU = gpu_guard.acquire()
 
 import torch  # noqa: E402
-import torch.distributed as dist  # noqa: E402
-import torch.multiprocessing as mp  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
-
-if not _IN_MP_CHILD:
-    from liger_kernel.ops.cross_entropy import LigerCrossEntropyFunction  # noqa: E402
-    from liger_kernel.ops.vocab_parallel_cross_entropy import (  # noqa: E402
-        MAX_FUSED_SIZE,
-        LigerVocabParallelCEFunction,
-        _select_block_size,
-    )
-    from liger_kernel.transformers.vocab_parallel_cross_entropy import (  # noqa: E402
-        LigerVocabParallelCrossEntropy,
-    )
-else:
-    # Placeholders so the module finishes importing before the worker body runs.
-    LigerCrossEntropyFunction = None
-    MAX_FUSED_SIZE = 32768
-    LigerVocabParallelCEFunction = None
-    _select_block_size = None
-    LigerVocabParallelCrossEntropy = None
+from liger_kernel.ops.cross_entropy import LigerCrossEntropyFunction  # noqa: E402
+from liger_kernel.ops.vocab_parallel_cross_entropy import (  # noqa: E402
+    MAX_FUSED_SIZE,
+    LigerVocabParallelCEFunction,
+    _get_num_warps,
+    _select_block_size,
+    liger_vocab_parallel_ce_backward_kernel,
+    liger_vocab_parallel_ce_forward_kernel,
+)
+from liger_kernel.transformers.vocab_parallel_cross_entropy import (  # noqa: E402
+    LigerVocabParallelCrossEntropy,
+)
 
 SEED = 0
 DEV = "cuda"
@@ -93,11 +80,12 @@ PERF_VOCABS = [
 PERF_BTS = [64, 256, 1024]
 COMPILE_CELLS = {(32000, 256), (128256, 64), (151936, 64)}
 
-TP2_SHAPES = [
+TP_SHAPES = [
     ("S8B2V8k", 8, 2, 8192),
     ("S16B1V4k", 16, 1, 4096),
 ]
-TP2_CFGS = [
+TP_SIZES = [2, 4]
+TP_CFGS = [
     (0.0, "pytorch", "global"),
     (0.1, "pytorch", "global"),
     (0.1, "megatron", "global"),
@@ -105,9 +93,8 @@ TP2_CFGS = [
     (0.1, "megatron", "partition"),
 ]
 
-if not _IN_MP_CHILD:
-    torch._dynamo.config.recompile_limit = 64
-    torch._functorch.config.donated_buffer = False
+torch._dynamo.config.recompile_limit = 64
+torch._functorch.config.donated_buffer = False
 
 
 def fmt(x, digits=4):
@@ -631,130 +618,165 @@ def sec_edges():
     }
 
 
-# ---------------------------------------------------------------- 4. TP=2 via gloo on one GPU
-def _tp2_worker(rank, tp_size, S, B, V, formula, mode, alpha, init_url, result_path, port):
-    os.environ["MASTER_ADDR"] = "127.0.0.1"
-    os.environ["MASTER_PORT"] = str(port)
-    # Keep CUDA allocator from fighting the sibling rank too hard.
-    torch.cuda.set_per_process_memory_fraction(0.35, 0)
-    dist.init_process_group(
-        backend="gloo",
-        init_method=init_url,
-        rank=rank,
-        world_size=tp_size,
-    )
-    # Import Liger inside the worker so Triton JIT state is per-process.
-    sys.path.insert(0, str(LIGER_SRC))
-    from liger_kernel.transformers.vocab_parallel_cross_entropy import (
-        LigerVocabParallelCrossEntropy as VP,
-    )
+# ---------------------------------------------------------------- 4. single-process TP simulation
+def tp_ce_kernels(logits_global, target, tp_size, *, ignore_index=II, label_smoothing=0.0,
+                  formula="pytorch", mode="global", grad_out=None):
+    """Drive the upstream Triton kernels with Python all-reduces across shards.
 
-    tp_group = dist.group.WORLD
-    v_local = V // tp_size
-    torch.manual_seed(42)
-    logits_cpu = torch.randn(S, B, V, dtype=torch.float32) * 0.5
-    target_cpu = torch.randint(0, V, (S, B), dtype=torch.long)
-    # Broadcast identical inputs via gloo (CPU).
-    if rank == 0:
-        payload = [logits_cpu, target_cpu]
+    Mirrors `LigerVocabParallelCEFunction` for TP>1 on one GPU (no ProcessGroup).
+    Returns per-token loss `[S,B]` and a list of per-rank dlogits matching each shard.
+    """
+    s, b, v_global = logits_global.shape
+    assert v_global % tp_size == 0
+    v_local = v_global // tp_size
+    BT = s * b
+    flat_target = target.reshape(-1).contiguous().to(torch.int64)
+    shards = [
+        logits_global[..., r * v_local:(r + 1) * v_local].contiguous()
+        for r in range(tp_size)
+    ]
+
+    # Global max = max of per-shard amax (AllReduce MAX).
+    logits_max = shards[0].amax(dim=-1).float()
+    for sh in shards[1:]:
+        logits_max = torch.maximum(logits_max, sh.amax(dim=-1).float())
+
+    block_size = _select_block_size(v_local)
+    num_warps = _get_num_warps(block_size)
+    exp_bufs, pred_locals, sum_locals = [], [], []
+    for r, sh in enumerate(shards):
+        exp_buf = torch.empty(BT, v_local, device=sh.device, dtype=torch.float32)
+        pred_local = torch.empty(BT, device=sh.device, dtype=torch.float32)
+        sum_local = torch.empty(BT, device=sh.device, dtype=torch.float32)
+        x_2d = sh.view(BT, v_local)
+        liger_vocab_parallel_ce_forward_kernel[(BT,)](
+            X_ptr=x_2d, X_stride=x_2d.stride(0),
+            EXP_ptr=exp_buf, EXP_stride=exp_buf.stride(0),
+            logits_max_ptr=logits_max, Y_ptr=flat_target,
+            pred_ptr=pred_local, sum_exp_ptr=sum_local,
+            vocab_start=r * v_local, n_cols=v_local, ignore_index=ignore_index,
+            BLOCK_SIZE=block_size, num_warps=num_warps,
+        )
+        exp_bufs.append(exp_buf)
+        pred_locals.append(pred_local)
+        sum_locals.append(sum_local)
+
+    predicted = pred_locals[0].clone()
+    sum_exp = sum_locals[0].clone()
+    for r in range(1, tp_size):
+        predicted = predicted + pred_locals[r]
+        sum_exp = sum_exp + sum_locals[r]
+
+    loss = torch.log(sum_exp) - predicted
+
+    if label_smoothing > 0:
+        v_for_K = v_local * tp_size if mode == "global" else v_local
+        if formula == "megatron":
+            alpha_eff = label_smoothing * v_for_K / (v_for_K - 1)
+        else:
+            alpha_eff = label_smoothing
+        eps_eff = alpha_eff / v_for_K
+        if mode == "global":
+            sum_log = torch.zeros(BT, device=loss.device, dtype=torch.float32)
+            for exp_buf in exp_bufs:
+                sum_log = sum_log + (torch.log(exp_buf) - torch.log(sum_exp).unsqueeze(-1)).sum(dim=-1)
+            mean_log = sum_log / v_for_K
+        else:
+            # Partition mode: each rank would keep its own mean; for a single loss
+            # tensor we average the per-rank partition means (Megatron leaves them
+            # divergent — documented below as skip_fwd).
+            means = []
+            for exp_buf in exp_bufs:
+                means.append((torch.log(exp_buf) - torch.log(sum_exp).unsqueeze(-1)).mean(dim=-1))
+            mean_log = torch.stack(means).mean(dim=0)
+        loss = (1.0 - alpha_eff) * loss + alpha_eff * (-mean_log)
     else:
-        payload = [torch.empty_like(logits_cpu), torch.empty_like(target_cpu)]
-    dist.broadcast(payload[0], src=0, group=tp_group)
-    dist.broadcast(payload[1], src=0, group=tp_group)
-    logits_global = payload[0].cuda()
-    target = payload[1].cuda()
+        alpha_eff, eps_eff = 0.0, 0.0
 
-    vp = VP(label_smoothing=alpha, label_smoothing_formula=formula, label_smoothing_mode=mode)
-    logits_local = logits_global[..., rank * v_local:(rank + 1) * v_local].detach().clone().requires_grad_(True)
-    loss_liger = vp(logits_local, target, tp_group=tp_group)
+    ignore_mask = flat_target == ignore_index
+    loss = torch.where(ignore_mask, torch.zeros_like(loss), loss)
+    loss = loss.reshape(s, b)
 
-    if formula == "megatron" and alpha > 0:
-        K_ref = V if mode == "global" else v_local
-        alpha_ref = alpha * K_ref / (K_ref - 1)
-    else:
-        alpha_ref = alpha
-    ref = logits_global.detach().clone().requires_grad_(True)
-    loss_ref = F.cross_entropy(
-        ref.reshape(-1, V), target.reshape(-1), reduction="none", label_smoothing=alpha_ref,
-    ).reshape(S, B)
+    if grad_out is None:
+        grad_out = torch.ones_like(loss)
+    grad_flat = grad_out.reshape(-1).to(torch.float32).contiguous()
 
-    skip_fwd = mode == "partition" and alpha > 0
-    fwd_ok = None
-    fwd_rel = None
-    if not skip_fwd:
-        fwd_rel = float((loss_liger.double() - loss_ref.double()).norm()
-                        / loss_ref.double().norm().clamp_min(1e-300))
-        fwd_ok = fwd_rel < 1e-3
-
-    loss_liger.sum().backward()
-    loss_ref.sum().backward()
-    grad_ref_slice = ref.grad[..., rank * v_local:(rank + 1) * v_local]
-    skip_bwd = skip_fwd
-    bwd_rel = float((logits_local.grad.double() - grad_ref_slice.double()).norm()
-                    / grad_ref_slice.double().norm().clamp_min(1e-300))
-    bwd_ok = (bwd_rel < 1e-3) if not skip_bwd else None
-
-    payload_out = {
-        "rank": rank,
-        "fwd_rel": fwd_rel,
-        "fwd_ok": fwd_ok,
-        "bwd_rel": bwd_rel,
-        "bwd_ok": bwd_ok,
-        "skip_fwd": skip_fwd,
-        "loss_mean": float(loss_liger.mean().item()),
-    }
-    # Rank 0 gathers simple reports via file (gloo object collectives are awkward on Win).
-    torch.save(payload_out, result_path + f".rank{rank}")
-    dist.barrier()
-    dist.destroy_process_group()
+    grads = []
+    for r, exp_buf in enumerate(exp_bufs):
+        buf = exp_buf.clone()
+        liger_vocab_parallel_ce_backward_kernel[(BT,)](
+            EXP_ptr=buf, EXP_stride=buf.stride(0),
+            sum_exp_ptr=sum_exp, Y_ptr=flat_target, grad_out_ptr=grad_flat,
+            vocab_start=r * v_local, n_cols=v_local, ignore_index=ignore_index,
+            alpha_eff=float(alpha_eff), eps_eff=float(eps_eff),
+            HAS_LABEL_SMOOTHING=bool(label_smoothing > 0),
+            BLOCK_SIZE=block_size, num_warps=num_warps,
+        )
+        grads.append(buf.to(logits_global.dtype).view(s, b, v_local))
+    return loss, grads
 
 
-def sec_tp2():
+def sec_tp():
     rows, data = [], {}
-    # Free the parent's CUDA context before two children share cuda:0.
-    cleanup()
-    for label, S, B, V in TP2_SHAPES:
-        for alpha, formula, mode in TP2_CFGS:
-            key = f"{label}/a{alpha}/{formula}/{mode}"
-            try:
-                with tempfile.TemporaryDirectory() as td:
-                    init_file = os.path.join(td, "pg_init")
-                    open(init_file, "wb").close()
-                    # file:///C:/... on Windows; file:///tmp/... on POSIX.
-                    init_url = "file:///" + init_file.replace("\\", "/")
-                    result_base = os.path.join(td, "result")
-                    port = 29731 + (hash(key) % 1000)
-                    mp.spawn(
-                        _tp2_worker,
-                        args=(2, S, B, V, formula, mode, alpha, init_url, result_base, port),
-                        nprocs=2,
-                        join=True,
+    for label, S, B, V in TP_SHAPES:
+        for tp_size in TP_SIZES:
+            for alpha, formula, mode in TP_CFGS:
+                key = f"{label}/TP{tp_size}/a{alpha}/{formula}/{mode}"
+                g = torch.Generator(device=DEV).manual_seed(42 + tp_size)
+                logits = (torch.randn(S, B, V, device=DEV, dtype=torch.float32, generator=g) * 0.5)
+                target = torch.randint(0, V, (S, B), device=DEV, generator=g)
+                grad_out = torch.randn(S, B, device=DEV, dtype=torch.float32, generator=g)
+
+                if formula == "megatron" and alpha > 0:
+                    K_ref = V if mode == "global" else (V // tp_size)
+                    alpha_ref = alpha * K_ref / (K_ref - 1)
+                else:
+                    alpha_ref = alpha
+                # Global reference uses pytorch CE with rescaled alpha for megatron/global.
+                # Partition+smoothing diverges by design — check grads only when global.
+                skip_fwd = mode == "partition" and alpha > 0
+                ref = logits.detach().clone().requires_grad_(True)
+                loss_ref = F.cross_entropy(
+                    ref.reshape(-1, V), target.reshape(-1),
+                    reduction="none", label_smoothing=alpha_ref,
+                ).reshape(S, B)
+                (loss_ref * grad_out).sum().backward()
+
+                try:
+                    loss, grads = tp_ce_kernels(
+                        logits, target, tp_size, label_smoothing=alpha,
+                        formula=formula, mode=mode, grad_out=grad_out,
                     )
-                    r0 = torch.load(result_base + ".rank0", weights_only=False)
-                    r1 = torch.load(result_base + ".rank1", weights_only=False)
-                    cell = {"rank0": r0, "rank1": r1}
-                    ok = True
-                    if not r0.get("skip_fwd"):
-                        ok = ok and bool(r0.get("fwd_ok")) and bool(r1.get("fwd_ok"))
-                    if r0.get("bwd_ok") is not None:
-                        ok = ok and bool(r0.get("bwd_ok")) and bool(r1.get("bwd_ok"))
-                    cell["ok"] = ok
-            except Exception as exc:
-                cell = {"error": err_text(exc), "ok": False}
-            data[key] = cell
-            rows.append([
-                label, alpha, formula, mode,
-                (cell.get("rank0") or {}).get("fwd_rel"),
-                (cell.get("rank0") or {}).get("bwd_rel"),
-                (cell.get("rank1") or {}).get("fwd_rel"),
-                (cell.get("rank1") or {}).get("bwd_rel"),
-                cell.get("ok"), cell.get("error"),
-            ])
-            cleanup()
+                    cell = {"tp_size": tp_size, "skip_fwd": skip_fwd}
+                    if not skip_fwd:
+                        cell["fwd_rel"] = rel(loss, loss_ref)
+                        cell["fwd_ok"] = cell["fwd_rel"] < 1e-3
+                    bwd_rels = []
+                    v_local = V // tp_size
+                    for r, g_r in enumerate(grads):
+                        g_ref = ref.grad[..., r * v_local:(r + 1) * v_local]
+                        bwd_rels.append(rel(g_r, g_ref))
+                    cell["bwd_rels"] = bwd_rels
+                    cell["bwd_rel_max"] = max(bwd_rels)
+                    # Partition smoothing changes the H(u,p) term per rank — grads differ.
+                    cell["bwd_ok"] = (cell["bwd_rel_max"] < 1e-3) if not skip_fwd else None
+                    cell["ok"] = (
+                        (cell.get("fwd_ok", True))
+                        and (cell["bwd_ok"] if cell["bwd_ok"] is not None else True)
+                    )
+                except Exception as exc:
+                    cell = {"error": err_text(exc), "ok": False, "tp_size": tp_size}
+                data[key] = cell
+                rows.append([
+                    label, tp_size, alpha, formula, mode,
+                    cell.get("fwd_rel"), cell.get("bwd_rel_max"),
+                    cell.get("ok"), cell.get("skip_fwd"), cell.get("error"),
+                ])
+                cleanup()
     return {
         "rows": data,
         "md": table(
-            ["shape", "alpha", "formula", "mode", "r0_fwd", "r0_bwd", "r1_fwd", "r1_bwd", "ok", "err"],
+            ["shape", "TP", "alpha", "formula", "mode", "fwd_rel", "bwd_rel_max", "ok", "skip_fwd", "err"],
             rows,
         ),
     }
@@ -777,9 +799,9 @@ def main():
     edges = sec_edges()
     print(edges["md"], flush=True)
 
-    print("=== 4/4 TP=2 gloo (1 GPU) ===", flush=True)
-    tp2 = sec_tp2()
-    print(tp2["md"], flush=True)
+    print("=== 4/4 TP=2/4 single-process kernel sim ===", flush=True)
+    tp = sec_tp()
+    print(tp["md"], flush=True)
 
     results = {
         "experiment": "0046-liger-vocab-parallel-ce",
@@ -794,7 +816,7 @@ def main():
         "numerics": scrub(numerics["rows"]),
         "perf": scrub(perf["rows"]),
         "edges": scrub(edges["rows"]),
-        "tp2": scrub(tp2["rows"]),
+        "tp": scrub(tp["rows"]),
     }
 
     md = "\n\n".join([
@@ -805,8 +827,8 @@ def main():
         perf["md"],
         "## Edges",
         edges["md"],
-        "## TP=2 via gloo on one GPU",
-        tp2["md"],
+        "## TP=2/4 single-process kernel simulation",
+        tp["md"],
     ])
     (HERE / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     (HERE / "results.md").write_text(md + "\n", encoding="utf-8")
@@ -814,6 +836,4 @@ def main():
 
 
 if __name__ == "__main__":
-    # Windows mp.spawn needs the freeze_support guard.
-    mp.freeze_support()
     main()
